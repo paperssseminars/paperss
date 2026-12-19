@@ -1,0 +1,294 @@
+<!doctype html>
+<!-- PROTOTIPO usa e getta — Quanto basta della facciata per leggere un libro che si sfoglia accanto a PAPERSS? Tre varianti locali, ?variant=A|B|C. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPERSS — Research seminars at UC3M</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#21221f;--paper:#fbfaf6;--blue:#174da0;--line:#aaa99f}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.4 Arial,sans-serif}
+main{width:90%;max-width:1480px;margin:auto}
+
+
+header{height:94px;border-bottom:1px solid}
+.brand{gap:14px;font-size:14px;line-height:1.15;letter-spacing:-.02em}
+.brand b{font-size:17px}
+@media(min-width:761px){nav{display:flex;align-items:center}}
+nav{gap:clamp(22px,3vw,60px);font-size:15px}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{border:none;background:none;padding:0;font:inherit}
+a:hover,button:hover{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.link{gap:15px;border-bottom:1px solid;padding:4px 0;font-weight:500;white-space:nowrap}
+.link:after{content:"↗";font:20px/1 Arial}
+.hero{display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(42px,4.6vw,80px) 0}
+h1,h2,p,figure{margin:0}
+
+h1{font-size:min(11.25vw,185px);line-height:.96;letter-spacing:-.077em;margin-left:-.035em}
+.intro p{font-size:clamp(28px,2.77vw,46px);line-height:1.09;letter-spacing:-.034em;margin-top:24px}
+
+.intro .small{display:block;margin:0 0 23px 4px}
+
+
+
+
+
+
+
+
+
+
+
+
+#seminars{border-top:1.5px solid;display:grid;grid-template-columns:22% 53% 25%;padding:35px 0 40px}
+.label{display:flex;align-items:center;gap:10px}
+.label:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.date{font-size:clamp(23px,2.32vw,39px);letter-spacing:-.04em;margin:15px 0 1px;line-height:1.05}
+h2{font-size:clamp(30px,3vw,48px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+article{padding-right:7%}
+article p{margin-top:22px}
+article span{color:#606159}
+aside{border-left:1px solid var(--line);padding-left:12%;font-size:15px;display:grid;align-content:center;gap:19px}
+.row{align-items:flex-start;gap:13px}
+.row svg{flex:none;margin-top:1px}
+.call{border-block:1px solid;padding:24px 0;gap:24px}
+.call p{flex:1;font-size:15px}
+.call .serif{font-size:26px;letter-spacing:-.03em}
+dialog{background:var(--paper);color:inherit;width:min(520px,92%);border:1px solid;padding:32px}
+dialog::backdrop{background:#24221b45}
+dialog p{margin-top:18px}
+dialog button{float:right;font-size:26px}
+dialog a{display:inline-flex!important;margin-top:20px}
+#menu{display:none}
+@media(max-width:950px){
+#seminars{grid-template-columns:22% 50% 28%}aside{padding-left:6%;font-size:14px}
+
+}
+@media(max-width:760px){
+header{height:72px;position:relative}.brand svg{width:40px}.brand{gap:8px;font-size:12px}.brand b{font-size:14px}
+#menu{display:block;font-size:15px}nav{display:none;position:absolute;top:100%;background:var(--paper);width:100%;z-index:5;padding:20px 0;border-block:1px solid;align-items:start;flex-direction:column}
+nav.show{display:flex}
+.hero{display:block;padding:36px 0 22px}.intro .small{font-size:10px;margin:0 0 12px}
+h1{font-size:21.7vw}.intro p{margin:12px 0 14px;font-size:clamp(24px,5vw,32px)}
+
+#seminars{display:block;padding:24px 0}
+.when{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:18px;gap:6px}
+.date{font:inherit;margin:0;letter-spacing:0}.when .small{font-size:11px}.when .day{width:100%;order:2;text-align:right;margin-top:-3px}
+article{padding:0}article p{margin:14px 0 20px;font-size:15px}
+aside{border:none;padding:0;display:flex;justify-content:space-between;gap:6px;font-size:13px}.row{gap:6px}
+.call{align-items:start;flex-direction:column;gap:12px}.call p{max-width:none}
+
+}
+
+header,.brand,.link,.call,.row,figcaption{display:flex;align-items:center}
+header,.call,figcaption{justify-content:space-between}
+h1,h2,.serif{font-family:"Times New Roman",serif;font-weight:400}
+.small,figcaption,.switch{font:12px/1.4 Menlo,monospace;text-transform:uppercase;letter-spacing:.055em}
+.blue,.brand svg,.intro .small,figcaption button{color:var(--blue)}
+body{height:100dvh;overflow:hidden}main{height:calc(100dvh - 60px);overflow:auto;width:100%;max-width:none;padding:0 max(5%, (100% - 1480px) / 2) 28px;scrollbar-width:none}
+.hero{padding:3vw 0;grid-template-columns:47% 50%;gap:3%}
+figure{width:100%;min-width:0}
+canvas{display:block;width:100%;cursor:pointer;color:var(--blue);aspect-ratio:600/360}
+figcaption{font-size:10px;color:#565650;margin:4px 4% 0}
+figcaption button{padding:6px 0}
+.A figure{grid-area:1/1}
+.A .intro{padding-top:2%}
+h1{font-size:min(12vw,197px)}
+.B .hero{grid-template-columns:53% 44%}
+.B canvas{aspect-ratio:500/360}
+.B h1{font-size:min(12.7vw,209px)}
+.C .hero{grid-template-columns:61% 36%;padding:2vw 0;gap:0 3%}
+.C .intro{display:contents}
+.C h1{letter-spacing:-.06em;grid-area:1/1/2/3;text-align:center;font-size:min(20vw,329px);line-height:.88}
+.C figure{grid-area:2/1/4/2}
+.C canvas{aspect-ratio:900/250}
+.C .intro .small{grid-area:2/2;align-self:end;margin:0 0 14px}
+.C .intro p{grid-area:3/2;align-self:start;margin:0}
+.switch{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#202734;color:white;border-radius:32px;display:flex;align-items:center;white-space:nowrap;box-shadow:0 3px 14px #0002;font-size:11px}
+.switch button{width:44px;height:40px;font-size:19px}
+.switch button:hover{color:#afd3ff}
+@media(max-width:950px){.call p{max-width:32%}.intro p{font-size:26px}figcaption{letter-spacing:0;margin-inline:0}}
+@media(max-width:760px){
+.hero,.C .hero{display:flex;flex-direction:column;align-items:start;gap:12px;padding:24px 0}
+figure{max-width:420px}
+.intro{width:100%}.intro p,.C .intro p{font-size:24px;margin:10px 0 0}
+h1,.B h1,.C h1{font-size:22.5vw}
+.A figure{order:-1}.A .intro{padding:0}
+.B canvas{aspect-ratio:600/335}
+.C .intro .small{order:-1;align-self:start;margin:0}
+.C figure{max-width:none}.C canvas{aspect-ratio:650/255}
+.C .intro p{margin:0}
+.call p{max-width:none}
+}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="54" height="42" viewBox="0 0 54 42" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M2 5 14 10 26 5 39 10 52 5V32L39 37 26 32 14 37 2 32ZM14 10V37M26 5V32M39 10V37M2 10 14 15 26 10 39 15 52 10M2 15 14 20 26 15 39 20 52 15M2 20 14 25 26 20 39 25 52 20M2 25 14 30 26 25 39 30 52 25"/></svg>
+<div><b>UC3M</b><br>Getafe, Madrid</div></div>
+<button id="menu" aria-expanded="false">Menu ＋</button>
+<nav><a href="#seminars">Seminars</a><a href="#call">Call for papers</a><button data-show="about">About</button><a class="link" href="mailto:?subject=PAPERSS%20programme&body=Please%20add%20me%20to%20the%20PAPERSS%20mailing%20list.">Get the programme</a></nav>
+</header>
+<section class="hero">
+<div class="intro"><span class="small">Seminar series &nbsp; / &nbsp; 2026–27</span><h1>PAPERSS</h1>
+<p>Research seminars in<br>empirical social sciences</p></div>
+<figure>
+<canvas tabindex="0" role="button" aria-label="Turn a page of Building 18"></canvas>
+<figcaption><span>Fig. 01 · Building 18, Getafe</span><button id="turn">Turn a page ↷</button></figcaption>
+</figure>
+</section>
+<section id="seminars">
+<div class="when"><div class="label small blue">Next seminar</div><div class="date serif">14 January 2027</div><div class="day small">Thursday</div></div>
+<article><h2>Bilingual Education Reduces Ethnic Outgroup Discrimination</h2><p>Jeremy Siow <span>· University of Oxford</span></p></article>
+<aside>
+<div class="row"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="8.5"/><path d="M10 4v6l4 2"/></svg>12:30–13:30 Madrid</div>
+<div class="row"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 19Q2 12 2 8a7 7 0 1 1 14 0q0 4-7 11Z"/><circle cx="9" cy="8" r="2.5"/></svg>Room 18.0.A.11<br>Building 18, Getafe</div>
+</aside>
+</section>
+<section id="call" class="call"><span class="serif">Call for papers 2026/27</span><p>Round two is open. Deadline extended to 10 January 2027.</p><button class="link blue" data-show="present">Present your work</button></section>
+</main>
+<dialog id="about"><button aria-label="Close">×</button><h2>About PAPERSS</h2><p>PhD students at Universidad Carlos III de Madrid founded PAPERSS in 2024. We meet in Building 18 on the Getafe campus to discuss work in progress in the empirical social sciences.</p><p>PhD students and early-career researchers present for about 40 minutes, followed by questions.</p></dialog>
+<dialog id="present"><button aria-label="Close">×</button><h2>Present your work</h2><p>We welcome work in progress from PhD students and early-career researchers in the empirical social sciences.</p><p>The second round for 2026/27 is open until 10 January 2027.</p><a class="link" href="mailto:?subject=PAPERSS%202026%2F27%20%E2%80%94%20Submission%20enquiry">Request submission details</a></dialog>
+<div class="switch"><button aria-label="Previous variant">←</button><span aria-live="polite"></span><button aria-label="Next variant">→</button></div>
+<script>
+const $=s=>document.querySelector(s);
+$('#menu').onclick=()=>{let open=$('nav').classList.toggle('show');$('#menu').setAttribute('aria-expanded',open);$('#menu').textContent=open?'Close ×':'Menu ＋'};
+$('nav').onclick=()=>{if($('nav').classList.contains('show'))$('#menu').click()};
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>$('#'+b.dataset.show).showModal());
+document.querySelectorAll('dialog button').forEach(b=>b.onclick=()=>b.parentElement.close());
+const canvas=$('canvas'),g=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+const names={A:'The spine',B:'Folded plates',C:'Ripple'};
+let variant,W,H,N,R,frame,hover,sequence=0,events=[];
+function select(key){
+ variant=key;$('main').scrollTop=0;document.body.className=key;
+ $('.switch span').textContent=key+' / '+names[key];
+ let url=new URL(location);url.searchParams.set('variant',key);
+ try{history.replaceState(null,'',url)}catch{location.replace(url)}
+ resize()
+}
+function cycle(dir){select('ABC'[('ABC'.indexOf(variant)+dir+3)%3])}
+$('.switch button').onclick=()=>cycle(-1);
+$('.switch button:last-child').onclick=()=>cycle(1);
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('input,textarea,[contenteditable],dialog')||e.metaKey||e.altKey)return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();cycle(e.key==='ArrowRight'?1:-1)}
+});
+function resize(){
+ let rect=canvas.getBoundingClientRect();
+ H=variant==='C'?250:360;W=H*rect.width/rect.height;
+ N=variant==='B'?10:variant==='C'?20:16;R=variant==='C'?4:6;
+ canvas.width=rect.width*Math.max(2,devicePixelRatio);canvas.height=rect.height*Math.max(2,devicePixelRatio);
+ g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+ g.strokeStyle='#0646a7';g.lineJoin='round';g.lineCap='round';
+ events=[];hover=null;paint()
+}
+// Project the concertina onto paper. Column zero is the near corner.
+function point(c,r){
+ const t=c/N,b=variant==='B',pan=variant==='C';
+ let depth=1/(1+(pan?1.42:b?.69:1.9)*t),u=t*depth*(pan?2.42:b?1.69:2.9);
+ let fold=(1-Math.cos(c*Math.PI))*.5;
+ let height=pan?188:b?436:292;
+ return [W*(b?1.08:.965)-u*W*(b?1.12:.96),
+ H*(b?.59:.65)+((r/R-.65)*height+fold*(b?11:5))*depth+(pan?14*Math.sin(t*7):0)]
+}
+function line(points,alpha,width=1,fill=false){
+ if(alpha<=.005)return;
+ g.beginPath();points.forEach(p=>g.lineTo(...p));
+ if(fill){g.globalAlpha=Math.min(1,alpha*1.6);g.fillStyle='#fbfaf6';g.fill()}
+ g.globalAlpha=Math.min(alpha,1);g.lineWidth=width;g.stroke()
+}
+function page(c,r,alpha,turn=0,strong=false){
+ let angle=turn*Math.PI,s=Math.sin(angle),k=Math.cos(angle);
+ let vert=variant==='B',dir=(vert?r:c)===0?1:-1;
+ function project(x,y){
+  let a=c+x,b=r+y;
+  if(vert){b+=(k-1)*(y-(dir===1?1:0));a+=s*(.55+.12*Math.sin(Math.PI*x))*(1-y)}
+  else{a+=(k-1)*(x-(dir===1?1:0));b-=s*(.44+.24*Math.sin(Math.PI*y))*Math.abs(x-(dir===1?1:0))}
+  return point(a,b)
+ }
+ const p=(x,y)=>project(x,y),first=p(0,0);
+ let contour=[first,p(.5,0),p(1,0),p(1,.5),p(1,1),p(.5,1),p(0,1),p(0,.5),first];
+ let featured=c===2&&r===(variant==='B'?2:0);
+ line(contour,alpha,strong?1.65:1,turn>0);
+ line([p(0,.92),p(1,.92)],alpha*.85,.83);
+ if((c+r*3)%5===0&&!featured&&!strong){
+ line([p(.09,.91),p(.09,.12),p(.94,.12),p(.94,.91)],alpha*.8,.85);
+ line([p(.56,.12),p(.56,.91)],alpha*.6,.8)
+ }else{
+ let count=featured||strong?21:c%2?10:5;
+ for(let j=1;j<count;j++){
+ let x=j/count,slant=featured||strong?.32:.045;
+ line([p(x,.89),p(Math.min(.99,x+slant),.89-.86*Math.min(1,(1-x)/slant))],alpha*(featured||strong?.9:.48),.8)
+ }
+ }
+}
+function paint(){
+ cancelAnimationFrame(frame);let now=performance.now();g.clearRect(0,0,W,H);
+ const B=variant==='B',C=variant==='C',focus=B?2:0;
+ let moving=[];
+ events=events.filter(e=>now-e.start<e.duration+1250);
+ for(let c=N-1;c>=0;c--)for(let r=R-1;r>=0;r--){
+ let d=Math.abs(c-2),v=Math.abs(r-focus);
+ let alpha=B?Math.max(0,1-Math.abs(r-2.6)*.43-d*.12):C?Math.max(0,.89-.32*v-.075*d,.58-.13*Math.abs(c-11)-.35*Math.abs(r-2)):Math.max(0,.78-d*.15-v*.22,.51-c*.12-Math.abs(r-4)*.21);
+ let t=0,ink=0;
+ for(let e of events){
+ let x=Math.abs(c-e.c),y=Math.abs(r-e.r),dist=B?x*.47+y:C?x*.55+y:x+y;
+ let elapsed=now-e.start-(motion.matches?0:dist*(C?175:80));
+ if(elapsed<0)continue;
+ let progress=elapsed/e.duration,fade=Math.max(0,Math.min(1,(1.48-progress)*2.1));
+ let power=Math.max(0,1-dist*.215)*(motion.matches?Number(progress<1):fade*Math.min(1,elapsed/90));
+ alpha=Math.max(alpha,power);
+ if(!motion.matches&&progress<1.42&&(B?y===0:C?y===0&&x<6:dist===0)){
+ t=Math.min(1,Math.max(0,(progress-.09)/.91));ink=fade*(e.click?1:.86)
+ }
+ }
+ if(hover&&Math.abs(c-hover.c)+Math.abs(r-hover.r)<3)alpha=Math.max(alpha,.48);
+ if(c===2&&r===focus)alpha=Math.max(alpha,.92);
+ page(c,r,alpha*(1-ink*.85));
+ if(ink)moving.push([c,r,ink,t,true]);
+ if(!B){
+ let strength=(C?.82:.94)*Math.pow(1-c/N,1.3)*(r===0||r===2?1:.72);
+ line([point(c,r),point(c+1,r)],strength,1.25);
+ if(r===R-1)line([point(c,R),point(c+1,R)],strength*.8,1.15)
+ }
+ }
+ if(!B)line([point(0,-.16),point(0,R+.14)],.98,1.85);
+ moving.forEach(args=>page(...args));
+ if(!events.length&&!hover&&!B){
+ let [x,y]=point(2.5,0);
+ let arc=Array.from({length:31},(_,i)=>[x+20*Math.cos(i*Math.PI/30),y-6-16*Math.sin(i*Math.PI/30)]);
+ line(arc,.86,1.3);line([[x-25,y-13],arc.at(-1),[x-13,y-11]],.86,1.3)
+ }
+ if(events.length)frame=requestAnimationFrame(paint)
+}
+function hit(e){
+ let box=canvas.getBoundingClientRect(),x=(e.clientX-box.left)*W/box.width,y=(e.clientY-box.top)*H/box.height;
+ for(let c=0;c<N;c++){
+ let left=point(c+1,0)[0],right=point(c,0)[0];
+ if(x<left||x>right)continue;
+ let k=c+(right-x)/(right-left),top=point(k,0)[1],bottom=point(k,R)[1];
+ if(y>=top-12&&y<=bottom+12)return {c,r:Math.max(0,Math.min(R-1,Math.floor(R*(y-top)/(bottom-top))))}
+ }
+}
+function flip(p,click){
+ if(!p)return;
+ events=events.filter(e=>e.c!==p.c||e.r!==p.r).slice(-5);
+ events.push({...p,click,start:performance.now(),duration:motion.matches?400:({A:790,B:980,C:610}[variant])*(click?1.25:1)});
+ paint()
+}
+canvas.onpointermove=e=>{
+ if(e.pointerType==='touch')return;
+ let p=hit(e);if(p?.c===hover?.c&&p?.r===hover?.r)return;
+ hover=p;flip(p,false);if(!p)paint()
+};
+canvas.onpointerleave=()=>{hover=null;paint()};
+function next(){flip({c:2+sequence%4,r:variant==='B'?2:sequence%R},true);sequence++}
+canvas.onclick=e=>{let p=hit(e);if(p)flip(p,true);else next()};
+canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();next()}};
+$('#turn').onclick=next;
+window.onresize=resize;
+const initial=new URLSearchParams(location.search).get('variant');
+select(Object.hasOwn(names,initial)?initial:'A');
+</script>
+</html>

@@ -1,0 +1,684 @@
+<!doctype html>
+<!--
+  PROTOTIPO USA E GETTA — non è codice di produzione.
+  Domanda: una hero "inchiostro di china su carta" può evocare la facciata dell'Edificio 18
+  (fasce che si piegano, pannelli a fisarmonica, finestre irregolari = pagine di un libro)
+  restando sobria, accademica e leggibile, e fissare lo stile visivo di tutto il sito?
+  Idea: la facciata è un disegno a china quasi invisibile su carta avorio. Dove passa il cursore
+  l'inchiostro affiora, i pannelli si sfogliano come pagine e le finestre si aprono a due ante
+  mostrando un titolo dell'archivio, poi si richiudono e svaniscono nel bianco.
+  Touch: un "pennino" ambientale lento + tocco. prefers-reduced-motion: disegno statico.
+  Dati del prossimo seminario: D'ESEMPIO. Indirizzo email: segnaposto (.example).
+  Avvio: doppio clic sul file.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPERSS — Seminars in empirical social sciences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f4ec;
+  --paper-hi:#fcfaf5;
+  --ink:#1d2027;
+  --ink-2:#4a4e58;
+  --ink-3:#7f828b;
+  --rule:rgba(29,32,39,.24);
+  --hair:rgba(29,32,39,.12);
+  --accent:#9b4a31;            /* cotto, solo come punto/filo: mai a campitura */
+  --serif:"Spectral", "Iowan Old Style", Georgia, serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --gutter:clamp(16px, 4vw, 56px);
+  --hatch:repeating-linear-gradient(135deg, rgba(29,32,39,.42) 0 1px, transparent 1px 4px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* grana della carta, sopra a tutto ma quasi impercettibile */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .12 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:4px}
+.mono{font-family:var(--mono)}
+.eyebrow{font:500 11.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:var(--paper)}
+.facade{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.hero > :not(.facade){position:relative;z-index:2}
+
+.nav{display:flex;align-items:center;gap:32px;padding:22px var(--gutter);max-width:1440px;width:100%;margin:0 auto}
+.brand{font:500 21px/1 var(--serif);letter-spacing:.16em;text-decoration:none;padding:4px 0}
+.brand small{display:block;font:400 9.5px/1 var(--mono);letter-spacing:.16em;color:var(--ink-3);margin-top:6px}
+.nav-links{display:flex;gap:28px;margin-left:auto}
+.nav-links a,.nav-cta{font-size:16.5px;text-decoration:none;padding:4px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;transition:background-size .3s ease}
+.nav-links a:hover,.nav-cta:hover{background-size:100% 1px}
+.nav-cta{font-style:italic;border-left:1px solid var(--rule);padding-left:28px;background-position:28px 100%}
+.nav-cta:hover{background-size:calc(100% - 28px) 1px}
+
+.hero-body{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,7vw,120px);
+  padding:clamp(28px,7vh,88px) var(--gutter) clamp(20px,4vh,48px);max-width:1440px;width:100%;margin:0 auto;isolation:isolate}
+.hero-copy{align-self:start;max-width:620px}
+.hero-copy h1{font-weight:300;font-size:clamp(42px,5.6vw,78px);line-height:1;letter-spacing:-.015em;margin:22px 0 26px}
+.hero-copy h1 em{font-weight:300;display:block}
+.lede{font-size:clamp(17px,1.45vw,19.5px);color:var(--ink-2);max-width:34em;margin:0 0 26px}
+.cfp-line{display:flex;gap:12px;align-items:baseline;font-size:16px;margin:0 0 26px;padding-top:16px;border-top:1px solid var(--hair);max-width:34em}
+.dot{flex:none;width:7px;height:7px;border-radius:50%;border:1px solid var(--accent);background:radial-gradient(circle,var(--accent) 0 2px,transparent 2.5px);transform:translateY(-1px)}
+.cfp-line strong{font-weight:500}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;font:400 17px/1 var(--serif);text-decoration:none;color:var(--ink);
+  background:var(--paper-hi);border:1px solid var(--ink);padding:14px 20px 15px;transition:transform .18s ease}
+.btn::before{content:"";position:absolute;inset:-1px;transform:translate(6px,6px);background:var(--hatch);z-index:-1;transition:transform .18s ease}
+.btn:hover{transform:translate(2px,2px)}
+.btn:hover::before{transform:translate(3px,3px)}
+.btn .arr{font-family:var(--mono);font-size:14px}
+.link{font-size:17px;font-style:italic;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--rule)}
+.link:hover{text-decoration-color:var(--ink)}
+
+/* scheda del prossimo seminario: una "pagina" con orecchia e ombra a tratteggio */
+.card{position:relative;align-self:end;justify-self:end;width:100%;max-width:430px;background:var(--paper-hi);border:1px solid var(--ink);padding:26px 28px 24px}
+.card::before{content:"";position:absolute;inset:-1px;transform:translate(9px,9px);background:var(--hatch);z-index:-1}
+.dogear{position:absolute;top:-1px;right:-1px;width:30px;height:30px;display:block}
+.card-head{display:flex;justify-content:space-between;gap:16px;padding-right:22px;margin-bottom:18px}
+.card-head span{font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.card-head span:first-child{color:var(--ink)}
+.card h2{font-weight:400;font-size:clamp(23px,2.1vw,28px);line-height:1.15;letter-spacing:-.005em;margin:0 0 14px}
+.speaker{margin:0 0 18px;font-size:17px}
+.speaker span{font-style:italic;color:var(--ink-2)}
+.facts{margin:0 0 16px;border-top:1px solid var(--rule)}
+.facts div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.facts dt{font:500 10.5px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.facts dd{margin:0;font-size:15.5px;line-height:1.45}
+.card-link{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;display:inline-block;padding:6px 0;border-bottom:1px solid var(--rule)}
+.card-link:hover{border-color:var(--ink)}
+
+.plate{display:none}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;padding:14px var(--gutter) 20px;max-width:1440px;width:100%;margin:0 auto}
+.hero-foot p{margin:0;font:400 10.5px/1.5 var(--mono);letter-spacing:.08em;color:var(--ink-3)}
+.hero-foot .hint{text-transform:uppercase;letter-spacing:.14em}
+
+/* ---------- Resto della pagina: lo stesso sistema ---------- */
+.cornice{display:block;width:100%;height:16px;color:var(--ink)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gutter)}
+.section{padding:clamp(56px,9vw,112px) 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(32px,7vw,120px)}
+.section h2{font-weight:300;font-size:clamp(32px,3.6vw,48px);line-height:1.05;letter-spacing:-.01em;margin:16px 0 20px}
+.section h2 em{font-weight:300}
+.section p{color:var(--ink-2);max-width:30em}
+.specs{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--rule);max-width:26em}
+.specs li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:16px}
+.specs li span:first-child{font:500 10.5px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);counter-reset:n}
+.toc li{counter-increment:n;display:grid;grid-template-columns:44px 1fr auto;gap:8px 20px;align-items:baseline;padding:18px 0 17px;border-bottom:1px solid var(--hair);position:relative}
+.toc li::before{content:counter(n, decimal-leading-zero);font:400 11px/1 var(--mono);color:var(--ink-3);letter-spacing:.08em}
+.toc .t{font-size:clamp(18px,1.6vw,21px);line-height:1.3}
+.toc .a{font:400 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:right;max-width:15em}
+.toc li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--ink);transition:width .5s ease}
+.toc li:hover::after{width:100%}
+
+.callout{position:relative;isolation:isolate}
+.callout-box{position:relative;background:var(--paper-hi);border:1px solid var(--ink);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:24px 48px;align-items:end}
+.callout-box::before{content:"";position:absolute;inset:-1px;transform:translate(10px,10px);background:var(--hatch);z-index:-1}
+.callout-box h2{margin-top:14px}
+.callout-box p{margin:0}
+
+footer{border-top:1px solid var(--rule);margin-top:clamp(40px,6vw,72px)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:28px 0 40px;font:400 11px/1.6 var(--mono);letter-spacing:.08em;color:var(--ink-3)}
+.foot a{color:var(--ink);text-underline-offset:4px}
+
+/* ---------- 390px ---------- */
+@media (max-width: 760px){
+  body{font-size:17px}
+  .nav{flex-wrap:wrap;gap:14px 20px;padding-top:18px;padding-bottom:10px}
+  .nav-links{order:3;width:100%;margin-left:0;gap:22px;border-top:1px solid var(--hair);padding-top:10px}
+  .nav-links a{font-size:15.5px}
+  .nav-cta{margin-left:auto;border-left:0;padding-left:0;font-size:15.5px;background-position:0 100%}
+  .nav-cta:hover{background-size:100% 1px}
+  .hero-body{grid-template-columns:1fr;gap:0;padding-top:28px}
+  .hero-copy h1{margin:16px 0 18px}
+  .plate{display:block;height:min(230px,42vw + 80px)}
+  .card{justify-self:stretch;max-width:none;padding:22px 20px 20px;width:calc(100% - 9px)}
+  .hero-foot{flex-direction:column;align-items:flex-start;padding-top:28px}
+  .split,.callout-box{grid-template-columns:1fr}
+  .toc li{grid-template-columns:32px 1fr}
+  .toc .a{grid-column:2;text-align:left;max-width:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<section class="hero" aria-label="PAPERSS">
+  <canvas class="facade" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#" data-protect>PAPERSS<small>UC3M · GETAFE</small></a>
+    <nav class="nav-links" aria-label="Main" data-protect>
+      <a href="#seminars">Seminars</a>
+      <a href="#cfp">Call for papers</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="nav-cta" href="#programme" data-protect>Get the programme</a>
+  </header>
+
+  <div class="hero-body">
+    <div class="hero-copy" data-protect>
+      <p class="eyebrow">A seminar series in empirical social sciences</p>
+      <h1>Work in progress, <em>open to questions.</em></h1>
+      <p class="lede">PhD students and early-career researchers present unfinished papers: about forty minutes of work in progress, then questions from the room. Founded in 2024 by doctoral students at Universidad Carlos III de Madrid; we meet in Building&nbsp;18 on the Getafe campus.</p>
+      <p class="cfp-line"><span class="dot" aria-hidden="true"></span><span>Call for papers 2026/27 is open — the second round is extended to <strong>10&nbsp;January&nbsp;2027</strong>.</span></p>
+      <div class="actions">
+        <a class="btn" href="#cfp">Present your work <span class="arr" aria-hidden="true">→</span></a>
+        <a class="link" href="#programme">Get the programme</a>
+      </div>
+    </div>
+
+    <div class="plate" aria-hidden="true"></div>
+
+    <!-- DATI D'ESEMPIO -->
+    <article class="card" data-protect aria-labelledby="next-title">
+      <svg class="dogear" viewBox="0 0 30 30" aria-hidden="true">
+        <polygon points="0,0 30,0 30,30" fill="#f7f4ec"/>
+        <polygon points="0,0 30,30 0,30" fill="#fcfaf5" stroke="#1d2027" stroke-width="1"/>
+        <path d="M5 30 L0 25 M10 30 L0 20 M15 30 L0 15 M20 30 L0 10 M25 30 L0 5" stroke="#1d2027" stroke-width=".6" opacity=".55"/>
+        <path d="M0 .5 H.5 M29.5 30 V29.5" stroke="#1d2027"/>
+      </svg>
+      <div class="card-head"><span>Next seminar</span><span>Thu 14 Jan 2027</span></div>
+      <h2 id="next-title">Bilingual Education Reduces Ethnic Outgroup Discrimination</h2>
+      <p class="speaker">Jeremy Siow, <span>University of Oxford</span></p>
+      <dl class="facts">
+        <div><dt>When</dt><dd>Thursday 14 January 2027<br>12:30–13:30 (Madrid)</dd></div>
+        <div><dt>Where</dt><dd>Room 18.0.A.11<br>Building 18, Getafe</dd></div>
+      </dl>
+      <a class="card-link" href="#seminars">All seminars →</a>
+    </article>
+  </div>
+
+  <div class="hero-foot">
+    <p data-protect>Fig. 1 — Building 18, Getafe campus. Ink on paper.</p>
+    <p class="hint" data-protect aria-hidden="true">Move across the façade to open the archive</p>
+  </div>
+</section>
+
+<main>
+  <svg class="cornice" aria-hidden="true"></svg>
+
+  <section class="section" id="seminars">
+    <div class="wrap split">
+      <div id="about">
+        <p class="eyebrow">About</p>
+        <h2>Papers before <em>they are papers.</em></h2>
+        <p>PAPERSS is run by PhD students for PhD students and early-career researchers. Each session is a single paper still being written, presented to colleagues who read closely and ask hard, friendly questions.</p>
+        <ul class="specs">
+          <li><span>Talk</span><span>c. 40 minutes, then questions</span></li>
+          <li><span>Place</span><span>Building 18, Getafe campus</span></li>
+          <li><span>Since</span><span>2024, UC3M</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:18px">From the archive</p>
+        <ol class="toc" id="archive">
+          <li data-a="Daniel Urquijo" data-i="EUI"><span class="t">Paths Into Dixie: Why Discrimination Became Law in the American South</span><span class="a">Daniel Urquijo · EUI</span></li>
+          <li data-a="Giovanni Rodríguez" data-i="UCM"><span class="t">Subsidizing Youth Public Transport: Short-term Gains, Long-term Impacts?</span><span class="a">Giovanni Rodríguez · UCM</span></li>
+          <li data-a="José Miguel Rojo-Martínez" data-i="Murcia"><span class="t">Love in Times of Political Polarisation</span><span class="a">José Miguel Rojo-Martínez · Murcia</span></li>
+          <li data-a="Natalia Carralero" data-i="UB"><span class="t">Increasing Paternity Leave: Impacts on Fertility and Labour Market</span><span class="a">Natalia Carralero · UB</span></li>
+          <li data-a="Nadal Perales-Oliver" data-i="UC3M"><span class="t">The Historical Origins of Left Vote: Evidence from Spain</span><span class="a">Nadal Perales-Oliver · UC3M</span></li>
+          <li data-a="Inês Duarte" data-i="EUI"><span class="t">Institutional Effects of Democratic Erosion in the European Union</span><span class="a">Inês Duarte · EUI</span></li>
+          <li data-a="Samuel Lado" data-i="Girona"><span class="t">Subsidised School Meals and Children Educational Achievement</span><span class="a">Samuel Lado · Girona</span></li>
+          <li data-a="Maria Rubio-Cabañez and Josep Serrano-Serrat" data-i="UC3M"><span class="t">Personality, Behaviours, and Political Preferences</span><span class="a">Maria Rubio-Cabañez &amp; Josep Serrano-Serrat · UC3M</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section callout" id="cfp" style="padding-top:0">
+    <div class="wrap">
+      <div class="callout-box">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true" style="display:inline-block;margin-right:10px"></span>Call for papers 2026/27 · open</p>
+          <h2>Bring a paper <em>that isn’t finished yet.</em></h2>
+          <p>The second round is extended to 10 January 2027. Doctoral students and early-career researchers in the empirical social sciences are welcome.</p>
+        </div>
+        <a class="btn" href="#programme">Present your work <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="programme">
+  <div class="wrap foot">
+    <span>PAPERSS · Universidad Carlos III de Madrid · Building 18, Getafe</span>
+    <!-- indirizzo segnaposto -->
+    <span>Get the programme: <a href="mailto:programme@paperss.example?subject=Add%20me%20to%20the%20PAPERSS%20mailing%20list">write to us</a> and we’ll add you to the mailing list.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const hero = document.querySelector('.hero');
+  const canvas = hero.querySelector('.facade');
+  const ctx = canvas.getContext('2d');
+  const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const mqNoHover = matchMedia('(hover: none)');
+  const INK = '29,32,39';
+  const PAPER = '#f7f4ec';
+  const ARCHIVE = [...document.querySelectorAll('#archive li')].map(li => ({
+    t: li.querySelector('.t').textContent.trim(), a: li.dataset.a, i: li.dataset.i
+  }));
+
+  /* ---------- helpers ---------- */
+  const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const tri = u => 1 - 4 * Math.abs(u - Math.floor(u) - .5);
+  const smooth = (e0, e1, x) => { const t = clamp01((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
+  const rng = seed => () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const inside = (x, y, r, pad = 0) => x >= r.x - pad && x <= r.x + r.w + pad && y >= r.y - pad && y <= r.y + r.h + pad;
+  const overlap = (a, b, pad) => a.x < b.x + b.w + pad && a.x + a.w + pad > b.x && a.y < b.y + b.h + pad && a.y + a.h + pad > b.y;
+  const setLS = v => { if ('letterSpacing' in ctx) ctx.letterSpacing = v; };
+
+  /* ---------- state ---------- */
+  let W = 0, H = 0, dpr = 1, S = null, panels = [], wins = [], guards = [], popups = [];
+  let entryIdx = 0, raf = 0, last = 0, onScreen = true, nextAmbient = 0;
+  const ptr = { x: 0, y: 0, inside: false, moved: -1e9 };
+  const taps = [];
+
+  /* ---------- geometry: an elevation of folded bands ---------- */
+  function build() {
+    const hr = hero.getBoundingClientRect();
+    W = hr.width; H = hr.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const small = W < 760;
+    S = {
+      small, P: small ? 20 : 26, BH: small ? 50 : 64, slab: 3, gap: 4, hatch: small ? 2.7 : 3,
+      base: .105, R: small ? 140 : 190,
+      popW: small ? Math.min(250, W - 48) : 296,
+      titlePx: small ? 15.5 : 17, lh: small ? 19 : 21,
+      maxPop: small ? 1 : 3
+    };
+    S.title = `italic 400 ${S.titlePx}px Spectral, Georgia, serif`;
+    S.mono = `400 ${small ? 9.5 : 10}px "IBM Plex Mono", Menlo, monospace`;
+
+    guards = [...hero.querySelectorAll('[data-protect]')].map(el => {
+      const b = el.getBoundingClientRect();
+      return { x: b.left - hr.left, y: b.top - hr.top, w: b.width, h: b.height };
+    }).filter(g => g.w > 0 && g.h > 0);
+
+    const rand = rng(2024);
+    const cols = Math.ceil(W / S.P) + 2, rows = Math.ceil(H / S.BH) + 2;
+    const x0 = -S.P * .6, y0 = -S.BH * .55;
+    const bands = [];
+    for (let k = 0; k <= rows; k++) bands.push({ per: 5 + Math.floor(rand() * 8), amp: 1.5 + rand() * 4.5, ph: rand(), sg: rand() < .5 ? -1 : 1 });
+    const bigP = Math.max(640, W * .9);
+    const yAt = (k, x) => y0 + k * S.BH
+      + bands[k].sg * bands[k].amp * tri(x / (S.P * bands[k].per) + bands[k].ph)
+      + 8 * tri(x / bigP + .25 + k * .012);
+
+    panels = []; wins = [];
+    const grid = [];
+    for (let k = 0; k < rows; k++) {
+      const row = [];
+      for (let i = 0; i < cols; i++) {
+        const x = x0 + i * S.P;
+        const p = { x, k, t0: yAt(k, x), t1: yAt(k, x + S.P), b0: yAt(k + 1, x), b1: yAt(k + 1, x + S.P), ink: 0, turn: 0, prot: 1, win: null };
+        p.cx = x + S.P / 2; p.cy = (p.t0 + p.t1 + p.b0 + p.b1) / 4;
+        row.push(p); panels.push(p);
+      }
+      grid.push(row);
+    }
+    // irregular windows, like the façade
+    for (let k = 0; k < rows; k++) {
+      let i = 1 + Math.floor(rand() * 3);
+      while (i < cols - 1) {
+        if (rand() < .4) {
+          const n = [2, 2, 3, 3, 3, 4][Math.floor(rand() * 6)];
+          if (i + n >= cols) break;
+          const span = grid[k].slice(i, i + n);
+          let top = -1e9, bot = 1e9;
+          for (const p of span) { top = Math.max(top, p.t0, p.t1); bot = Math.min(bot, p.b0, p.b1); }
+          const r = { x: span[0].x + 3, y: top + S.slab + S.gap + 5, w: n * S.P - 6, h: 0 };
+          r.h = bot - 7 - r.y;
+          if (r.h > 14) {
+            const w = { k, span, r, panes: Math.max(1, Math.round(r.w / 34)), blind: rand() < .65 ? .15 + rand() * .6 : 0, cool: 0, open: null };
+            span.forEach(p => p.win = w); wins.push(w);
+          }
+          i += n + 2 + Math.floor(rand() * 4);
+        } else i += 1 + Math.floor(rand() * 2);
+      }
+    }
+    const F = small ? 48 : 84;
+    for (const p of panels) p.prot = protAt(p.cx, p.cy, F);
+    for (const w of wins) {
+      w.prot = Math.min(...w.span.map(p => p.prot));
+      w.cx = w.r.x + w.r.w / 2; w.cy = w.r.y + w.r.h / 2;
+    }
+    popups = [];
+  }
+  function protAt(x, y, F) {
+    let f = 1;
+    for (const g of guards) {
+      const dx = Math.max(g.x - x, 0, x - (g.x + g.w)), dy = Math.max(g.y - y, 0, y - (g.y + g.h));
+      f = Math.min(f, smooth(8, F, Math.hypot(dx, dy)));
+    }
+    return f;
+  }
+
+  /* ---------- drawing ---------- */
+  const NB = 40;
+  const alphaOf = p => Math.min(1, S.base * (.28 + .72 * p.prot) + p.ink * .84 * p.prot * p.prot);
+
+  function render(now) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const Lb = new Array(NB + 1), Hb = new Array(NB + 1);
+    const get = (arr, a) => { const i = Math.round(a * NB); return i < 1 ? null : (arr[i] || (arr[i] = new Path2D())); };
+    const { P, slab, gap, hatch } = S;
+
+    for (const p of panels) {
+      const a = alphaOf(p);
+      const L = get(Lb, a), Hh = get(Hb, a);
+      if (!L) continue;
+      const { x, t0, t1, b0, b1 } = p;
+      // cornice slab: two lines + hatched underside
+      L.moveTo(x, t0); L.lineTo(x + P, t1);
+      L.moveTo(x, t0 + slab); L.lineTo(x + P, t1 + slab);
+      for (let s = 1.6; s < P; s += 3.4) { const y = lerp(t0, t1, s / P) + slab; Hh.moveTo(x + s, y + .6); Hh.lineTo(x + s - 2.4, y + gap); }
+      if (p.win) continue;
+      // accordion panel: valley edge, ridge, hatched shadow facet. "turn" moves the fold like a page.
+      const f = .64 - .36 * p.turn, xf = x + P * f, top = slab + gap + 1;
+      L.moveTo(x, lerp(t0, t1, 0) + top); L.lineTo(x, b0);
+      L.moveTo(xf, lerp(t0, t1, f) + top); L.lineTo(xf, lerp(b0, b1, f));
+      for (let hx = xf + hatch; hx < x + P - .6; hx += hatch) {
+        const u = (hx - x) / P;
+        Hh.moveTo(hx, lerp(t0, t1, u) + top + 1); Hh.lineTo(hx, lerp(b0, b1, u) - 1);
+      }
+    }
+    for (const w of wins) {
+      let a = 0; for (const p of w.span) a += alphaOf(p); a /= w.span.length;
+      const L = get(Lb, a), Hh = get(Hb, a);
+      if (!L) continue;
+      const { x, y, w: ww, h: hh } = w.r;
+      L.rect(x, y, ww, hh); L.rect(x + 2.5, y + 2.5, ww - 5, hh - 5);
+      for (let m = 1; m < w.panes; m++) { const xm = x + ww * m / w.panes; L.moveTo(xm, y + 2.5); L.lineTo(xm, y + hh - 2.5); }
+      L.moveTo(x - 3, y + hh + 2.5); L.lineTo(x + ww + 3, y + hh + 2.5);
+      if (w.blind) { const yb = y + 2.5 + (hh - 5) * w.blind; for (let yy = y + 5; yy < yb; yy += 2.4) { Hh.moveTo(x + 3, yy); Hh.lineTo(x + ww - 3, yy); } }
+      const pw = ww / w.panes;
+      for (let m = 0; m < w.panes; m++) { const gx = x + pw * m + pw * .55, gy = y + hh - 5; Hh.moveTo(gx, gy); Hh.lineTo(gx + 5, gy - 5); Hh.moveTo(gx + 3.5, gy); Hh.lineTo(gx + 7, gy - 3.5); }
+    }
+    ctx.lineCap = 'butt';
+    for (let i = 1; i <= NB; i++) {
+      if (Lb[i]) { ctx.strokeStyle = `rgba(${INK},${(i / NB).toFixed(3)})`; ctx.lineWidth = 1; ctx.stroke(Lb[i]); }
+      if (Hb[i]) { ctx.strokeStyle = `rgba(${INK},${(i / NB * .85).toFixed(3)})`; ctx.lineWidth = .65; ctx.stroke(Hb[i]); }
+    }
+    for (const p of popups) drawPopup(p, now);
+  }
+
+  /* a sketched window that grows into a page, then opens its two leaves like a book */
+  function drawPopup(p, now) {
+    const t = now - p.t0;
+    const grow = easeOut(clamp01(t / 560));
+    const sketch = easeOut(clamp01(t / 520));
+    let open = easeInOut(clamp01((t - 420) / 820));
+    let fade = 1;
+    if (p.closeAt) {
+      const c = now - p.closeAt;
+      open = Math.min(open, 1 - easeInOut(clamp01(c / 700)));
+      fade = 1 - clamp01((c - 520) / 820);
+      if (fade <= 0) { p.dead = true; return; }
+    }
+    const R = { x: lerp(p.from.x, p.rect.x, grow), y: lerp(p.from.y, p.rect.y, grow), w: lerp(p.from.w, p.rect.w, grow), h: lerp(p.from.h, p.rect.h, grow) };
+    const j = p.jit;
+    ctx.save();
+    ctx.globalAlpha = fade;
+    // clear a patch of paper (incl. the hatched shadow area)
+    ctx.fillStyle = PAPER;
+    ctx.fillRect(R.x - 6, R.y - 6, R.w + 16, R.h + 16);
+    // hatched offset shadow
+    ctx.save();
+    ctx.beginPath(); ctx.rect(R.x + 7, R.y + R.h + 1, R.w, 7); ctx.rect(R.x + R.w + 1, R.y + 7, 7, R.h + 1); ctx.clip();
+    ctx.beginPath();
+    for (let s = R.x - R.h - 12; s < R.x + R.w + 12; s += 3.4) { ctx.moveTo(s, R.y + R.h + 9); ctx.lineTo(s + R.h + 9, R.y); }
+    ctx.strokeStyle = `rgba(${INK},.42)`; ctx.lineWidth = .65; ctx.stroke();
+    ctx.restore();
+    // sketched frame: overshooting, doubled strokes
+    const ln = (x1, y1, x2, y2) => { ctx.moveTo(x1, y1); ctx.lineTo(lerp(x1, x2, sketch), lerp(y1, y2, sketch)); };
+    const o = i => 3 + j[i] * 6, d = i => (j[i] - .5) * 1.4;
+    ctx.beginPath();
+    ln(R.x - o(0), R.y + d(1), R.x + R.w + o(2), R.y + d(3));
+    ln(R.x + R.w + d(4), R.y - o(5), R.x + R.w + d(6), R.y + R.h + o(7));
+    ln(R.x + R.w + o(8), R.y + R.h + d(9), R.x - o(10), R.y + R.h + d(11));
+    ln(R.x + d(12), R.y + R.h + o(13), R.x + d(14), R.y - o(15));
+    ctx.strokeStyle = `rgba(${INK},.92)`; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath();
+    ln(R.x - o(3), R.y + .9, R.x + R.w + o(1), R.y + 1.6);
+    ln(R.x + R.w - .9, R.y - o(7), R.x + R.w - 1.4, R.y + R.h + o(5));
+    ctx.strokeStyle = `rgba(${INK},.3)`; ctx.lineWidth = .7; ctx.stroke();
+
+    const I = { x: R.x + 6, y: R.y + 6, w: R.w - 12, h: R.h - 12 };
+    if (grow > .6) { ctx.globalAlpha = fade * clamp01((grow - .6) / .4) * .5; ctx.strokeStyle = `rgb(${INK})`; ctx.lineWidth = .7; ctx.strokeRect(I.x, I.y, I.w, I.h); ctx.globalAlpha = fade; }
+
+    // the text behind the leaves
+    const ta = clamp01((open - .15) / .6);
+    if (ta > 0) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(I.x, I.y, I.w, I.h); ctx.clip();
+      ctx.globalAlpha = fade * ta;
+      ctx.textBaseline = 'top';
+      let y = I.y + 15; const xL = I.x + 15;
+      ctx.font = S.mono; setLS('1.4px'); ctx.fillStyle = `rgba(${INK},.55)`;
+      ctx.fillText('FROM THE ARCHIVE', xL, y);
+      y += 12 + 10;
+      ctx.font = S.title; setLS('0px'); ctx.fillStyle = `rgb(${INK})`;
+      for (const l of p.lay.tl) { ctx.fillText(l, xL, y); y += S.lh; }
+      y += 7;
+      ctx.font = S.mono; setLS('.8px'); ctx.fillStyle = `rgba(${INK},.72)`;
+      for (const l of p.lay.al) { ctx.fillText(l, xL, y); y += 13; }
+      setLS('0px');
+      ctx.restore();
+    }
+
+    // two leaves hinged on the frame, folding back like pages
+    const th = open * Math.PI * .47, c = Math.cos(th), s = Math.sin(th);
+    const half = I.w / 2, sk = s * I.h * .05;
+    for (const side of [-1, 1]) {
+      const hx = side < 0 ? I.x : I.x + I.w, ox = hx - side * half * c;
+      if (Math.abs(ox - hx) < .4) continue;
+      ctx.beginPath();
+      ctx.moveTo(hx, I.y); ctx.lineTo(ox, I.y - sk); ctx.lineTo(ox, I.y + I.h + sk); ctx.lineTo(hx, I.y + I.h); ctx.closePath();
+      ctx.fillStyle = '#fcfaf5'; ctx.fill();
+      ctx.strokeStyle = `rgba(${INK},.85)`; ctx.lineWidth = 1; ctx.stroke();
+      if (s > .04) {
+        ctx.beginPath();
+        const sp = 9 - 6.2 * s, wpx = Math.abs(ox - hx);
+        for (let q = sp; q < wpx - .8; q += sp) {
+          const u = q / wpx, xx = hx - side * q;
+          ctx.moveTo(xx, I.y - sk * u + 1.5); ctx.lineTo(xx, I.y + I.h + sk * u - 1.5);
+        }
+        ctx.strokeStyle = `rgba(${INK},${(.12 + .45 * s).toFixed(3)})`; ctx.lineWidth = .6; ctx.stroke();
+        // page-edge: thickness of the leaf
+        ctx.beginPath();
+        for (let k = 1; k <= 2; k++) { const ex = ox + side * 1.8 * k; ctx.moveTo(ex, I.y - sk + 1 + k); ctx.lineTo(ex, I.y + I.h + sk - 1 - k); }
+        ctx.strokeStyle = `rgba(${INK},${(.5 * s).toFixed(3)})`; ctx.lineWidth = .6; ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  /* ---------- popups ---------- */
+  function wrap(text, maxW) {
+    const words = text.split(/\s+/), out = []; let line = '';
+    for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
+    if (line) out.push(line);
+    return out;
+  }
+  function layout(e) {
+    const inner = S.popW - 12 - 30;
+    ctx.font = S.title; setLS('0px');
+    const tl = wrap(e.t, inner).slice(0, 4);
+    ctx.font = S.mono; setLS('.8px');
+    const al = wrap(`${e.a} · ${e.i}`.toUpperCase(), inner).slice(0, 3);
+    setLS('0px');
+    return { tl, al, h: Math.round(12 + 15 + 12 + 10 + tl.length * S.lh + 7 + al.length * 13 + 14) };
+  }
+  const activeCount = () => popups.filter(p => !p.closeAt).length;
+  function place(w, ph) {
+    const pw = S.popW, m = 14;
+    const cands = [[w.cx, w.cy], [w.cx, w.r.y - ph / 2 - 10], [w.cx, w.r.y + w.r.h + ph / 2 + 10], [w.cx - pw * .45, w.cy], [w.cx + pw * .45, w.cy]];
+    for (const [cx, cy] of cands) {
+      const R = { x: Math.round(Math.min(Math.max(cx - pw / 2, m), W - m - 10 - pw)), y: Math.round(cy - ph / 2), w: pw, h: ph };
+      if (R.y < m || R.y + R.h > H - m - 10) continue;
+      if (guards.some(g => overlap(R, g, 18))) continue;
+      if (popups.some(o => !o.closeAt && overlap(R, o.rect, 16))) continue;
+      return R;
+    }
+    return null;
+  }
+  function tryOpen(w, now, limit = S.maxPop) {
+    if (!w || w.open || now < w.cool || w.prot < .95 || activeCount() >= limit) return false;
+    const e = ARCHIVE[entryIdx % ARCHIVE.length];
+    const lay = layout(e), rect = place(w, lay.h);
+    if (!rect) return false;
+    entryIdx++;
+    const r = rng((w.k * 977 + entryIdx * 131 + 7) >>> 0);
+    const p = { win: w, from: { ...w.r }, rect, lay, t0: now, hold: now + 4200, closeAt: 0, jit: Array.from({ length: 16 }, r) };
+    w.open = p; popups.push(p);
+    return true;
+  }
+  const winAt = (x, y) => wins.find(w => inside(x, y, w.r, 3));
+  function openNear(x, y, rad, now, limit) {
+    const near = wins.map(w => [w, Math.hypot(w.cx - x, w.cy - y)]).filter(a => a[1] < rad).sort((a, b) => a[1] - b[1]);
+    for (const [w] of near) if (tryOpen(w, now, limit)) return true;
+    return false;
+  }
+
+  /* ---------- simulation ---------- */
+  function step(now, dt) {
+    const ambient = mqNoHover.matches || now - ptr.moved > 7000;
+    const src = [];
+    if (ptr.inside && !mqNoHover.matches) src.push({ x: ptr.x, y: ptr.y, r: S.R, s: 1 });
+    if (ambient) {
+      const tt = now * .001;
+      const pen = { x: W * (.5 + .46 * Math.sin(tt * .15)), y: H * (.5 + .44 * Math.sin(tt * .21 + 1.1)), r: S.R * .85, s: .62 };
+      src.push(pen);
+      if (now > nextAmbient) {
+        nextAmbient = now + 4600 + Math.random() * 2000;
+        const lim = S.small ? 1 : 2;
+        if (!openNear(pen.x, pen.y, S.small ? 240 : 320, now, lim)) {
+          const free = wins.filter(w => w.prot >= .95);
+          for (let n = 0; n < 24 && free.length; n++) if (tryOpen(free[Math.floor(Math.random() * free.length)], now, lim)) break;
+        }
+      }
+    }
+    for (let i = taps.length - 1; i >= 0; i--) {
+      const age = (now - taps[i].t) / 1000;
+      if (age > 1) { taps.splice(i, 1); continue; }
+      src.push({ x: taps[i].x, y: taps[i].y, r: S.R * (.5 + .7 * age), s: 1 });
+    }
+    const dec = Math.exp(-dt / 1.7), ft = Math.min(1, dt * 5), fi = Math.min(1, dt * 9);
+    let maxInk = 0;
+    for (const p of panels) {
+      p.ink *= dec;
+      let tg = 0;
+      for (const s of src) {
+        const dx = p.cx - s.x, dy = p.cy - s.y;
+        if (dx > s.r || dx < -s.r || dy > s.r || dy < -s.r) continue;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < s.r) { let v = 1 - d / s.r; v = v * v * (3 - 2 * v) * s.s; if (v > tg) tg = v; }
+      }
+      if (tg > p.ink) p.ink += (tg - p.ink) * fi;
+      p.turn += (tg - p.turn) * ft;
+      if (p.ink > maxInk) maxInk = p.ink;
+    }
+    for (const p of popups) {
+      if (p.closeAt) continue;
+      if (ptr.inside && !mqNoHover.matches && inside(ptr.x, ptr.y, p.rect, 10)) p.hold = Math.max(p.hold, now + 1500);
+      if (now > p.hold) p.closeAt = now;
+    }
+    popups = popups.filter(p => { if (p.dead) { p.win.open = null; p.win.cool = now + 3000; return false; } return true; });
+    return ambient || ptr.inside || taps.length || popups.length || maxInk > .01;
+  }
+
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now;
+    const more = step(now, dt);
+    render(now);
+    if (more && onScreen) raf = requestAnimationFrame(frame);
+  }
+  function kick() {
+    if (raf || mqReduce.matches || !onScreen || !S) return;
+    last = performance.now(); raf = requestAnimationFrame(frame);
+  }
+
+  /* reduced motion: one still drawing, one window left open */
+  function renderStatic() {
+    const now = performance.now();
+    const free = wins.filter(w => w.prot >= .95).sort((a, b) => (b.cx / W - b.cy / H) - (a.cx / W - a.cy / H));
+    let opened = null;
+    for (const w of free) if (tryOpen(w, now, 1)) { opened = w; break; }
+    for (const p of popups) p.t0 = now - 1e7;   // already fully open
+    const spots = opened ? [[opened.cx, opened.cy, S.R * 1.3]] : [];
+    for (const p of panels) for (const [x, y, r] of spots) {
+      const d = Math.hypot(p.cx - x, p.cy - y);
+      if (d < r) { const v = 1 - d / r; p.ink = Math.max(p.ink, v * v * (3 - 2 * v) * .7); }
+    }
+    for (const p of popups) p.hold = Infinity;
+    render(now);
+  }
+
+  /* ---------- input ---------- */
+  const local = e => { const b = hero.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || mqReduce.matches) return;
+    [ptr.x, ptr.y] = local(e); ptr.inside = true; ptr.moved = performance.now();
+    tryOpen(winAt(ptr.x, ptr.y), ptr.moved);
+    kick();
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { ptr.inside = false; });
+  hero.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || mqReduce.matches || e.target.closest('a,button')) return;
+    const [x, y] = local(e), now = performance.now();
+    taps.push({ x, y, t: now });
+    const hit = popups.find(p => !p.closeAt && inside(x, y, p.rect, 8));
+    if (hit) hit.closeAt = now;
+    else { popups.forEach(p => { if (!p.closeAt) p.closeAt = now; }); openNear(x, y, 220, now, S.maxPop + 1); nextAmbient = now + 6000; }
+    kick();
+  }, { passive: true });
+
+  /* ---------- lifecycle ---------- */
+  const hint = hero.querySelector('.hint');
+  function init() {
+    cancelAnimationFrame(raf); raf = 0;
+    build();
+    hint.textContent = mqReduce.matches ? 'The archive, after Building 18' : mqNoHover.matches ? 'Tap the façade to open the archive' : 'Move across the façade to open the archive';
+    if (mqReduce.matches) renderStatic();
+    else { nextAmbient = performance.now() + 1400; render(performance.now()); kick(); }
+  }
+  let rT = 0;
+  new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(init, 140); }).observe(hero);
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) kick(); }).observe(hero);
+  mqReduce.addEventListener?.('change', init);
+  if (document.fonts) document.fonts.ready.then(init);
+  init();
+
+  /* cornice divider: the slab line, drawn once */
+  const cz = document.querySelector('.cornice');
+  if (cz) {
+    const pts = [[0, 5], [30, 3], [60, 7], [90, 4], [120, 5]];
+    const yAt = x => { for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [a, b] = [pts[i - 1], pts[i]]; return lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0])); } return 5; };
+    let h = ''; for (let x = 2; x < 120; x += 3.4) { const y = yAt(x) + 3; h += `M${x.toFixed(1)} ${(y + .6).toFixed(1)}l-2.4 3.6`; }
+    cz.innerHTML = `<defs><pattern id="cz" width="120" height="16" patternUnits="userSpaceOnUse"><path d="M0 5L30 3L60 7L90 4L120 5M0 8L30 6L60 10L90 7L120 8" fill="none" stroke="currentColor" stroke-width="1" opacity=".7"/><path d="${h}" stroke="currentColor" stroke-width=".6" opacity=".5"/></pattern></defs><rect width="100%" height="16" fill="url(#cz)"/>`;
+  }
+})();
+</script>
+</body>
+</html>

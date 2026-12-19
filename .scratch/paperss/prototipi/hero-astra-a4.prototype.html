@@ -1,0 +1,335 @@
+<!doctype html>
+<!-- PROTOTIPO usa e getta. Quale piega fa leggere insieme il dorso dell’edificio e il foglio A4?
+Tre studi ?variant=A|B|C. Dati del seminario dimostrativi.
+A: screenshot originale 924 × 2000, origine in alto a sinistra, x dello spigolo circa 812.
+Per ogni bordo chiaro, massimo della luminanza RGB media nelle colonne x=45..800
+entro 12 px dalla retta iniziale letta sulla foto, poi tre regressioni con residuo <6 px
+e intensità >175. Le coppie [pendenza, ordinata all'origine] in ridges sono le misure.
+A x=812: y=227,326,425,526,627,728,831,934,1039,1143,1248,1353.
+Minimi quadrati su m*x+b=y: fuga (-213.51,1272.51). Si conservano le singole rette,
+senza forzarle a convergere. Ritaglio uniforme del prospetto, fasce centrali 4..9.
+La suddivisione in fogli è un'interpretazione, non il passo delle finestre. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPERSS — Research seminars at UC3M</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400&amp;family=IBM+Plex+Mono&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#21221f;--paper:#fbfaf6;--blue:#174da0;--line:#aaa99f}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.4 "DM Sans",Arial,sans-serif}
+main{width:90%;max-width:1480px;margin:auto}
+
+
+header{height:94px;border-bottom:1px solid}
+.brand{gap:14px;font-size:14px;line-height:1.15;letter-spacing:-.02em}
+.brand b{font-size:17px}
+@media(min-width:761px){nav{display:flex;align-items:center}}
+nav{gap:clamp(22px,3vw,60px);font-size:15px}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{border:none;background:none;padding:0;font:inherit}
+a:hover,button:hover{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.link{gap:15px;border-bottom:1px solid;padding:4px 0;font-weight:500;white-space:nowrap}
+.link:after{content:"↗";font:20px/1 Arial}
+.hero{display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(42px,4.6vw,80px) 0}
+h1,h2,p,figure{margin:0}
+
+h1{font-size:min(11.25vw,185px);line-height:.96;letter-spacing:-.077em;margin-left:-.035em}
+.intro p{font-size:clamp(28px,2.77vw,46px);line-height:1.09;letter-spacing:-.034em;margin-top:24px}
+
+.intro .small{display:block;margin:0 0 23px 4px}
+
+
+
+
+
+
+
+
+
+
+
+
+#seminars{border-top:1.5px solid;display:grid;grid-template-columns:22% 53% 25%;padding:35px 0 40px}
+.label{display:flex;align-items:center;gap:10px}
+.label:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.date{font-size:clamp(23px,2.32vw,39px);letter-spacing:-.04em;margin:15px 0 1px;line-height:1.05}
+h2{font-size:clamp(30px,3vw,48px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+article{padding-right:7%}
+article p{margin-top:22px}
+article span{color:#606159}
+aside{border-left:1px solid var(--line);padding-left:12%;font-size:15px;display:grid;align-content:center;gap:19px}
+.row{align-items:flex-start;gap:13px}
+.row svg{flex:none;margin-top:1px}
+.call{border-block:1px solid;padding:24px 0;gap:24px}
+.call p{flex:1;font-size:15px}
+.call .serif{font-size:26px;letter-spacing:-.03em}
+dialog{background:var(--paper);color:inherit;width:min(520px,92%);border:1px solid;padding:32px}
+dialog::backdrop{background:#24221b45}
+dialog p{margin-top:18px}
+dialog button{float:right;font-size:26px}
+dialog a{display:inline-flex!important;margin-top:20px}
+#menu{display:none}
+@media(max-width:950px){
+#seminars{grid-template-columns:22% 50% 28%}aside{padding-left:6%;font-size:14px}
+
+}
+@media(max-width:760px){
+header{height:72px;position:relative}.brand svg{width:40px}.brand{gap:8px;font-size:12px}.brand b{font-size:14px}
+#menu{display:block;font-size:15px}nav{display:none;position:absolute;top:100%;background:var(--paper);width:100%;z-index:5;padding:20px 0;border-block:1px solid;align-items:start;flex-direction:column}
+nav.show{display:flex}
+.hero{display:block;padding:36px 0 22px}.intro .small{font-size:10px;margin:0 0 12px}
+h1{font-size:21.7vw}.intro p{margin:12px 0 14px;font-size:clamp(24px,5vw,32px)}
+
+#seminars{display:block;padding:24px 0}
+.when{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:18px;gap:6px}
+.date{font:inherit;margin:0;letter-spacing:0}.when .small{font-size:11px}.when .day{width:100%;order:2;text-align:right;margin-top:-3px}
+article{padding:0}article p{margin:14px 0 20px;font-size:15px}
+aside{border:none;padding:0;display:flex;justify-content:space-between;gap:6px;font-size:13px}.row{gap:6px}
+.call{align-items:start;flex-direction:column;gap:12px}.call p{max-width:none}
+
+}
+
+header,.brand,.link,.call,.row,figcaption{display:flex;align-items:center}
+header,.call,figcaption{justify-content:space-between}
+h1,h2,.serif{font-family:"Newsreader","Times New Roman",serif;font-weight:400}
+.small,figcaption,.switch{font:12px/1.4 "IBM Plex Mono",Menlo,monospace;text-transform:uppercase;letter-spacing:.055em}
+.blue,.brand svg,.intro .small,figcaption button{color:var(--blue)}
+body{height:100dvh;overflow:hidden}main{height:calc(100dvh - 60px);overflow:auto;width:100%;max-width:none;padding:0 max(5%, (100% - 1480px) / 2) 28px;scrollbar-width:none}
+.hero{padding:3vw 0;grid-template-columns:47% 50%;gap:3%}
+figure{width:100%;min-width:0}
+canvas{display:block;width:100%;cursor:pointer;color:var(--blue);aspect-ratio:600/360}
+figcaption{font-size:10px;color:#565650;margin:4px 4% 0}
+figcaption button{padding:6px 0}
+.A figure{grid-area:1/1}
+.A .intro{padding-top:2%}
+h1{font-size:min(11.5vw,189px)}
+
+.B main{display:grid;grid-template-columns:45% 51%;column-gap:4%;grid-template-rows:auto auto auto auto;align-content:start}
+.B header,.B .call{grid-column:1/-1}
+.B .hero{display:contents}
+.B figure{grid-area:2/1/4/2;align-self:center}
+.B canvas{aspect-ratio:1.04}
+.B .intro{padding:4vw 0 2vw}
+.B #seminars{display:block;padding:18px 0 26px}
+.B .when,.B aside{display:flex;align-items:center;gap:12px;border:0;padding:0}
+.B .date,.B .day{font:14px "DM Sans",Arial;letter-spacing:0;margin:0;text-transform:none}
+.B article{padding:0;margin:20px 0}
+.B article p{margin-top:12px}
+.B aside{gap:28px;font-size:14px}
+.B .row{align-items:center}
+.B .intro p{font-size:clamp(23px,2.1vw,38px);margin-top:8px}
+.B .intro p br{display:none}
+
+.C .hero{grid-template-columns:61% 36%;padding:2vw 0;gap:0 3%}
+.C .intro{display:contents}
+.C h1{letter-spacing:-.06em;grid-area:1/1/2/3;text-align:center;font-size:min(16vw,270px);line-height:.88}
+.C figure{grid-area:2/1/4/2}
+.C canvas{aspect-ratio:900/242}
+.C .intro .small{grid-area:2/2;align-self:end;margin:0 0 14px}
+.C .intro p{grid-area:3/2;align-self:start;margin:0}
+.switch{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#202734;color:white;border-radius:32px;display:flex;align-items:center;white-space:nowrap;box-shadow:0 3px 14px #0002;font-size:11px}
+.switch button{width:44px;height:40px;font-size:19px}
+.switch button:hover{color:#afd3ff}
+@media(max-width:950px){.call p{max-width:32%}.intro p{font-size:26px}figcaption{letter-spacing:0;margin-inline:0}}
+@media(max-width:760px){
+.hero,.C .hero{display:flex;flex-direction:column;align-items:start;gap:12px;padding:24px 0}
+figure{max-width:420px}
+.intro{width:100%}.intro p,.C .intro p{font-size:24px;margin:10px 0 0}
+h1,.B h1,.C h1{font-size:22.5vw}
+.A figure{order:-1}.A .intro{padding:0}
+.B main{display:block}.B .hero{display:flex}.B figure{order:-1}.B canvas{aspect-ratio:1.44}.B .intro{padding:0}.B .when{gap:4px}.B aside{gap:8px;font-size:13px}.B .intro p br{display:block}
+.C .intro .small{order:-1;align-self:start;margin:0}
+.C figure{max-width:none}.C canvas{aspect-ratio:650/255}
+.C .intro p{margin:0}
+.call p{max-width:none}
+}
+h1{font-optical-sizing:auto;white-space:nowrap}
+.hero{padding-block:min(3vw,34px)}
+canvas{touch-action:pan-y}
+@media(min-width:761px){.C .hero{padding-block:20px}.C .intro p{font-size:2.55vw}.B .when,.B aside{flex-wrap:wrap}}
+@media(max-width:760px){.hero,.B .hero,.C .hero{padding:22px 0}.C canvas{aspect-ratio:2.1}.C figure{order:0}.C .intro p{order:1}h1,.C h1,.B h1{font-size:22vw}.B .intro p{font-size:24px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="54" height="42" viewBox="0 0 54 42" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M2 5 14 10 26 5 39 10 52 5V32L39 37 26 32 14 37 2 32ZM14 10V37M26 5V32M39 10V37M2 10 14 15 26 10 39 15 52 10M2 15 14 20 26 15 39 20 52 15M2 20 14 25 26 20 39 25 52 20M2 25 14 30 26 25 39 30 52 25"/></svg>
+<div><b>UC3M</b><br>Getafe, Madrid</div></div>
+<button id="menu" aria-expanded="false">Menu ＋</button>
+<nav><a href="#seminars">Seminars</a><a href="#call">Call for papers</a><button data-show="about">About</button><a class="link" href="mailto:?subject=PAPERSS%20programme&body=Please%20add%20me%20to%20the%20PAPERSS%20mailing%20list.">Get the programme</a></nav>
+</header>
+<section class="hero">
+<div class="intro"><span class="small">Seminar series &nbsp; / &nbsp; 2026–27</span><h1>PAPERSS</h1>
+<p>Research seminars in <br>empirical social sciences</p></div>
+<figure>
+<canvas tabindex="0" role="button" aria-label="Turn a page of Building 18"></canvas>
+<figcaption><span>Fig. 01 · Building 18, Getafe</span><button id="turn">Turn a page ↷</button></figcaption>
+</figure>
+</section>
+<section id="seminars">
+<div class="when"><div class="label small blue">Next seminar</div><div class="date serif">14 January 2027</div><div class="day small">Thursday</div></div>
+<article><h2>Bilingual Education Reduces Ethnic Outgroup Discrimination</h2><p>Jeremy Siow <span>· University of Oxford</span></p></article>
+<aside>
+<div class="row"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="8.5"/><path d="M10 4v6l4 2"/></svg>12:30–13:30 Madrid</div>
+<div class="row"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 19Q2 12 2 8a7 7 0 1 1 14 0q0 4-7 11Z"/><circle cx="9" cy="8" r="2.5"/></svg>Room 18.0.A.11<br>Building 18, Getafe</div>
+</aside>
+</section>
+<section id="call" class="call"><span class="serif">Call for papers 2026/27</span><p>Round two is open. Deadline extended to 10 January 2027.</p><button class="link blue" data-show="present">Present your work</button></section>
+</main>
+<dialog id="about"><button aria-label="Close">×</button><h2>About PAPERSS</h2><p>PhD students at Universidad Carlos III de Madrid founded PAPERSS in 2024. We meet in Building 18 on the Getafe campus to discuss work in progress in the empirical social sciences.</p><p>PhD students and early-career researchers present for about 40 minutes, followed by questions.</p></dialog>
+<dialog id="present"><button aria-label="Close">×</button><h2>Present your work</h2><p>We welcome work in progress from PhD students and early-career researchers in the empirical social sciences.</p><p>The second round for 2026/27 is open until 10 January 2027.</p><a class="link" href="mailto:?subject=PAPERSS%202026%2F27%20%E2%80%94%20Submission%20enquiry">Request submission details</a></dialog>
+<div class="switch"><button aria-label="Previous variant">←</button><span aria-live="polite"></span><button aria-label="Next variant">→</button></div>
+<script>
+const $=s=>document.querySelector(s);
+$('#menu').onclick=()=>{let open=$('nav').classList.toggle('show');$('#menu').setAttribute('aria-expanded',open);$('#menu').textContent=open?'Close ×':'Menu ＋'};
+$('nav').onclick=()=>{if($('nav').classList.contains('show'))$('#menu').click()};
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>$('#'+b.dataset.show).showModal());
+document.querySelectorAll('dialog button').forEach(b=>b.onclick=()=>b.parentElement.close());
+const canvas=$('canvas'),g=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+const names={A:'Tracing',B:'Dog-ear',C:'Undertow'};
+let variant,W,H,N,R,frame,hover,sequence=0,events=[];
+function select(key){
+ variant=key;$('main').scrollTop=0;document.body.className=key;
+ $('.switch span').textContent=key+' / '+names[key];
+ let url=new URL(location);url.searchParams.set('variant',key);
+ try{history.replaceState(null,'',url)}catch{location.replace(url)}
+ resize()
+}
+function cycle(dir){select('ABC'[('ABC'.indexOf(variant)+dir+3)%3])}
+$('.switch button').onclick=()=>cycle(-1);
+$('.switch button:last-child').onclick=()=>cycle(1);
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('input,textarea,[contenteditable],dialog')||e.metaKey||e.altKey)return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();cycle(e.key==='ArrowRight'?1:-1)}
+});
+const ridges=[[-1.01805,1053.32],[-.92329,1075.27],[-.82589,1096.07],[-.72838,1117.24],[-.63021,1138.55],[-.53161,1160.04],[-.43141,1181.3],[-.3306,1202.84],[-.22865,1224.26],[-.12575,1245.51],[-.02361,1266.94],[.07984,1287.95]];
+const clamp=x=>Math.min(1,Math.max(0,x)),sin=x=>Math.sin(Math.PI*x);
+let scale;
+function resize(){
+ let rect=canvas.getBoundingClientRect();
+ W=variant==='A'?1100:variant==='B'?620:980; H=W*rect.height/rect.width;
+ R=variant==='A'?5:variant==='B'?4:2;
+ N=variant==='A'?50:variant==='B'?26:40;
+ scale=W/rect.width;
+ canvas.width=rect.width*Math.max(2,devicePixelRatio);canvas.height=rect.height*Math.max(2,devicePixelRatio);
+ g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+ g.strokeStyle='#104da3';g.lineJoin='round';g.lineCap='round';
+ events=[];hover=null;paint()
+}
+// Each sheet starts as 210 x 297. Shorten its width along the receding face.
+function point(c,r){
+ const fold=(1-Math.cos(Math.PI*c))/2;
+ if(variant==='A'){
+  const x=-213.51+1025.51/(1+c*(102/Math.SQRT2)*.72/1025.51);
+  let i=Math.max(0,Math.min(10,Math.floor(r+4))),k=r+4-i;
+  let y=j=>ridges[j][0]*x+ridges[j][1];
+  return [x+248,y(i)*(1-k)+y(i+1)*k-597]
+ }
+ let B=variant==='B',h=H*(B?.194:.37),step=h*(B?.81:.77)/Math.SQRT2;
+ let depth=1/(1+c*step/(W*(B?1.13:1.55)));
+ return [W*.956-c*step*depth,H*(B?.68:.59)+((r-(B?2.8:1.25))*h+fold*h*(B?.084:.046))*depth]
+}
+function line(points,a,w=.8,fill=false){
+ if(a<.012)return;
+ g.beginPath();for(let p of points)g.lineTo(...p);
+ if(fill){g.globalAlpha=clamp(a*1.6);g.fillStyle='#fbfaf6';g.fill()}
+ g.globalAlpha=clamp(a);g.lineWidth=w*scale;g.stroke()
+}
+function sheet(c,r,a,t=0){
+ if(a<.025)return;
+ let B=variant==='B',C=variant==='C',s=sin(t),hinge=c===0?1:0;
+ let [X,Y]=point(c+hinge,r),[U,V]=point(c+1-hinge,r),h=point(c+hinge,r+1)[1]-Y;
+ // u: 0 on the hinge, 1 on the free edge. The sheet turns over its hinge along the façade's own
+ // perspective (point() with a continuous column), so it starts on its slot and lands exactly on
+ // the neighbouring one: the building is recomposed, no jump when the turned sheet fades.
+ let dir=hinge?-1:1,kh=c+hinge;
+ function p(u,v){
+  if(!t)return point(kh+dir*u,r+v);
+  // A ruled sheet with a travelling bend. The free tip lags the spine.
+  let phase=t+s*(B?.24*(.55-v):C?.13*(v-.5):.035*(v-.5));
+  let theta=Math.PI*phase, curl=Math.sin(theta);
+  let [x,y]=point(kh+dir*u*Math.cos(theta),r+v), w=point(kh+dir,r+v)[0]-point(kh,r+v)[0];
+  let bend=curl*((B?.46:C?-.36:.33)*sin(u)+u*(.19*sin(v)+.15));
+  let lift=curl*(B?.47*(1-v)*u*u+.13*sin(u):C?.24*sin(u*1.5)*u+.17*u:.32*sin(u)+.12*u);
+  return [x+w*bend,y-h*lift]
+ }
+ let n=t?14:1,edge=(u,v,x,y)=>Array.from({length:n+1},(_,i)=>p(u+(x-u)*i/n,v+(y-v)*i/n));
+ line([...edge(0,0,1,0),...edge(1,0,1,1),...edge(1,1,0,1),...edge(0,1,0,0)],a,t?1.12:.72,t);
+ line(edge(.05,.955,.96,.955),a*.68,.55);
+ if(t){
+  for(let j=1;j<=16;j++){
+   let x=.04+.91*j/17;
+   line(edge(x,.04,x-.035,.94),a*(.17+.65*s*Math.pow(sin(x+t*.55),6)),.62)
+  }
+  for(let j=0;j<7;j++)line(edge(.13,.21+j*.056,j===6?.54:.83,.21+j*.056),a*.62,.58);
+ }else{
+  let count=c%2?4:9;
+  for(let i=1;i<count;i++){
+   let x=i/count;
+   line([p(x,.93),p(x+.065,.06)],a*(c%2?.24:.5),.55)
+  }
+  if((c+3*r)%5===1)for(let j=0;j<6;j++)line([p(.15,.23+j*.062),p(j===5?.58:.84,.23+j*.062)],a*.85,.6)
+ }
+}
+function paint(){
+ cancelAnimationFrame(frame);let now=performance.now();g.clearRect(0,0,W,H);
+ let B=variant==='B',C=variant==='C',moving=[];
+ events=events.filter(e=>now-e.start<(motion.matches?520:2400));
+ for(let c=N-1;c>=0;c--)for(let r=R-1;r>=0;r--){
+ let d=Math.abs(c-3);
+ let a=B?Math.max(.88-d*.106-Math.abs(r-1)*.52,.68-Math.abs(c-1)*.2-Math.abs(r-3)*.51):
+ C?.88-.073*Math.abs(c-(r?13:4))-.14*r:Math.max(.92-d*.11-r*.34,.67-.12*c-.25*Math.abs(r-3));
+ let ink=0,t=0;
+ for(let e of events){
+ let x=Math.abs(c-e.c),y=Math.abs(r-e.r),dist=C?x+y*3:B?Math.hypot(x,y*1.6):x+2*y;
+ let elapsed=now-e.start-(motion.matches?0:dist*(C?78:B?57:42));
+ if(elapsed<0)continue;
+ let progress=elapsed/e.duration,fade=motion.matches?1:clamp((1.27-progress)*3)*clamp(elapsed/90);
+ let power=fade*clamp(1-dist/(e.click?16:6));
+ a=Math.max(a,power);
+ if(!motion.matches&&progress<1.27&&(dist===0||C&&!y&&x<7||B&&!x&&y<3)){
+ t=clamp(progress);ink=fade*(e.click?1:.9)
+ }
+ }
+ if(hover&&Math.abs(c-hover.c)+Math.abs(r-hover.r)<3)a=Math.max(a,.52);
+ sheet(c,r,a*(1-ink*.88));
+ if(ink)moving.push([c,r,ink,t]);
+ let strength=clamp(1-c/(B?15:C?31:39))*(B?.48:.83);
+ line([point(c,r),point(c+1,r)],strength,.9);
+ if(r===R-1)line([point(c,R),point(c+1,R)],strength,.9)
+ }
+ line([point(0,-.12),point(0,R+.12)],.98,1.35);
+ moving.forEach(args=>sheet(...args));
+ if(events.length)frame=requestAnimationFrame(paint)
+}
+function hit(e){
+ let box=canvas.getBoundingClientRect(),x=(e.clientX-box.left)*W/box.width,y=(e.clientY-box.top)*H/box.height;
+ for(let c=0;c<N;c++){
+ let left=point(c+1,0)[0],right=point(c,0)[0];
+ if(x<left||x>right)continue;
+ let k=c+(right-x)/(right-left),top=point(k,0)[1],bottom=point(k,R)[1];
+ if(y>=top-12&&y<=bottom+12)return {c,r:Math.max(0,Math.min(R-1,Math.floor(R*(y-top)/(bottom-top))))}
+ }
+}
+function flip(p,click){
+ if(!p)return;
+ events=events.filter(e=>e.c!==p.c||e.r!==p.r).slice(-5);
+ events.push({...p,click,start:performance.now(),duration:motion.matches?520:({A:840,B:980,C:670}[variant])*(click?1.25:1)});
+ paint()
+}
+canvas.onpointermove=e=>{
+ if(e.pointerType==='touch')return;
+ let p=hit(e);if(p?.c===hover?.c&&p?.r===hover?.r)return;
+ hover=p;flip(p,false);if(!p)paint()
+};
+canvas.onpointerleave=()=>{hover=null;paint()};
+function next(){flip({c:2+sequence%4,r:variant==='B'?2:sequence%R},true);sequence++}
+canvas.onclick=e=>{let p=hit(e);if(p)flip(p,true);else next()};
+canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();next()}};
+$('#turn').onclick=next;
+window.onresize=resize;
+const initial=new URLSearchParams(location.search).get('variant');
+select(Object.hasOwn(names,initial)?initial:'A');
+</script>
+</html>

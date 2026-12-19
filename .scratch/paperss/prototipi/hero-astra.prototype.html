@@ -1,0 +1,219 @@
+<!doctype html>
+<!-- PROTOTIPO — Può la facciata dell’Edificio 18 diventare un libro aperto da sfogliare per scoprire la ricerca di PAPERSS? -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPERSS — Research seminars at UC3M</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#21221f;--paper:#fbfaf6;--red:#a33724;--line:#aaa99f}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.4 Arial,sans-serif}
+main{width:90%;max-width:1480px;margin:auto}
+header,nav,.brand,.link,.caption,.call,.row{display:flex;align-items:center}
+header,.caption,.call{justify-content:space-between}
+header{height:94px;border-bottom:1px solid}
+.brand{gap:14px;font-size:14px;line-height:1.15;letter-spacing:-.02em}
+.brand b{font-size:17px}
+nav{gap:clamp(22px,3vw,60px);font-size:15px}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{border:none;background:none;padding:0;font:inherit}
+a:hover,button:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.link{gap:15px;border-bottom:1px solid;padding:4px 0;font-weight:500;white-space:nowrap}
+.link:after{content:"↗";font:20px/1 Arial}
+.hero{display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(42px,4.6vw,80px) 0}
+h1,h2,p,figure{margin:0}
+h1,h2,.serif,.leaf strong{font-family:"Times New Roman",Times,serif;font-weight:400}
+h1{font-size:min(11.25vw,185px);line-height:.96;letter-spacing:-.077em;margin-left:-.035em}
+.intro p{font-size:clamp(28px,2.77vw,46px);line-height:1.09;letter-spacing:-.034em;margin-top:24px}
+.small,.caption,.leaf small{font:12px/1.4 Menlo,monospace;text-transform:uppercase;letter-spacing:.065em}
+.intro .small{display:block;margin:0 0 23px 4px}
+.stage{position:relative;isolation:isolate}
+#drawing{width:100%;display:block}
+.caption{margin:12px 3% 0;font-size:11px;color:#565650}
+.caption button{color:var(--red);padding:6px 0}
+.pin{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);display:grid;place-items:center}
+.pin:after{content:'+';background:var(--paper);color:var(--red);border:1px solid;border-radius:50%;width:21px;height:21px;font:19px/20px Arial}
+.pin:hover:after,.pin:focus-visible:after{color:white;background:var(--red)}
+.leaf{position:absolute;width:min(290px,85%);background:var(--paper);border:1px solid;padding:18px 20px;box-shadow:3px 3px var(--paper),4px 4px var(--ink),7px 7px var(--paper),8px 8px var(--ink);pointer-events:none;clip-path:inset(0 110% -10px 0);transition:clip-path .33s ease;z-index:2}
+.leaf.open{clip-path:inset(0 -10px -10px 0)}
+.leaf small,.red{color:var(--red)}
+.leaf strong{display:block;font-size:23px;letter-spacing:-.025em;line-height:1.07;margin:12px 0}
+.leaf span{font-size:13px}
+#seminars{border-top:1.5px solid;display:grid;grid-template-columns:22% 53% 25%;padding:35px 0 40px}
+.label{display:flex;align-items:center;gap:10px}
+.label:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.date{font-size:clamp(23px,2.32vw,39px);letter-spacing:-.04em;margin:15px 0 1px;line-height:1.05}
+h2{font-size:clamp(30px,3vw,48px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+article{padding-right:7%}
+article p{margin-top:22px}
+article span{color:#606159}
+aside{border-left:1px solid var(--line);padding-left:12%;font-size:15px;display:grid;align-content:center;gap:19px}
+.row{align-items:flex-start;gap:13px}
+.row svg{flex:none;margin-top:1px}
+.call{border-block:1px solid;padding:24px 0;gap:24px}
+.call p{flex:1;font-size:15px}
+.call .serif{font-size:26px;letter-spacing:-.03em}
+dialog{background:var(--paper);color:inherit;width:min(520px,92%);border:1px solid;padding:32px}
+dialog::backdrop{background:#24221b45}
+dialog p{margin-top:18px}
+dialog button{float:right;font-size:26px}
+dialog a{display:inline-flex!important;margin-top:20px}
+#menu{display:none}
+@media(max-width:950px){
+#seminars{grid-template-columns:22% 50% 28%}aside{padding-left:6%;font-size:14px}
+.caption{letter-spacing:0;font-size:10px}.call p{max-width:32%}.intro p{font-size:26px}
+}
+@media(max-width:760px){
+header{height:72px;position:relative}.brand svg{width:40px}.brand{gap:8px;font-size:12px}.brand b{font-size:14px}
+#menu{display:block;font-size:15px}nav{display:none;position:absolute;top:100%;background:var(--paper);width:100%;z-index:5;padding:20px 0;border-block:1px solid;align-items:start;flex-direction:column}
+nav.show{display:flex}
+.hero{display:block;padding:36px 0 22px}.intro .small{font-size:10px;margin:0 0 12px}
+h1{font-size:21.7vw}.intro p{margin:12px 0 14px;font-size:clamp(24px,5vw,32px)}
+figure{max-width:480px;margin:auto}.caption{margin:4px 0 0}
+#seminars{display:block;padding:24px 0}
+.when{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:18px;gap:6px}
+.date{font:inherit;margin:0;letter-spacing:0}.when .small{font-size:11px}.when .day{width:100%;order:2;text-align:right;margin-top:-3px}
+article{padding:0}article p{margin:14px 0 20px;font-size:15px}
+aside{border:none;padding:0;display:flex;justify-content:space-between;gap:6px;font-size:13px}.row{gap:6px}
+.call{align-items:start;flex-direction:column;gap:12px}.call p{max-width:none}
+.leaf strong{font-size:20px}.leaf{padding:12px 16px}
+}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="54" height="42" viewBox="0 0 54 42" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M2 5 14 10 26 5 39 10 52 5V32L39 37 26 32 14 37 2 32ZM14 10V37M26 5V32M39 10V37M2 10 14 15 26 10 39 15 52 10M2 15 14 20 26 15 39 20 52 15M2 20 14 25 26 20 39 25 52 20M2 25 14 30 26 25 39 30 52 25"/></svg>
+<div><b>UC3M</b><br>Getafe, Madrid</div></div>
+<button id="menu" aria-expanded="false">Menu ＋</button>
+<nav><a href="#seminars">Seminars</a><a href="#call">Call for papers</a><button data-show="about">About</button><a class="link" href="mailto:?subject=PAPERSS%20programme&body=Please%20add%20me%20to%20the%20PAPERSS%20mailing%20list.">Get the programme</a></nav>
+</header>
+<section class="hero">
+<div class="intro"><span class="small">Seminar series &nbsp; / &nbsp; 2026–27</span><h1>PAPERSS</h1>
+<p>Research seminars in<br>empirical social sciences</p></div>
+<figure>
+<div class="stage">
+<svg id="drawing" viewBox="0 0 700 400" aria-label="Building 18 folded into an open book" role="img" fill="none" stroke="currentColor" stroke-linejoin="round"></svg>
+<div class="leaf" aria-live="polite"></div>
+</div>
+<figcaption class="caption"><span>Fig. 01 &nbsp; Building 18, Getafe</span><button id="browse">Explore archive →</button></figcaption>
+</figure>
+</section>
+<section id="seminars">
+<div class="when"><div class="label small red">Next seminar</div><div class="date serif">14 January 2027</div><div class="day small">Thursday</div></div>
+<article><h2>Bilingual Education Reduces Ethnic Outgroup Discrimination</h2><p>Jeremy Siow <span>· University of Oxford</span></p></article>
+<aside>
+<div class="row"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="8.5"/><path d="M10 4v6l4 2"/></svg>12:30–13:30 Madrid</div>
+<div class="row"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 19Q2 12 2 8a7 7 0 1 1 14 0q0 4-7 11Z"/><circle cx="9" cy="8" r="2.5"/></svg>Room 18.0.A.11<br>Building 18, Getafe</div>
+</aside>
+</section>
+<section id="call" class="call"><span class="serif">Call for papers 2026/27</span><p>Round two is open. Deadline extended to 10 January 2027.</p><button class="link red" data-show="present">Present your work</button></section>
+</main>
+<dialog id="about"><button aria-label="Close">×</button><h2>About PAPERSS</h2><p>PhD students at Universidad Carlos III de Madrid founded PAPERSS in 2024. We meet in Building 18 on the Getafe campus to discuss work in progress in the empirical social sciences.</p><p>PhD students and early-career researchers present for about 40 minutes, followed by questions.</p></dialog>
+<dialog id="present"><button aria-label="Close">×</button><h2>Present your work</h2><p>We welcome work in progress from PhD students and early-career researchers in the empirical social sciences.</p><p>The second round for 2026/27 is open until 10 January 2027.</p><a class="link" href="mailto:?subject=PAPERSS%202026%2F27%20%E2%80%94%20Submission%20enquiry">Request submission details</a></dialog>
+<script>
+const $=s=>document.querySelector(s),stage=$('.stage'),leaf=$('.leaf');
+const papers=[
+['Paths Into Dixie: Why Discrimination Became Law in the American South','Daniel Urquijo (EUI)'],
+['Subsidizing Youth Public Transport: Short-term Gains, Long-term Impacts?','Giovanni Rodríguez (UCM)'],
+['Love in Times of Political Polarisation','José Miguel Rojo-Martínez (Murcia)'],
+['Increasing Paternity Leave: Impacts on Fertility and Labour Market','Natalia Carralero (UB)'],
+['The Historical Origins of Left Vote: Evidence from Spain','Nadal Perales-Oliver (UC3M)'],
+['Institutional Effects of Democratic Erosion in the European Union','Inês Duarte (EUI)'],
+['Subsidised School Meals and Children Educational Achievement','Samuel Lado (Girona)'],
+['Personality, Behaviours, and Political Preferences','Maria Rubio-Cabañez and Josep Serrano-Serrat (UC3M)']
+];
+let ink='',seed=81;
+const random=()=> (seed=seed*16807%2147483647)/2147483647;
+function line(points,w=1,o=1){
+ ink+='<polyline stroke-width="'+w+'" opacity="'+o+'" points="'+points.map(([x,y])=>x.toFixed(2)+','+y.toFixed(2)).join(' ')+'"/>';
+}
+function mix(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t)}
+function hatch(a,b,c,d,space,opacity,slant=0){
+ const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/space);
+ for(let i=1;i<n;i++){
+ let t=(i+random()*.32)/n;
+ line([mix(a,b,t),mix(d,c,Math.min(1,t+slant))],.53+random()*.27,opacity*(.62+random()*.38))
+ }
+}
+for(let side of [-1,1]){
+ // The page curves upward from the spine, then folds down at the fore edge.
+ function pt(i,j,dy=0){
+ let t=i/18,u=j/6,fold=i%2?1:0;
+ return [343+side*(t*(318-9*u)+(side===1?10:0)*t),
+ 130-104*t-23*Math.sin(Math.PI*t)+fold*7+u*(218+43*t)+dy+ (side===1?12*t:0)]
+ }
+ for(let j=0;j<6;j++){
+ for(let i=0;i<18;i++){
+ let a=pt(i,j,4),b=pt(i+1,j,4),c=pt(i+1,j+1),d=pt(i,j+1);
+ let glass=(random()<.23 || (j===4&&i<5));
+ line([a,d],.75,.85);
+ if(glass){
+ hatch(a,b,c,d,1.3,.96,.16);
+ line([d,a,b,c],1.2);
+ line([mix(a,b,.18),mix(d,c,.18)],1.9);
+ for(let k=1;k<7;k++)line([mix(a,d,k*.028),mix(b,c,k*.028)],.75,.85)
+ }else if(i%2===(side===1?0:1))hatch(a,b,c,d,2.15,.62);
+ else hatch(a,b,c,d,4,.21);
+ let h=i%2? .22:.09;
+ hatch(a,b,mix(b,c,h),mix(a,d,h),1.25,.84,.16)
+ }
+ line([pt(18,j),pt(18,j+1)],1.45)
+ }
+ for(let j=0;j<=6;j++){
+ let edge=Array.from({length:19},(_,i)=>pt(i,j));
+ line(edge,1.48);line(edge.map(([x,y])=>[x,y+3.6]),.96);
+ }
+ for(let k=0;k<12;k++){
+ let edge=[];
+ for(let i=0;i<=18;i++){
+ let [x,y]=pt(i,6);
+ edge.push([x+side*k*.92,y+5+k*1.78-(i%2)*k*.5+random()*1.25+Math.sin(i*.45)*k*.4])
+ }
+ line(edge,k===11?1.8:.65,k===11?1:.72)
+ }
+ for(let k=1;k<=5;k++){
+ let [x,y]=pt(18,0);line([[x,y+k*3],[x+k*1.8,y+k*3+2],[x+k*1.8-9,y+261+k*4.9]],.9)
+ }
+}
+line([[343,130],[343,374]],2);
+$('#drawing').innerHTML=ink;
+const coords=[[19,28],[39,43],[64,29],[85,36],[14,62],[34,70],[61,69],[80,57]];
+let current=-1,timer;
+function closeLeaf(){$("#browse").textContent="Explore archive →";clearTimeout(timer);leaf.classList.remove('open');current=-1}
+function show(i){
+ clearTimeout(timer);
+ if(i===current)return;
+ $('#browse').textContent='Next paper →';
+ current=i;
+ const [x,y]=coords[i];
+ leaf.innerHTML='<small>Archive &nbsp; / &nbsp; 0'+(i+1)+'</small><strong>'+papers[i][0]+'</strong><span>'+papers[i][1]+'</span>';
+ leaf.style.left=Math.max(0,Math.min(stage.clientWidth-leaf.offsetWidth-9,stage.clientWidth*x/100-leaf.offsetWidth/2))+'px';
+ leaf.style.top=Math.max(0,Math.min(stage.clientHeight-leaf.offsetHeight-9,stage.clientHeight*y/100-leaf.offsetHeight/2))+'px';
+ leaf.classList.add('open')
+}
+coords.forEach(([x,y],i)=>{
+ const b=document.createElement('button');b.className='pin';b.style.cssText='left:'+x+'%;top:'+y+'%';
+ b.setAttribute('aria-label','Archive: '+papers[i].join(', '));
+ b.onfocus=()=>show(i);b.onclick=()=>show(i);b.onblur=e=>{if(e.relatedTarget!==$("#browse"))closeLeaf()};stage.append(b)
+});
+stage.onpointermove=e=>{
+ if(e.pointerType!=='mouse')return;
+ const r=stage.getBoundingClientRect(),x=100*(e.clientX-r.left)/r.width,y=100*(e.clientY-r.top)/r.height;
+ let distance=Infinity,index;
+ coords.forEach(([a,b],i)=>{let d=Math.hypot(x-a,(y-b)*.57);if(d<distance){distance=d;index=i}});
+ if(distance<13)show(index);else closeLeaf()
+};
+$("#browse").onpointerenter=()=>clearTimeout(timer);
+stage.onpointerleave=e=>{if(e.pointerType==='mouse')timer=setTimeout(closeLeaf,180)};
+$('#browse').onclick=()=>show((current+1)%papers.length);
+document.onpointerdown=e=>{if(!e.target.closest('figure')||e.target.closest('.stage')&&!e.target.closest('button'))closeLeaf()};
+document.onkeydown=e=>{if(e.key==='Escape')closeLeaf()};
+window.onresize=closeLeaf;
+$('#menu').onclick=()=>{let open=$('nav').classList.toggle('show');$('#menu').setAttribute('aria-expanded',open);$('#menu').textContent=open?'Close ×':'Menu ＋'};
+$('nav').onclick=()=>{if($('nav').classList.contains('show'))$('#menu').click()};
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>$('#'+b.dataset.show).showModal());
+document.querySelectorAll('dialog button').forEach(b=>b.onclick=()=>b.parentElement.close());
+</script>
+</html>

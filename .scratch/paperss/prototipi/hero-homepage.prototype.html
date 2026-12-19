@@ -1,0 +1,434 @@
+<!doctype html>
+<!--
+  PROTOTIPO USA E GETTA — non è codice di produzione.
+  Domanda: che aspetto ha la hero della home PAPERSS ispirata alla facciata dell'edificio 18 (UC3M, Getafe)?
+  Tre varianti della hero sulla stessa pagina, switchabili con ?variant=A|B|C, la barra in basso o le frecce ← →.
+  Contenuti d'esempio: titoli e relatori reali dall'archivio 2025, data del "prossimo seminario" fittizia.
+  Avvio: aprire questo file nel browser (doppio clic).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAPERSS hero · prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terra:#a2473a; --terra-d:#83372c; --terra-l:#b9604f; --terra-dd:#6e2e25;
+  --paper:#f4f0e8; --white:#fffdf9; --ledge:#ebe7e0;
+  --ink:#1b1f3a; --ink-2:#555a73; --navy:#1d2452;
+  --serif:'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans:'Instrument Sans', system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper)}
+body{color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mark{font:700 22px/1 var(--serif);letter-spacing:.06em}
+.btn{display:inline-flex;align-items:center;gap:.5em;font:600 14px/1 var(--sans);letter-spacing:.01em;padding:14px 20px;border:1.5px solid currentColor;border-radius:2px;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--white)}
+
+/* ───────────── A · FACCIATA ───────────── */
+.va{position:relative;height:100vh;min-height:700px;overflow:hidden;background:var(--terra)}
+.va-nav{position:relative;z-index:3;height:64px;display:flex;align-items:center;gap:32px;padding:0 clamp(16px,4vw,56px);background:var(--ledge);box-shadow:0 6px 10px -4px rgba(30,10,10,.45)}
+.va-nav nav{display:flex;gap:28px;margin-left:auto;font:500 14px var(--sans)}
+.va-nav .sub{font:600 13px var(--sans);border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.va-facade{position:absolute;inset:64px 0 0 0;overflow:hidden}
+.va-row{display:flex;height:70px}
+.va-cell{flex:0 0 88px;height:70px;position:relative;transform:skewY(3deg);
+  background:linear-gradient(90deg,var(--terra-l),var(--terra) 49%,var(--terra-d) 50%,#93402f);
+  border-bottom:6px solid var(--ledge);box-shadow:0 5px 6px -3px rgba(30,10,10,.4)}
+.va-cell:nth-child(even){transform:skewY(-3deg);background:linear-gradient(90deg,#93402f,var(--terra-d) 50%,var(--terra) 51%,var(--terra-l))}
+.va-pane{position:absolute;left:14px;right:14px;top:11px;bottom:12px;perspective:260px;opacity:0;transform:scale(.6);transition:opacity .25s, transform .4s cubic-bezier(.2,.8,.2,1)}
+.va-cell.on .va-pane{opacity:1;transform:none}
+.va-paper{position:absolute;inset:0;background:var(--white);display:grid;place-items:center;overflow:hidden;padding:2px}
+.va-paper span{font:italic 400 12.5px/1.05 var(--serif);color:var(--ink);text-align:center;transform:skewY(-3deg)}
+.va-cell:nth-child(even) .va-paper span{transform:skewY(3deg)}
+.va-sh{position:absolute;top:0;bottom:0;width:50%;background:var(--terra-dd);border:1px solid rgba(255,253,249,.75);backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.va-sh.l{left:0;transform-origin:left center}
+.va-sh.r{right:0;transform-origin:right center}
+.va-cell.open .va-sh.l{transform:rotateY(-112deg)}
+.va-cell.open .va-sh.r{transform:rotateY(112deg)}
+.va-pane::before,.va-pane::after{content:"";position:absolute;inset:-3px;border:1.5px solid rgba(255,253,249,.95);pointer-events:none;z-index:2}
+.va-pane::before{transform:rotate(-1.4deg) translate(1px,-1px)}
+.va-pane::after{transform:rotate(1deg) translate(-2px,1px);border-color:rgba(255,253,249,.5)}
+.va-cell.on .va-pane::before{animation:draw .45s ease-out both}
+.va-cell.on .va-pane::after{animation:draw .5s .12s ease-out both}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+.va-slab{position:absolute;z-index:2;left:clamp(16px,5vw,72px);bottom:0;width:min(640px,calc(100% - 32px));background:var(--white);
+  padding:84px clamp(22px,3.4vw,48px) 36px;clip-path:polygon(0 48px,100% 0,100% 100%,0 100%)}
+.eyebrow{font:600 11.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+.va-slab h1{font:400 clamp(36px,4.6vw,62px)/1.02 var(--serif);letter-spacing:-.02em;margin:14px 0 30px}
+.va-slab h1 em{color:var(--terra)}
+.va-next{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid rgba(27,31,58,.2)}
+.va-date b{display:block;font:500 58px/.85 var(--serif)}
+.va-date span{display:block;font:500 12px/1.4 var(--sans);margin-top:8px;color:var(--ink-2)}
+.label{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.va-next .title{font:italic 400 22px/1.15 var(--serif);margin:6px 0 8px}
+.va-next .meta{font:400 14px/1.4 var(--sans);color:var(--ink-2)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.va-call{margin-top:18px;font:400 13.5px/1.4 var(--sans);color:var(--ink-2)}
+.va-call b{color:var(--terra)}
+
+/* ───────────── B · LIBRO APERTO ───────────── */
+.vb{position:relative;min-height:100vh;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.vb-trail{position:absolute;inset:0;perspective:1100px;overflow:hidden;pointer-events:none;z-index:0}
+.vb-pg{position:absolute;width:54px;height:72px;transform-origin:left center;border:1px dashed rgba(27,31,58,.35);
+  animation:vbpg 2.6s cubic-bezier(.45,.05,.35,1) forwards;padding:7px 6px;overflow:hidden}
+.vb-pg span{display:block;font:italic 400 7px/1.15 var(--serif);color:rgba(27,31,58,.65);opacity:0;animation:vbtx 2.6s forwards}
+.vb-pg::after{content:"";position:absolute;left:6px;right:6px;top:30px;bottom:9px;opacity:0;
+  background:repeating-linear-gradient(to bottom,rgba(27,31,58,.2) 0 1px,transparent 1px 5px);animation:vbtx 2.6s forwards}
+@keyframes vbpg{
+  0%{opacity:0;transform:rotateY(0) scale(.9)}
+  12%{opacity:1;background:transparent;transform:rotateY(0) scale(1)}
+  28%{background:var(--white);border-style:solid;border-color:rgba(27,31,58,.18);box-shadow:0 1px 0 rgba(27,31,58,.05)}
+  55%{transform:rotateY(0);box-shadow:0 1px 0 rgba(27,31,58,.05)}
+  80%{opacity:.8;box-shadow:-8px 4px 14px rgba(27,31,58,.12)}
+  100%{opacity:0;background:var(--white);border-style:solid;border-color:rgba(27,31,58,.18);transform:rotateY(-175deg)}
+}
+@keyframes vbtx{0%,22%{opacity:0}38%,70%{opacity:1}100%{opacity:0}}
+.vb-head{position:relative;z-index:1;display:flex;align-items:baseline;gap:28px;padding:26px clamp(16px,4vw,56px) 18px;border-bottom:1px solid var(--ink);margin:0 clamp(16px,4vw,56px);padding-left:0;padding-right:0}
+.vb-head nav{display:flex;gap:26px;margin-left:auto;font:500 14px var(--sans)}
+.vb-head .sub{font:600 13px var(--sans);color:var(--terra)}
+.vb-book{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:1fr 1px 1fr;margin:0 clamp(16px,4vw,56px)}
+.vb-page{position:relative;padding:44px clamp(16px,4vw,64px) 72px}
+.vb-page.left{padding-left:0}
+.vb-page.right{padding-right:0}
+.vb-spine{background:linear-gradient(to bottom,transparent,rgba(27,31,58,.35) 12%,rgba(27,31,58,.35) 88%,transparent);box-shadow:0 0 28px 10px rgba(27,31,58,.05)}
+.runhead{font:600 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.vb-title{font:500 clamp(68px,10.5vw,168px)/.86 var(--serif);letter-spacing:-.035em;color:var(--terra);margin:36px 0 22px}
+.vb-sub{font:400 clamp(24px,2.6vw,36px)/1.15 var(--serif);max-width:16ch}
+.vb-sub em{font-style:italic}
+.vb-body{font:400 16px/1.55 var(--serif);color:var(--ink-2);max-width:40ch;margin-top:26px}
+.folio{position:absolute;bottom:24px;font:italic 400 15px var(--serif);color:var(--ink-2)}
+.left .folio{left:0}.right .folio{right:0}
+.vb-date{display:flex;align-items:flex-end;gap:18px;margin:26px 0 20px}
+.vb-date .d{font:400 clamp(88px,9vw,132px)/.78 var(--serif);color:var(--ink)}
+.vb-date span:last-child{font:500 14px/1.45 var(--sans);color:var(--ink-2);padding-bottom:4px}
+.vb-page h2{font:italic 400 clamp(26px,2.5vw,34px)/1.12 var(--serif);max-width:22ch}
+.vb-page .who{font:500 15px/1.5 var(--sans);margin-top:12px}
+.vb-page .where{font:400 14px/1.5 var(--sans);color:var(--ink-2)}
+.vb-rule{height:1px;background:rgba(27,31,58,.22);margin:34px 0 18px}
+.vb-call{font:400 18px/1.45 var(--serif);margin-top:8px;max-width:36ch}
+.vb-call a{color:var(--terra);font-weight:600;border-bottom:1px solid currentColor}
+.vb-pleats{position:relative;z-index:1;height:58px;flex:none;
+  background:
+    linear-gradient(to bottom,var(--ledge) 0 5px,transparent 5px 27px,var(--ledge) 27px 32px,transparent 32px 53px,var(--ledge) 53px),
+    repeating-linear-gradient(90deg,var(--terra-l) 0 18px,var(--terra) 18px 34px,var(--terra-d) 34px 36px,#93402f 36px 52px)}
+
+/* ───────────── C · PIEGHE ───────────── */
+.vc{position:relative;min-height:100vh;background:var(--navy);color:var(--white);overflow:hidden}
+.vc-nav{display:flex;align-items:center;gap:32px;height:68px;padding:0 clamp(16px,4vw,56px)}
+.vc-nav nav{display:flex;gap:28px;margin-left:auto;font:500 14px var(--sans);color:rgba(255,253,249,.85)}
+.vc-nav .sub{font:600 13px var(--sans);border:1.5px solid rgba(255,253,249,.8);padding:8px 12px;border-radius:2px}
+.vc-stack{position:relative;perspective:1300px;padding:18px 0 110px}
+.vc-h1{font-weight:inherit;font-size:inherit}
+.vc-strip{display:block;position:relative;background:var(--terra);border-top:5px solid var(--ledge);transform-origin:center;will-change:transform}
+.vc-strip::before,.vc-strip::after{content:"";position:absolute;inset:0;pointer-events:none}
+.vc-strip::before{background:#fff;opacity:var(--hl,0)}
+.vc-strip::after{background:#000;opacity:var(--sh,0)}
+.vc-strip.paper{background:var(--white);color:var(--ink)}
+.vc-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:28px;height:100%;padding:0 clamp(16px,5vw,72px)}
+.vc-strip.big{height:clamp(76px,10.5vw,148px)}
+.vc-strip.small{height:58px}
+.vc-strip.info{min-height:112px;height:auto}
+.vc-strip.info .vc-in{padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
+.vc-h{font:400 clamp(48px,9vw,136px)/1 var(--serif);letter-spacing:-.025em;white-space:nowrap}
+.vc-h em{font-style:italic}
+.vc-rev{font:italic 400 14px/1.3 var(--serif);text-align:right;max-width:32ch;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;color:rgba(255,253,249,.92)}
+.vc-rev small{display:block;font:600 10px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;font-style:normal;opacity:.7}
+.vc-strip.paper .vc-rev{color:var(--ink-2)}
+.vc-strip.flat .vc-rev{opacity:1;transform:none}
+.vc-info-main .label{color:var(--terra)}
+.vc-info-main .t{font:italic 400 clamp(20px,2.2vw,28px)/1.2 var(--serif);margin:4px 0 4px}
+.vc-info-main .m{font:400 14px/1.4 var(--sans);color:var(--ink-2)}
+.vc-strip:not(.paper) .vc-info-main .label{color:rgba(255,253,249,.75)}
+.vc-strip:not(.paper) .m{color:rgba(255,253,249,.85)}
+.vc-strip .btn.light{color:var(--white)}
+.vc-strip.paper .btn.primary{background:var(--terra);border-color:var(--terra)}
+
+/* ───────────── barra del prototipo (non fa parte del design) ───────────── */
+.proto-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:4px;
+  background:#0c0c0c;color:#fff;border-radius:999px;padding:5px;font:500 13px/1 system-ui,-apple-system,sans-serif;
+  box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.12);max-width:calc(100vw - 24px)}
+.proto-bar button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.proto-bar button:hover{background:#2a2a2a}
+.proto-tag{background:#ffd84d;color:#000;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px;margin-right:4px}
+.proto-label{padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media (max-width:820px){
+  .va-nav nav,.vb-head nav,.vc-nav nav{display:none}
+  .va-nav .sub,.vb-head .sub,.vc-nav .sub{margin-left:auto}
+  .va-slab{padding-top:70px}
+  .vb-book{grid-template-columns:1fr}
+  .vb-spine{display:none}
+  .vb-page{padding:32px 0 64px}
+  .vc-rev{display:none}
+  .proto-tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .va-pane,.va-sh{transition-duration:.01s}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<div class="proto-bar" role="toolbar" aria-label="Varianti del prototipo">
+  <span class="proto-tag" title="Contenuti d'esempio: titoli reali dall'archivio, data fittizia">Prototipo</span>
+  <button type="button" data-dir="-1" aria-label="Variante precedente">←</button>
+  <span class="proto-label"></span>
+  <button type="button" data-dir="1" aria-label="Variante successiva">→</button>
+</div>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Archivio reale (Fall 2025), usato come testo che le finestre / pagine rivelano.
+const ARCHIVE = [
+  ['Paths Into Dixie: Why Discrimination Became Law in the American South','Daniel Urquijo','European University Institute'],
+  ['Bilingual Education Reduces Ethnic Outgroup Discrimination','Jeremy Siow','University of Oxford'],
+  ['Subsidizing Youth Public Transport: Short-term Gains, Long-term Impacts?','Giovanni Rodríguez','Universidad Complutense de Madrid'],
+  ['Love in Times of Political Polarisation','José Miguel Rojo-Martínez','Universidad de Murcia'],
+  ['Increasing Paternity Leave: Impacts on Fertility and Labour Market','Natalia Carralero','Universitat de Barcelona'],
+  ['The Historical Origins of Left Vote: Evidence from Spain','Nadal Perales-Oliver','UC3M'],
+  ['Institutional Effects of Democratic Erosion in the European Union','Inês Duarte','European University Institute'],
+  ['Subsidised School Meals and Children Educational Achievement','Samuel Lado','Universitat de Girona'],
+  ['Personality, Behaviours, and Political Preferences','Maria Rubio-Cabañez and Josep Serrano-Serrat','UC3M'],
+];
+// Prossimo seminario: DATI D'ESEMPIO (titolo d'archivio, data inventata).
+const NEXT = {
+  d:'14', mon:'January 2027', short:'Jan 2027', wd:'Thursday', time:'12:30–13:30',
+  title:'Bilingual Education Reduces Ethnic Outgroup Discrimination',
+  who:'Jeremy Siow', aff:'University of Oxford', room:'Room 18.0.A.11 · Building 18, Getafe',
+};
+const CALL = 'Call for papers 2026/27 is open. The second round has been extended to 10 January 2027.';
+
+/* ───────────── A · Facciata ───────────── */
+function htmlA(){ return `
+<section class="va">
+  <header class="va-nav">
+    <a class="mark" href="#">PAPERSS</a>
+    <nav><a href="#">Seminars</a><a href="#">Call for papers</a><a href="#">About</a></nav>
+    <a class="sub" href="#">Get the programme</a>
+  </header>
+  <div class="va-facade" aria-hidden="true"></div>
+  <div class="va-slab">
+    <p class="eyebrow">Seminar series in empirical social science · UC3M</p>
+    <h1>Empirical social science, <em>one paper</em> at a time.</h1>
+    <div class="va-next">
+      <div class="va-date"><b>${NEXT.d}</b><span>${NEXT.short}<br>Thu · 12:30</span></div>
+      <div>
+        <p class="label">Next seminar</p>
+        <p class="title">${NEXT.title}</p>
+        <p class="meta">${NEXT.who}, ${NEXT.aff}<br>${NEXT.room}</p>
+      </div>
+    </div>
+    <div class="actions"><a class="btn primary" href="#">Present your work</a><a class="btn" href="#">All seminars</a></div>
+    <p class="va-call">Call 2026/27 open — second round extended to <b>10 January</b>.</p>
+  </div>
+</section>`; }
+
+function initA(sec){
+  const fac = sec.querySelector('.va-facade');
+  const CW = 88, CH = 70;
+  let rows = [], resizeT, ambient;
+  function build(){
+    const nCols = Math.ceil(fac.clientWidth / CW) + 1, nRows = Math.ceil(fac.clientHeight / CH) + 1;
+    let h = '';
+    for (let r = 0; r < nRows; r++){
+      const it = ARCHIVE[r % ARCHIVE.length];
+      const seq = (it[0] + ' — ' + it[1]).split(' ');
+      h += '<div class="va-row">';
+      for (let c = 0; c < nCols; c++){
+        h += `<div class="va-cell"><div class="va-pane"><div class="va-paper"><span>${esc(seq[c % seq.length])}</span></div><i class="va-sh l"></i><i class="va-sh r"></i></div></div>`;
+      }
+      h += '</div>';
+    }
+    fac.innerHTML = h;
+    rows = [...fac.children].map(r => [...r.children]);
+  }
+  function open(cell){
+    if (!cell || cell.dataset.busy) return;
+    cell.dataset.busy = 1;
+    cell.classList.add('on');
+    setTimeout(() => cell.classList.add('open'), 160);
+    setTimeout(() => cell.classList.remove('open'), 2600);
+    setTimeout(() => { cell.classList.remove('on'); delete cell.dataset.busy; }, 3300);
+  }
+  function onMove(e){
+    if (e.target.closest('.va-slab, .va-nav')) return;
+    const r = fac.getBoundingClientRect();
+    const row = Math.floor((e.clientY - r.top) / CH), col = Math.floor((e.clientX - r.left) / CW);
+    open(rows[row]?.[col]);
+  }
+  const onResize = () => { clearTimeout(resizeT); resizeT = setTimeout(build, 200); };
+  build();
+  sec.addEventListener('pointermove', onMove);
+  addEventListener('resize', onResize);
+  if (!RM) ambient = setInterval(() => {
+    const row = rows[Math.floor(Math.random() * rows.length)];
+    row && open(row[Math.floor(Math.random() * row.length)]);
+  }, 650);
+  return () => { removeEventListener('resize', onResize); clearInterval(ambient); };
+}
+
+/* ───────────── B · Libro aperto ───────────── */
+function htmlB(){ return `
+<section class="vb">
+  <div class="vb-trail" aria-hidden="true"></div>
+  <header class="vb-head">
+    <a class="mark" href="#">PAPERSS</a>
+    <nav><a href="#">Seminars</a><a href="#">Call for papers</a><a href="#">About</a></nav>
+    <a class="sub" href="#">Get the programme →</a>
+  </header>
+  <div class="vb-book">
+    <div class="vb-page left">
+      <p class="runhead">Seminar series · Universidad Carlos III de Madrid · Since 2024</p>
+      <h1 class="vb-title">PAPERSS</h1>
+      <p class="vb-sub">Empirical social science, <em>one paper at a time.</em></p>
+      <p class="vb-body">Founded by PhD students at UC3M. Doctoral and early-career researchers present empirical work in progress — about forty minutes, then questions.</p>
+      <p class="folio">i</p>
+    </div>
+    <div class="vb-spine" aria-hidden="true"></div>
+    <div class="vb-page right">
+      <p class="runhead">Next seminar</p>
+      <div class="vb-date"><span class="d">${NEXT.d}</span><span>${NEXT.mon}<br>${NEXT.wd}, ${NEXT.time} (Madrid)</span></div>
+      <h2>${NEXT.title}</h2>
+      <p class="who">${NEXT.who}, ${NEXT.aff}</p>
+      <p class="where">${NEXT.room}</p>
+      <div class="actions"><a class="btn primary" href="#">All seminars</a><a class="btn" href="#">Read abstract</a></div>
+      <div class="vb-rule"></div>
+      <p class="runhead">Call for papers 2026/27</p>
+      <p class="vb-call">Open — second round extended to 10 January 2027. <a href="#">Present your work</a></p>
+      <p class="folio">ii</p>
+    </div>
+  </div>
+  <div class="vb-pleats" aria-hidden="true"></div>
+</section>`; }
+
+function initB(sec){
+  const trail = sec.querySelector('.vb-trail');
+  const GW = 62, GH = 82, last = new Map();
+  let ambient;
+  function spawn(x, y){
+    const c = Math.floor(x / GW), r = Math.floor(y / GH), k = c + ',' + r, now = performance.now();
+    if (now - (last.get(k) || 0) < 1700 || trail.childElementCount > 80) return;
+    last.set(k, now);
+    const it = ARCHIVE[Math.abs(c * 7 + r * 3) % ARCHIVE.length];
+    const p = document.createElement('div');
+    p.className = 'vb-pg';
+    p.style.left = (c * GW + 4) + 'px';
+    p.style.top = (r * GH + 5) + 'px';
+    p.innerHTML = `<span>${esc(it[0])}</span>`;
+    p.addEventListener('animationend', e => { if (e.target === p && e.animationName === 'vbpg') p.remove(); });
+    trail.append(p);
+  }
+  function onMove(e){
+    const r = sec.getBoundingClientRect();
+    spawn(e.clientX - r.left, e.clientY - r.top);
+  }
+  sec.addEventListener('pointermove', onMove);
+  if (!RM) ambient = setInterval(() => spawn(Math.random() * sec.clientWidth, Math.random() * sec.clientHeight), 520);
+  return () => clearInterval(ambient);
+}
+
+/* ───────────── C · Pieghe ───────────── */
+function htmlC(){
+  const rev = i => { const it = ARCHIVE[i]; return `<span class="vc-rev"><small>From the archive</small>${esc(it[0])} — ${esc(it[1])}</span>`; };
+  return `
+<section class="vc">
+  <header class="vc-nav">
+    <a class="mark" href="#">PAPERSS</a>
+    <nav><a href="#">Seminars</a><a href="#">Call for papers</a><a href="#">About</a></nav>
+    <a class="sub" href="#">Get the programme</a>
+  </header>
+  <div class="vc-stack">
+    <div class="vc-strip small paper"><div class="vc-in"><span class="eyebrow">Seminar series · Universidad Carlos III de Madrid · Since 2024</span></div></div>
+    <h1 class="vc-h1">
+      <span class="vc-strip big"><span class="vc-in"><span class="vc-h">Empirical</span>${rev(0)}</span></span>
+      <span class="vc-strip big"><span class="vc-in"><span class="vc-h">social science,</span>${rev(3)}</span></span>
+      <span class="vc-strip big"><span class="vc-in"><span class="vc-h"><em>one paper</em></span>${rev(5)}</span></span>
+      <span class="vc-strip big"><span class="vc-in"><span class="vc-h"><em>at a time.</em></span>${rev(6)}</span></span>
+    </h1>
+    <div class="vc-strip info paper"><div class="vc-in">
+      <div class="vc-info-main">
+        <p class="label">Next seminar · ${NEXT.wd} ${NEXT.d} ${NEXT.mon} · ${NEXT.time}</p>
+        <p class="t">${NEXT.title}</p>
+        <p class="m">${NEXT.who}, ${NEXT.aff} — ${NEXT.room}</p>
+      </div>
+      <a class="btn primary" href="#">All seminars</a>
+    </div></div>
+    <div class="vc-strip info"><div class="vc-in">
+      <div class="vc-info-main">
+        <p class="label">Call for papers 2026/27 · open</p>
+        <p class="t">Second round extended to 10 January 2027.</p>
+      </div>
+      <a class="btn light" href="#">Present your work</a>
+    </div></div>
+  </div>
+</section>`; }
+
+function initC(sec){
+  const stack = sec.querySelector('.vc-stack');
+  const strips = [...sec.querySelectorAll('.vc-strip')];
+  const BASE = 34, ang = strips.map((_, i) => (i % 2 ? 1 : -1) * BASE);
+  let py = null, lastMove = -1e9, raf;
+  const onMove = e => { py = e.clientY - stack.getBoundingClientRect().top; lastMove = performance.now(); };
+  const onLeave = () => { lastMove = -1e9; };
+  sec.addEventListener('pointermove', onMove);
+  sec.addEventListener('pointerleave', onLeave);
+  function frame(t){
+    const active = performance.now() - lastMove < 2500;
+    let fy = active ? py : (RM ? -9999 : stack.clientHeight * (0.5 + 0.55 * Math.sin(t / 2400)));
+    strips.forEach((s, i) => {
+      const mid = s.offsetTop + s.offsetHeight / 2;
+      const p = Math.max(0, 1 - Math.abs(fy - mid) / 210);
+      const target = (i % 2 ? 1 : -1) * BASE * (1 - p);
+      ang[i] += (target - ang[i]) * 0.1;
+      const a = ang[i];
+      s.style.transform = `rotateX(${a.toFixed(2)}deg)`;
+      s.style.setProperty('--sh', a > 0 ? (a / BASE * 0.32).toFixed(3) : 0);
+      s.style.setProperty('--hl', a < 0 ? (-a / BASE * 0.10).toFixed(3) : 0);
+      s.classList.toggle('flat', Math.abs(a) < BASE * 0.3);
+    });
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+  return () => cancelAnimationFrame(raf);
+}
+
+/* ───────────── switcher ───────────── */
+const VARIANTS = {
+  A: {name:'Facciata', desc:'la facciata si apre in finestre', html:htmlA, init:initA},
+  B: {name:'Libro aperto', desc:'pagine che si formano e si girano', html:htmlB, init:initB},
+  C: {name:'Pieghe', desc:'fasce a soffietto che si distendono', html:htmlC, init:initC},
+};
+const KEYS = Object.keys(VARIANTS);
+const root = document.getElementById('root'), label = document.querySelector('.proto-label');
+let current, cleanup;
+function render(key){
+  if (!VARIANTS[key]) key = 'A';
+  cleanup && cleanup();
+  current = key;
+  const v = VARIANTS[key];
+  root.innerHTML = v.html();
+  cleanup = v.init(root.firstElementChild);
+  label.textContent = `${key} · ${v.name} — ${v.desc}`;
+  try { const u = new URL(location.href); u.searchParams.set('variant', key); history.replaceState(null, '', u); } catch (_) {}
+}
+function step(dir){ render(KEYS[(KEYS.indexOf(current) + dir + KEYS.length) % KEYS.length]); }
+document.querySelectorAll('.proto-bar button').forEach(b => b.addEventListener('click', () => step(+b.dataset.dir)));
+addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea, [contenteditable]')) return;
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+render(new URLSearchParams(location.search).get('variant')?.toUpperCase() || 'A');
+</script>
+</body>
+</html>
