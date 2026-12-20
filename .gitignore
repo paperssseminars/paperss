@@ -5,3 +5,16 @@ Thumbs.db
 !.env.example
 node_modules/
 .next/
+build/
+dist/
+out/
+coverage/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+.test-*/
+*.db*
+*.sqlite*
+*.sql
+*.pem
+*.key

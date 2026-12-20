@@ -1,0 +1,59 @@
+import { events, settings, currentCall } from '@/content'
+import { Card, EventClock, Visit, seriesLabel } from '../shared'
+export const metadata = { title: 'Seminars' }
+export default async function Seminars() {
+  const [list, site, call] = await Promise.all([events(), settings(), currentCall()])
+  const { programme, archive, cancelled, now } = list
+  return (
+    <>
+      <EventClock {...list} />
+      <section className="opening">
+        <div>
+          <p className="meta">{seriesLabel(call, 'Programme')}</p>
+          <h1>Seminars</h1>
+        </div>
+        <div className="block">
+          <p>
+            Join us in Getafe or online. All times are local to Madrid. Check the room and joining
+            details for each seminar.
+          </p>
+          <a className="link" href="#archive">
+            Browse past seminars
+          </a>
+        </div>
+      </section>
+      {programme.map((s, i) => (
+        <Card first={i === 0} s={s} now={now} key={s.id} />
+      ))}
+      {cancelled.map((s) => (
+        <Card s={s} now={now} key={s.id} />
+      ))}
+      {programme.length === 0 && (
+        <section className="split">
+          <h2>No upcoming seminars</h2>
+          <div className="block">
+            <p>
+              We’ll share the next dates with our mailing list. You can still explore previous talks
+              below.
+            </p>
+            <a className="link" href="#mailing">
+              Get the programme
+            </a>
+          </div>
+        </section>
+      )}
+      <section id="archive">
+        <h2>Past seminars</h2>
+        {[...archive].map(([period, items]) => (
+          <section key={period}>
+            <h3 className="meta">{period}</h3>
+            {items.map((s) => (
+              <Card s={s} now={now} key={s.id} />
+            ))}
+          </section>
+        ))}
+      </section>
+      <Visit site={site} title="Attending in person" />
+    </>
+  )
+}

@@ -1,0 +1,50 @@
+{
+  "name": "paperss",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack -H 127.0.0.1 -p 3210",
+    "start": "next start -H 127.0.0.1 -p 3210",
+    "build": "next build --webpack",
+    "typecheck": "tsc --noEmit",
+    "generate": "payload generate:types && payload generate:importmap",
+    "seed": "tsx --env-file=.env scripts/seed.ts",
+    "test": "tsx --env-file=.env --test tests/*.test.ts",
+    "smoke": "node --env-file=.env scripts/smoke.mjs",
+    "check": "npm run typecheck && npm test && npm run build && npm run smoke",
+    "test:ui": "npm run smoke -- --ui"
+  },
+  "devDependencies": {
+    "@types/luxon": "3.7.6",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "node": "24.24.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@payloadcms/db-sqlite": "4.0.0-beta.15",
+    "@payloadcms/next": "4.0.0-beta.15",
+    "@payloadcms/richtext-lexical": "4.0.0-beta.15",
+    "@payloadcms/ui": "4.0.0-beta.15",
+    "graphql": "16.15.0",
+    "luxon": "3.7.2",
+    "next": "16.5.3",
+    "payload": "4.0.0-beta.15",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "dompurify": "3.5.2",
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
+  }
+}
