@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { mkdtemp, rm } from 'node:fs/promises'
 import path from 'node:path'
+import { setFlagsFromString } from 'node:v8'
+import { runInNewContext } from 'node:vm'
 import { instant, phase, schedule } from '../src/schedule'
 import { proposal } from '../src/proposal'
 import { rich } from '../src/cms/paragraph'
@@ -80,8 +82,14 @@ test('Payload integration on an isolated local database', async (t) => {
   const { default: config } = await import('../src/payload.config')
   const cms = await getPayload({ config })
   t.after(async () => {
+    // Windows cannot delete an open file. Payload leaves the SQLite client open, and the
+    // driver only releases the file once its statements have been garbage collected.
+    const { client } = cms.db as unknown as { client: { close(): void } }
     await cms.destroy()
-    await rm(dir, { recursive: true, force: true })
+    client.close()
+    setFlagsFromString('--expose-gc')
+    runInNewContext('gc')()
+    await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
   })
   const admin = { overrideAccess: true } as const
   const account = await cms.create({

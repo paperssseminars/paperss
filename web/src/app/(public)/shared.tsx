@@ -12,11 +12,12 @@ export function fullDate(day: string, weekday = false) {
     .setLocale('en-GB')
     .toFormat(weekday ? 'cccc d LLLL yyyy' : 'd LLLL yyyy')
 }
-export function Deadline({ call, now }: { call: Call; now: number }) {
+export function nextDeadline(call: Call, now: number) {
   const today = DateTime.fromMillis(now, { zone }).toISODate()!
-  const deadline = call.deadlines
-    ?.filter((d) => d.day >= today)
-    .sort((a, b) => a.day.localeCompare(b.day))[0]
+  return call.deadlines?.filter((d) => d.day >= today).sort((a, b) => a.day.localeCompare(b.day))[0]
+}
+export function Deadline({ call, now }: { call: Call; now: number }) {
+  const deadline = nextDeadline(call, now)
   if (!deadline) return <p>Submissions are open.</p>
   return (
     <p>
@@ -39,7 +40,7 @@ export function Visit({ site, title }: { site: Setting; title: string }) {
         <p>{site.venue}</p>
         <p>{site.attendance} Check the programme for the room and start time before you travel.</p>
         <a className="link" href={'mailto:' + site.email + '?subject=Seminar%20attendance'}>
-          Request a visit
+          Request a visit by email
         </a>
       </div>
     </section>
@@ -57,31 +58,31 @@ function Abstract({ text }: { text?: string | null }) {
     </details>
   )
 }
-function Bio({ s }: { s: Seminar }) {
+function Bio({ s, named = false }: { s: Seminar; named?: boolean }) {
+  if (!named && !s.photo && !s.position && !s.bio && !s.profile) return null
   return (
-    <>
+    <div className="profile">
       {s.photo && <img src={s.photo} alt={s.speaker} width={156} referrerPolicy="no-referrer" />}
-      {s.position && <p>{s.position}</p>}
-      {s.bio && <p className="multiline">{s.bio}</p>}
-      {s.profile && (
-        <a className="link" href={s.profile}>
-          Speaker profile
-        </a>
-      )}
-    </>
+      <div className="block">
+        {named && (
+          <p>
+            <strong>{s.speaker}</strong>
+          </p>
+        )}
+        {s.position && <p>{s.position}</p>}
+        {s.bio && <p className="multiline">{s.bio}</p>}
+        {s.profile && (
+          <a className="link" href={s.profile}>
+            Speaker profile
+          </a>
+        )}
+      </div>
+    </div>
   )
 }
 function Past({ s }: { s: Seminar }) {
   const extra =
-    s.start ||
-    s.photo ||
-    s.affiliation ||
-    s.position ||
-    s.bio ||
-    s.profile ||
-    s.coauthors ||
-    s.abstract ||
-    s.venue
+    s.start || s.photo || s.position || s.bio || s.profile || s.coauthors || s.abstract || s.venue
   const row = (
     <>
       <a
@@ -92,7 +93,10 @@ function Past({ s }: { s: Seminar }) {
         <time dateTime={s.day}>{displayDay(s.day)}</time>
       </a>
       <span className="paper-name">{s.title}</span>
-      <span>{s.speaker}</span>
+      <span>
+        {s.speaker}
+        {s.affiliation && <small>{s.affiliation}</small>}
+      </span>
     </>
   )
   return (
@@ -101,7 +105,6 @@ function Past({ s }: { s: Seminar }) {
         <details>
           <summary className="entry">{row}</summary>
           <div className="extra block">
-            {s.affiliation && <p>{s.affiliation}</p>}
             <Bio s={s} />
             {s.coauthors && <p>Co-authors · {s.coauthors}</p>}
             {s.start && s.end && (
@@ -202,16 +205,17 @@ export function Card({
                   View in programme
                 </a>
               )}
+              {preview && <Abstract text={s.abstract} />}
             </div>
           </>
         )}
-        <Abstract text={s.abstract} />
+        {!preview && <Abstract text={s.abstract} />}
         {!preview && <Copy path={path} text={announcement} />}
       </div>
       {!preview && (
         <aside className="block speaker">
           <p className="meta">Speaker</p>
-          <Bio s={s} />
+          <Bio s={s} named />
         </aside>
       )}
     </article>

@@ -24,8 +24,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <h2>Get the programme</h2>
           <div className="block">
             <p>
-              We email the programme at the start of each term. Send us a request and the organisers
-              will add you to the mailing list.
+              We email the programme at the start of each term. To receive it, send us an email and
+              the organisers will add you to the mailing list.
             </p>
             <a
               className="button"

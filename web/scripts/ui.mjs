@@ -38,8 +38,9 @@ export async function checkUI(base, input) {
     assert.ok(await page.locator('.abstract p').isVisible())
     await page.locator('a[href^="/seminars#seminar-"]').click()
     await page.locator('.feature:target').waitFor()
-    await page.locator('#archive summary').first().click()
-    assert.ok(await page.locator('#archive .extra').first().isVisible())
+    // The sample archive only has basic details, so its rows stay compact.
+    assert.equal(await page.locator('#archive summary').count(), 0)
+    assert.ok(await page.getByText('European University Institute').isVisible())
     await page.goto('/call-for-papers')
     await page.emulateMedia({ media: 'print' })
     assert.ok(!(await page.locator('form').isVisible()))
@@ -71,6 +72,23 @@ export async function checkUI(base, input) {
     await page.getByText('Proposal received').waitFor()
     assert.deepEqual(errors, [])
     console.log('Chrome UI checks passed.')
+  } finally {
+    await browser.close()
+  }
+}
+
+// Runs once the demo seminar has moved to the archive with its full details.
+export async function checkArchive(base, id) {
+  const browser = await chromium.launch({ channel: 'chrome', headless: true })
+  try {
+    const page = await browser.newPage({ baseURL: base })
+    page.setDefaultTimeout(7000)
+    await page.goto('/seminars')
+    const row = page.locator('#archive #seminar-' + id)
+    assert.ok(!(await row.locator('.extra').isVisible()))
+    await row.locator('summary').first().click()
+    assert.ok(await row.locator('.extra').isVisible())
+    console.log('Chrome archive checks passed.')
   } finally {
     await browser.close()
   }
