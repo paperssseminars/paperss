@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PAPERSS · Wireframe</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#212121;--gray:#5d5d5d;--rule:#ccc;--pale:#f4f4f3;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;font:16px/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+body,h1,h2,h3,h4,p,figure,fieldset,legend{margin:0;padding:0}
+body{display:grid;grid-template-columns:212px minmax(0,1fr)}
+a,button,input,textarea,select{color:inherit;font:inherit}
+button,select{cursor:pointer}button,fieldset{border:0;background:none}button{padding:0;text-align:inherit}
+a{text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+[hidden]{display:none!important}
+:where(#paper) :where(a,button,summary,h1,h2,h3,p){overflow-wrap:anywhere}
+:where(#paper) :where(h1,h2,h3,p,section,div,article){min-width:0}
+#tools{display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;overflow:auto;gap:26px;padding:26px 18px 20px;background:var(--pale);border-right:1px solid var(--rule);font-size:13px}
+#tools svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#tools header{display:flex;gap:9px;align-items:center;font-size:15px;letter-spacing:-.03em}
+#tools .key,.kicker,.meta{font:500 11px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+#tools .key{display:block;color:var(--gray);margin:0 0 8px;font-size:10px}
+#tools nav{display:grid;gap:3px}#tools nav a{display:flex;align-items:center;gap:14px;padding:9px 10px;text-decoration:none}
+#tools nav a::before{content:attr(data-index);font:11px var(--mono);opacity:.7}
+#tools nav a:hover,.bar button:hover{background:#e8e8e7}
+#tools nav a[aria-current],.bar button[aria-pressed=true]{color:white;background:var(--ink)}
+.bar{display:flex;padding:2px;border:1px solid #ccc}
+.bar button{display:flex;gap:6px;align-items:center;justify-content:center;flex:1;padding:7px 4px;font-size:12px}
+#tools select{width:100%;padding:8px 4px;background:white;border:1px solid #ccc;border-radius:0;font:inherit}
+.manage{display:grid;gap:8px;margin-top:auto}
+.manage button{display:flex;align-items:center;gap:9px;padding:9px 7px;border:1px solid #bbb;background:#fff}
+.manage button:first-child{background:none;border:none;padding-left:0}
+#tools small{font-size:11.5px;line-height:1.45;color:#606060;display:block}
+#stage{min-width:0}
+#paper{max-width:1460px;margin:auto;background:#fff;container:sheet / inline-size}
+#site{padding-inline:5cqw;font-size:clamp(15px,1.35cqw,18px)}
+#stage.mobile{background:#e9e9e9}#stage.mobile #paper{width:min(390px,100%);box-shadow:0 0 0 1px #ccc;min-height:100vh}
+.navi,.brand,.links,.actions,.meta,.line,.strip,footer,.date{display:flex;align-items:center}
+.navi,.line,footer,.strip,.date{justify-content:space-between;gap:18px}
+.navi{min-height:80px;border-bottom:1px solid;position:relative;font-size:14px}
+.brand{gap:11px;font-size:12px;line-height:1.28;text-decoration:none}
+.brand b{font-size:16px;letter-spacing:-.035em}.brand:before{content:"";width:38px;height:30px;border:1px solid #888;background:linear-gradient(to bottom right,transparent 48%,#aaa 49%,#aaa 51%,transparent 52%),linear-gradient(to top right,transparent 48%,#aaa 49%,#aaa 51%,transparent 52%)}
+.links{gap:clamp(18px,3cqw,50px)}
+.links a:not(:last-child){text-decoration:none}.links a:hover,.links a[aria-current]{text-decoration:underline}
+.links a[aria-current]{font-weight:600}
+#menu{display:none}
+.link{display:inline-flex;align-items:center;gap:10px;justify-content:space-between;font-size:14px;font-weight:500;line-height:1.35;padding:5px 0;border-bottom:1px solid;text-decoration:none}
+.link::after{content:"↗";font:17px/1 Arial}
+.link:hover,.btn:hover{color:#555;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;line-height:1.35;padding:11px 16px;border:1px solid;text-decoration:none;text-align:center}
+.solid{background:#242424;color:#fff;border-color:#242424}.solid:hover{background:#444;color:white}
+.actions{gap:10px 24px;flex-wrap:wrap}
+h1,h2,h3,h4,legend{font-weight:500;line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(40px,6.6cqw,88px);letter-spacing:-.058em;line-height:1.01}
+h2{font-size:clamp(26px,3.3cqw,48px)}
+h3,legend{font-size:clamp(22px,2.1cqw,32px);letter-spacing:-.03em}
+h4{font-size:19px}
+.kicker,.meta{color:var(--gray)}.kicker{margin-bottom:14px}
+.meta{gap:9px;color:var(--ink)}.meta:before{content:"";width:8px;height:8px;display:inline-block;background:currentColor;border-radius:100%}
+.hero{display:grid;grid-template-columns:44% 51%;gap:5%;padding-block:3.3cqw;align-items:center}
+.placeholder{position:relative;background:var(--pale);border:1px solid #bcbcbc;display:grid;place-items:center;aspect-ratio:1/1}
+.placeholder:before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),#cdcdcd 50%,transparent calc(50% + .5px)),linear-gradient(to bottom right,transparent calc(50% - .5px),#cdcdcd 50%,transparent calc(50% + .5px))}
+.placeholder span{position:relative;background:var(--pale);padding:10px 16px;color:#666;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.hero figure .placeholder{aspect-ratio:1.08}
+figcaption{display:flex;justify-content:space-between;padding-top:10px;font:11px/1.4 var(--mono);color:#545454;gap:5px}
+.hero h1{font-size:9.75cqw;letter-spacing:-.07em;margin-left:-.055em;font-weight:550}
+.hero .tagline{font-size:clamp(19px,2.2cqw,32px);letter-spacing:-.034em;line-height:1.17}
+.hero .lead{border-bottom:1px solid;padding:0 0 2.4cqw;margin:0 0 2.1cqw}
+.event h2,.event h3{margin:18px 0 12px;font-size:clamp(26px,3.05cqw,44px);line-height:1.09}
+.date{font-size:14px;flex-wrap:wrap;gap:6px}
+.venue{display:flex;align-items:flex-start;gap:12px 24px;flex-wrap:wrap;margin:18px 0;font-size:14px}
+.venue div{display:flex;gap:8px;align-items:flex-start}
+.venue svg{width:17px;height:17px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.4;flex:none}
+.strip{padding:23px 0;flex-wrap:wrap;border-block:1px solid;gap:18px 30px}
+.strip p{flex:1 1 190px;font-size:14px;color:#444}.strip h2{font-size:clamp(22px,2.2cqw,32px)}
+.split,.opening,.feature{display:grid;grid-template-columns:29% 65%;gap:6%;padding-block:clamp(32px,4cqw,68px);align-items:start}
+.opening{grid-template-columns:54% 40%;align-items:end;gap:6%}
+.opening p,.standfirst{font-size:clamp(18px,1.8cqw,25px);letter-spacing:-.02em;line-height:1.38}
+.split + .split, .feature, .opening + .split, .ruled{border-top:1px solid var(--rule)}
+.feature{border-top-color:#222}
+.block>*+*{margin-top:16px}
+.block>p{max-width:66ch}
+.blurb p{font-size:clamp(20px,2.2cqw,32px);line-height:1.3;letter-spacing:-.025em;margin-bottom:20px;max-width:46ch}
+footer{padding:22px 0 34px;border-top:1px solid;align-items:flex-start;flex-wrap:wrap;font-size:14px;gap:16px 40px}
+footer a{display:inline-block}footer .actions{gap:16px}
+.archive{padding-top:32px}.archive h3{margin:32px 0 12px;font-size:20px}
+.archive-row{border-top:1px solid var(--rule);font-size:15px}
+.entry{display:grid;grid-template-columns:16% 51% 24% 3%;gap:2%;padding:18px 0;align-items:baseline}
+.entry span:first-child,.entry span:nth-child(3){font-size:14px;color:#555}
+details summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:20px/1 var(--mono);justify-self:end}
+details[open]>summary:after{content:"−"}
+details div.extra{padding:0 0 20px 18%;font-size:15px;max-width:76ch}
+details.abstract{margin:20px 0 0}
+.abstract summary{display:flex;gap:12px;width:fit-content;align-items:center;font-size:14px;border-bottom:1px solid;padding:5px 0}
+.abstract[open] [data-when="closed"],.abstract:not([open]) [data-when="open"]{display:none}
+.abstract p{font-size:16px;line-height:1.55;margin-top:16px;max-width:66ch}
+.event + .actions{margin-top:20px}.profile{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:start;color:#444;font-size:15px}
+.profile p+p{margin-top:4px}
+.members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.member{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:14px}
+.member h3{font-size:20px;line-height:1.2}
+.notice{padding:18px;background:var(--pale);border-left:2px solid #333}
+.schedule{margin:0}.schedule div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.schedule dd{margin:0;text-align:right}
+.schedule small{margin-left:7px;color:var(--gray)}
+form{border-top:1px solid}
+form .split{border-top:1px solid #ccc}
+fieldset{min-width:0}legend{margin-bottom:16px}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field-grid label,.choices label{font-size:15px}
+.wide{grid-column:1/-1}
+input:not([type=checkbox],[type=radio]),textarea{width:100%;display:block;border:1px solid #aaa;border-radius:0;background:#fff;padding:11px;margin:6px 0 0;font-size:16px;min-height:46px}
+textarea{min-height:184px;resize:vertical}
+.choices{display:flex;gap:9px 22px;flex-wrap:wrap}
+.choices label{display:flex;align-items:center;gap:7px}
+.choices input{width:17px;height:17px;accent-color:var(--ink);margin:0}
+fieldset.options+fieldset{margin-top:28px}
+fieldset.options legend{font-size:18px;letter-spacing:-.02em}
+#authors fieldset{margin-bottom:18px;padding:22px;border:1px solid var(--rule)}
+#authors button{margin-top:16px;text-decoration:underline}
+small,.hint,output{font-size:14px;line-height:1.45;color:var(--gray)}
+.error{margin-top:6px;display:block;font-size:14px;font-weight:600}
+[aria-invalid=true]{outline:2px dashed #222;outline-offset:2px}
+#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 18px;font-size:14px;z-index:5;pointer-events:none}
+#toast:empty{display:none}
+dialog{padding:28px;max-width:min(94vw,560px);max-height:85dvh;border:1px solid #333;font-size:15px}
+dialog h2{font-size:24px}dialog p{margin:18px 0}
+dialog::backdrop{background:#1115}
+[id]{scroll-margin-top:20px}
+@container sheet (max-width:825px){
+.navi{min-height:66px;flex-wrap:wrap;gap:10px;padding-block:12px}
+#menu{display:block}
+.links{display:none;align-items:stretch;width:100%;padding:18px 0 12px;gap:16px}
+.links.shown{display:flex;flex-direction:column}
+.links .link{width:fit-content}
+.hero,.opening,.split,.feature{display:flex;flex-direction:column;gap:22px;padding-block:28px;align-items:stretch}
+.hero h1{font-size:18cqw}
+.hero figure{order:2}.hero figure .placeholder{aspect-ratio:2}
+.hero .lead{padding-bottom:22px;margin-bottom:20px}
+.strip{flex-direction:column;align-items:start;gap:10px}.strip p{flex:initial}
+.members,.field-grid{grid-template-columns:1fr}#featured>.block{order:2}#featured .placeholder{width:125px}
+.entry{grid-template-columns:1fr 30px;gap:6px}.entry span{grid-column:1}.entry span:nth-child(2){font-size:17px}
+.entry:after{grid-column:2;grid-row:1/4;align-self:center}
+details div.extra{padding-left:0}
+.date{gap:8px 16px}.date .meta{flex:1 1 100%}
+.schedule div,.line{flex-wrap:wrap;gap:6px}
+footer{flex-direction:column}
+}
+@media (max-width:900px){
+body{display:block}
+#tools{position:static;width:100%;height:auto;overflow:visible;padding:12px 4%;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:0;border-bottom:1px solid var(--rule)}
+#tools header{gap:6px;font-size:13px}
+#tools nav,#tools .key,#tools .bar,#tools small{display:none}
+.manage{grid-column:1/-1;display:flex;gap:12px;align-items:center;margin:0;flex-wrap:wrap}
+.manage button{font-size:12px;padding:7px 5px}
+#tools select{font-size:12px}
+#tools svg{width:14px}
+}
+@media print{
+body{display:block}#tools,#toast,.navi,footer,.actions,form,dialog,#mailing,#success,.no-print{display:none!important}
+#stage.mobile #paper{width:auto;box-shadow:none}#site{padding:0;font-size:11pt}
+#site .split,#site .opening{display:block;padding:12px 0;break-inside:avoid}
+h1,h2,h3{font-size:18pt;margin-bottom:8px}
+.block>*+*{margin-top:5px}
+}
+</style>
+</head>
+<body>
+<aside id="tools" aria-label="Strumenti del wireframe">
+<header><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16"/><path d="M2 7h16M8 7v11"/></svg><strong>Wireframe</strong></header>
+<div id="pages"><span class="key">Pagine</span><nav aria-label="Indice del wireframe">
+<a data-index="01" href="#home">Home</a><a data-index="02" href="#seminars">Seminars</a><a data-index="03" href="#call">Call for Papers</a><a data-index="04" href="#about">About</a>
+</nav></div>
+<div><label for="scenario" class="key">Scenario</label><select id="scenario">
+<option value="next">Prossimo incontro</option><option value="live">In corso</option><option value="done">In archivio</option><option value="cancel">Annullato</option><option value="empty">Solo call aperta</option><option value="closed">Call chiusa</option>
+</select></div>
+<div class="bar" role="group" aria-label="Larghezza"><button aria-pressed="true" id="desktop"><svg viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="11" rx="1"/><path d="M10 14v3m-4 0h8"/></svg>Desktop</button><button aria-pressed="false" id="mobile"><svg viewBox="0 0 20 20"><rect x="5" y="2" width="10" height="16" rx="1"/><path d="M9 15h2"/></svg>Mobile</button></div>
+<div class="manage">
+<button data-dialog="notes"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.1"/></svg>Dati da verificare</button>
+<button id="copy"><svg viewBox="0 0 20 20"><rect x="6" y="6" width="11" height="12" rx="1"/><path d="M13 6V2H2v11h4"/></svg>Copia pagina</button>
+<button id="download"><svg viewBox="0 0 20 20"><path d="M10 2v10M6 9l4 4 4-4M2 14v3h16v-3"/></svg>Scarica tutti i testi</button>
+<small>Bozza in inglese. Il file Markdown include anche testi nascosti, stati e messaggi del modulo.</small>
+</div>
+</aside>
+<div id="stage"><div id="paper" lang="en"><div id="site">
+<header class="navi" data-section="Navigation">
+<a href="#home" class="brand" aria-label="PAPERSS home" title="PAPERSS home"><span><b data-copy="nav.logo">UC3M</b><br><span data-copy="nav.campus">Getafe, Madrid</span></span></a>
+<button id="menu" aria-expanded="false" aria-controls="links"><span data-copy="nav.menu">Menu</span><span data-copy="nav.close" hidden>Close</span></button>
+<nav id="links" class="links" aria-label="Main"><a href="#seminars" data-copy="nav.seminars">Seminars</a><a href="#call" data-copy="nav.call">Call for Papers</a><a href="#about" data-copy="nav.about">About</a><a href="#mailing" class="link" data-copy="nav.mailing">Get the programme</a></nav>
+</header>
+<main id="home" data-page="Home">
+<section class="hero" data-section="Opening">
+<figure><div class="placeholder" role="img" aria-label="Building 18 on the Getafe campus"><span lang="it">Illustrazione interattiva</span></div>
+<figcaption><span data-copy="home.figure">Fig. 01 · Building 18, Getafe</span><span data-copy="home.turn">Turn a page ↷</span></figcaption></figure>
+<div>
+<div class="lead">
+<p class="kicker" data-copy="home.year">Seminar series &nbsp; / &nbsp; 2026–27</p>
+<h1 data-copy="home.title">PAPERSS</h1>
+<p class="tagline" data-copy="home.tagline">Research seminars in empirical social sciences</p>
+</div>
+<div data-insert="eventPreview" data-states="next live"></div>
+<div data-insert="callPreview" data-section="Call announcement" data-states="cancel done empty"></div>
+<div data-section="No scheduled events and submissions closed" data-states="closed" class="block" hidden>
+<h2 data-copy="home.break-title">Between seminars</h2>
+<p data-copy="home.break-text">We’re putting together the next programme. Join the mailing list to hear when we announce the dates.</p>
+<div class="actions"><a href="#mailing" class="btn solid" data-copy="home.break-list">Join the mailing list</a><a class="link" href="#archive" data-copy="home.break-archive">Browse the archive</a></div>
+</div>
+</div>
+</section>
+<section class="strip" data-section="Call announcement" data-states="next live" data-insert="callPreview"></section>
+<section class="split" data-section="Introduction">
+<div><p class="kicker" data-copy="home.intro-label">About the series</p></div>
+<div class="blurb"><p data-copy="home.intro-body">At Universidad Carlos III de Madrid, PhD students and early-career researchers share work in progress. Each session focuses on one paper, giving the speaker time to test an argument and hear what others would change before the next draft.</p><div class="actions"><a href="#seminars" class="link" data-copy="home.intro-programme">See all seminars</a><a href="#about" class="link" data-copy="home.intro-more">About PAPERSS</a></div></div>
+</section>
+</main>
+<main id="seminars" data-page="Seminars" hidden>
+<section class="opening" data-section="Programme">
+<div><div class="kicker" data-copy="seminars.season">Programme / 2026–27</div><h1 data-copy="seminars.title">Seminars</h1></div>
+<div class="block"><p data-copy="seminars.intro">Join us in Getafe or online. All times are local to Madrid. Check the room and joining details for each seminar.</p><a class="link" href="#archive" data-copy="seminars.archive-link">Browse past seminars</a></div>
+</section>
+<section class="feature" data-section="Featured seminar" data-states="next live cancel" id="featured">
+<div class="block">
+<p class="kicker" data-copy="seminars.speaker-label">Speaker</p>
+<div class="placeholder" role="img" aria-label="Jeremy Siow"><span lang="it">Ritratto</span></div>
+<div data-insert="bio"></div>
+</div>
+<div><div data-insert="eventPreview"></div><div class="actions" data-section="Sharing"><button class="link" data-event-link data-copy="seminars.link">Copy seminar link</button></div></div>
+</section>
+<section data-section="Empty programme" class="split" data-states="empty done closed cancel">
+<h2 data-copy="seminars.none">No upcoming seminars</h2>
+<div class="block"><p data-copy="seminars.none-text">We’ll share the next dates with our mailing list. You can still explore previous talks below.</p><a href="#mailing" class="link" data-copy="seminars.none-link">Get the programme</a></div>
+</section>
+<section class="archive ruled" id="archive" data-section="Archive">
+<h2 data-copy="archive.title">Past seminars</h2>
+<div data-states="done">
+<h3 data-copy="archive.spring-27">Spring 2027</h3>
+<details id="pastEvent" class="archive-row"><summary class="entry"><span data-copy="event.date"></span><span data-copy="event.title"></span><span data-copy="event.speaker"></span></summary>
+<div class="extra block"><div data-insert="bio"></div><div data-insert="abstract"></div><button class="link" data-event-link data-copy="seminars.link"></button></div></details>
+</div>
+<div id="past"></div>
+</section>
+<section class="split" data-section="Visiting">
+<h2 data-copy="seminars.access">Attending in person</h2>
+<div class="block"><p data-copy="seminars.address">Find us in Building 18 on the Getafe campus of Universidad Carlos III de Madrid, Calle Madrid 135. The room varies from one seminar to the next.</p><p data-copy="seminars.visitors">Everyone at UC3M is welcome. If you’re visiting from another institution, email us before you come and tell us which seminar you’d like to attend.</p><a class="link" data-email="visit" data-copy="seminars.request">Request a visit</a></div>
+</section>
+</main>
+<main id="call" data-page="Call for Papers" hidden>
+<section class="opening" data-section="Call">
+<div><p class="kicker" data-copy="call.label">Seminar series / 2026–27</p><h1 data-copy="call.title">Call for Papers</h1></div>
+<div class="block"><p data-copy="call.summary">Would you like feedback on a paper in progress? Present your research at PAPERSS and discuss your next draft with fellow social scientists.</p>
+<div class="actions"><a href="#application" class="btn solid" data-open data-copy="call.cta">Submit a proposal</a><button type="button" class="link" id="print" data-copy="call.print">Print call</button></div></div>
+</section>
+<div data-states="closed" class="notice block" data-section="Closed call"><h2 data-copy="call.closed">Submissions are closed</h2><p data-copy="call.closed-text">We’re no longer accepting proposals for this call. Join the mailing list to hear about the next one.</p><a href="#mailing" class="link" data-copy="call.closed-list">Join the mailing list</a></div>
+<section class="split" data-section="Eligibility">
+<h2 data-copy="call.who">Who can apply?</h2>
+<div class="block">
+<p data-copy="call.eligibility">We invite PhD students and early-career researchers from any institution to present their work. We give priority to doctoral researchers and especially welcome proposals from scholars with a connection to Spain.</p>
+<p data-copy="call.subjects">We’re interested in empirical work in political science, sociology, economics and related fields. Recent talks have explored how schools shape political attitudes, why people migrate and who turns out to vote. We welcome quantitative, qualitative and mixed-methods research.</p>
+</div></section>
+<section class="split" data-section="Format">
+<h2 data-copy="call.format">How it works</h2>
+<div class="block">
+<p data-copy="call.session">You’ll have about 40 minutes to present your paper. Two discussants will respond to your work before we open the floor for questions.</p>
+<p data-copy="call.dates">Seminars run from October 2026 to May 2027. We prefer to meet on the Getafe campus of Universidad Carlos III de Madrid, but you can also present online.</p>
+<p data-copy="call.materials">Send a working title and an extended abstract of 500–700 words. If your paper has several authors, choose one person to present it and list the others as co-authors. You don’t need to upload the paper.</p>
+</div></section>
+<section class="split" data-section="Review periods">
+<h2 data-copy="call.calendar">When to apply</h2>
+<div class="block">
+<p data-copy="call.rolling">We review proposals on a rolling basis. Aim for the dates below to give us time to schedule your talk. You can still apply after a date has passed as long as submissions are open.</p>
+<dl class="schedule">
+<div><dt data-copy="call.fall">Fall round</dt><dd data-copy="call.fall-date">10 September 2026</dd></div>
+<div><dt data-copy="call.winter">Winter round</dt><dd><span data-copy="call.winter-date">10 January 2027</span><small data-copy="call.extension">Extended</small></dd></div>
+<div><dt data-copy="call.spring">Spring round</dt><dd data-copy="call.spring-date">19 March 2027</dd></div>
+</dl>
+<p data-copy="call.review">We review this year’s proposals from 1 September 2026 to 31 March 2027. During that period we aim to contact successful applicants within two weeks. We may consider later proposals for the following academic year.</p>
+<p data-copy="call.next">If we accept your proposal, we’ll agree a date with you and ask for a short biography and a photograph for the programme.</p>
+<p><span data-copy="call.help">Questions about your proposal?</span> <a data-email="help" data-copy="contact.email">paperss.seminars@gmail.com</a></p>
+</div></section>
+<form id="application" data-open novalidate autocomplete="off">
+<div class="split" data-section="Submission instructions"><div><p class="kicker" data-copy="application.label">Submissions open</p><h2 data-copy="application.title">Submit a proposal</h2></div>
+<div class="block"><p data-copy="application.intro">The person presenting the paper should complete this form. All fields are required unless marked optional.</p>
+<p data-copy="application.reminder">Winter round extended to {winter}.</p>
+<p class="notice" lang="it">Prova del modulo. Usa dati fittizi. Nessun dato viene inviato o salvato.</p></div></div>
+<section class="split" data-section="Presenter">
+<h3 data-copy="application.you">Your details</h3>
+<div id="presenter"></div>
+</section>
+<section class="split" data-section="Paper">
+<h3 data-copy="application.paper">Your paper</h3>
+<div class="field-grid">
+<label class="wide"><span data-copy="application.title-field">Working title</span><input id="working" required></label>
+<label class="wide"><span data-copy="application.abstract">Extended abstract</span><textarea id="abstract" required aria-describedby="range wordcount"></textarea></label>
+<div class="wide line"><span id="range" class="hint" data-copy="application.length">Write 500–700 words.</span><output id="wordcount" for="abstract"></output></div>
+<div class="wide hint" data-copy="application.hint">What question does your paper ask? Describe the evidence you use, your approach and what you’ve found so far.</div>
+</div>
+</section>
+<section class="split" data-section="Co-authors">
+<h3 data-copy="application.authors">Co-authors (optional)</h3>
+<div class="block">
+<p data-copy="application.coauthor-help">Add each co-author separately. Leave this section empty if you’re the only author.</p>
+<div id="authors"></div>
+<button type="button" id="add" class="btn" data-copy="application.add">Add co-author</button>
+</div>
+</section>
+<section class="split" data-section="Availability">
+<div class="block"><h3 data-copy="application.preferences">Your availability</h3><p class="hint" data-copy="application.flex">These preferences help us plan the programme. We’ll confirm a date with you if we accept your proposal.</p></div>
+<div id="options"></div>
+</section>
+<section class="split" data-section="Submit">
+<h3 data-copy="application.send-title">Before you submit</h3>
+<div class="block"><p data-copy="application.privacy">Only the PAPERSS organisers can read your proposal. Your submission stays private. If your paper is accepted, we’ll agree with you what to publish.</p>
+<p role="alert" class="error" hidden data-copy="error.summary">Please check the highlighted fields before submitting.</p>
+<button type="submit" class="btn solid" data-copy="application.send">Submit proposal</button></div>
+</section>
+</form>
+<section id="success" hidden tabindex="-1" class="split" data-section="Receipt"><h2 data-copy="receipt.title">Proposal received</h2>
+<div class="block"><p data-copy="receipt.body">Thank you for sending us your work. The organisers will review your proposal and contact you by email if they can offer you a place in the programme.</p>
+<p class="notice" lang="it">Conferma dimostrativa. Nessuna candidatura è stata inviata.</p>
+<button class="link" lang="it" id="reset">Riprova il modulo</button></div>
+</section>
+</main>
+<main id="about" data-page="About" hidden>
+<section class="opening" data-section="About the series"><div><div class="kicker" data-copy="about.eyebrow">Getafe, Madrid / Since 2024</div><h1 data-copy="about.title">About PAPERSS</h1></div>
+<p data-copy="about.name">PAPERSS stands for Pre- and Post-doctoral Empirical Research in Social Sciences.</p></section>
+<section class="split" data-section="Mission">
+<h2 data-copy="about.mission">Why we meet</h2>
+<div class="block"><p class="standfirst" data-copy="about.purpose">A draft is still open to change. That’s when a good question can make the biggest difference.</p>
+<p data-copy="about.work">We bring early-career researchers together to discuss one paper at a time. A presenter might need a fresh reading of a finding, advice on a research design or a sharper way to explain the argument. Each session leaves time for those questions.</p>
+<div class="actions"><a class="link" href="#seminars" data-copy="about.programme">Explore the programme</a><a class="link" href="#call" data-copy="about.call">Read the call for papers</a></div></div>
+</section>
+<section class="split" data-section="Organisers">
+<h2 data-copy="about.board">Current board</h2>
+<div class="block"><p data-copy="about.organisers">We read proposals, work with speakers to schedule their talks and welcome visitors to the seminars. You can reach us at the address below.</p>
+<a data-email="help" data-copy="contact.email"></a>
+<div class="members" id="board"></div></div>
+</section>
+<section class="split" data-section="History"><h2 data-copy="about.founders">Founders</h2><p data-copy="about.history">In 2024, a group of PhD students at Universidad Carlos III de Madrid started PAPERSS to give fellow researchers a place to share work in progress, from their first doctoral papers to their next projects after graduation.</p></section>
+<section class="split" data-section="Acknowledgements"><h2 data-copy="about.former">Former members</h2><p data-copy="about.thanks">We thank the organisers of earlier editions for reading proposals, inviting speakers and making time for discussion after every talk.</p></section>
+<section class="split" data-section="Location"><h2 data-copy="about.venue">Visit us</h2>
+<div class="block"><p data-copy="about.address">Building 18, Universidad Carlos III de Madrid, Calle Madrid 135, Getafe, Spain.</p><p data-copy="about.visit">If you’re coming from outside UC3M, let us know which talk you’d like to attend. Check the programme for the room and start time before you travel.</p><a data-email="visit" class="link" data-copy="seminars.request"></a></div></section>
+</main>
+<section class="split ruled" id="mailing" data-section="Mailing list">
+<h2 data-copy="mailing.title">Get the programme</h2>
+<div class="block"><p data-copy="mailing.explain">We email the programme at the start of each term. Send us a request and the organisers will add you to the mailing list.</p>
+<a class="btn" data-email="list" data-copy="mailing.action">Request to join by email</a></div>
+</section>
+<footer data-section="Footer">
+<div><strong data-copy="footer.title">PAPERSS</strong><p data-copy="footer.campus">Universidad Carlos III de Madrid</p></div>
+<a data-email="help" data-copy="contact.email"></a>
+<div class="actions"><a href="https://bsky.app/profile/paperssseminars.bsky.social" target="_blank" rel="noopener" data-copy="footer.bluesky">Bluesky</a><a href="https://www.linkedin.com/in/paperss-seminar-series-8a59b141a/" target="_blank" rel="noopener" data-copy="footer.linkedin">LinkedIn</a></div>
+</footer>
+</div></div></div>
+<template id="callPreview">
+<h2 data-copy="banner.title">Call for Papers 2026/27</h2>
+<p data-copy="banner.copy">Round two is open. Deadline extended to {winter}.</p>
+<a class="link" href="#call" data-copy="banner.action">Present your work</a>
+</template>
+<template id="eventPreview">
+<article class="event" data-section="Jeremy Siow · Demonstration">
+<div class="date"><span class="meta" data-states="next" data-copy="event.next">Next seminar</span><span class="meta" data-states="live" data-copy="event.live">Live now</span><span class="meta" data-states="cancel" data-copy="event.cancelled">Cancelled</span>
+<div><span data-copy="event.day">Thursday</span> <span data-copy="event.date">14 January 2027</span></div></div>
+<h2 data-copy="event.title">Bilingual Education Reduces Ethnic Outgroup Discrimination</h2>
+<p><strong data-copy="event.speaker">Jeremy Siow</strong> · <span data-copy="event.institution">University of Oxford</span></p>
+<div data-states="cancel" class="notice" data-copy="event.notice">This seminar has been cancelled. We’re sorry for the change of plans. Please check the programme for other talks.</div>
+<div class="venue" data-states="next live">
+<div><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 4v6l4 2"/></svg><span data-copy="event.time">12:30–13:30 Madrid</span></div>
+<div><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="8" r="2"/><path d="M10 19Q3 12 3 8a7 7 0 1 1 14 0q0 4-7 11Z"/></svg><span data-copy="event.location">Room 18.0.A.11, Building 18, Getafe</span></div>
+</div>
+<div class="actions" data-states="next live">
+<button class="btn solid" data-dialog="demo" data-copy="event.join">Join online</button>
+<a class="link" href="#seminars/siow" data-copy="event.card">View in programme</a>
+</div>
+<div data-insert="abstract"></div>
+</article>
+</template>
+<template id="abstractText">
+<details class="abstract"><summary><span data-when="closed" data-copy="event.open">Read abstract</span><span data-when="open" data-copy="event.close">Hide abstract</span></summary>
+<p data-copy="event.abstract">Can learning in two languages change the way people respond to unfair treatment of other ethnic groups? Jeremy Siow examines survey data from several countries, a change in the language of instruction in Malaysian schools and an experiment in which participants switch languages. Together, the studies suggest that bilingual education can help people see a situation from another group’s perspective.</p>
+</details>
+</template>
+<template id="bio">
+<div class="block"><h3 data-copy="event.speaker"></h3>
+<p data-copy="event.position">Postdoctoral Research Fellow in Quantitative Political Science</p>
+<p data-copy="event.bio">Jeremy studies how education and language shape political attitudes and relations between ethnic groups, with a focus on Malaysia and Singapore.</p>
+<a class="link" href="https://sites.google.com/view/jeremysiow/" target="_blank" rel="noopener" data-copy="event.profile">Speaker profile</a></div>
+</template>
+<dialog id="notes">
+<h2>Prima della pubblicazione</h2>
+<p>Il seminario del 14 gennaio 2027 riprende la demo B. Data, aula, orario e accesso online sono esemplificativi. Nel prototipo Jeremy Siow è a Oxford. Il suo <a href="https://sites.google.com/view/jeremysiow/" target="_blank" rel="noopener">profilo</a> indica oggi Singapore Management University. Far approvare la sintesi dell’<a href="https://doi.org/10.1086/738507" target="_blank" rel="noopener">articolo</a>.</p>
+<p>La <a href="https://bsky.app/profile/paperssseminars.bsky.social/post/3n4mu3earnc2s" target="_blank" rel="noopener">proroga</a> sostituisce la data iniziale del 24 dicembre. Verificare anche la gestione delle candidature tardive e l’accesso per gli esterni.</p>
+<p>Il board mostra i referenti del <a href="https://forms.gle/FmQ2FAfA8AM4q1GN6" target="_blank" rel="noopener">modulo 2026/27</a>. Confermare composizione, nomi dei fondatori ed ex membri. Lo <a href="https://sites.google.com/view/paperss-seminarseries/home/presentations" target="_blank" rel="noopener">storico</a> è un campione di incontri precedenti.</p>
+<button class="btn" autofocus>Chiudi</button>
+</dialog>
+<dialog id="demo"><h2>Accesso online</h2><p>Nel sito la persona entrerà nella sala virtuale del seminario. Questa prova non apre una riunione.</p><button class="btn" autofocus>Chiudi</button></dialog>
+<div id="toast" role="status"></div>
+<noscript>Attiva JavaScript per navigare il wireframe ed esportare i testi.</noscript>
+<script>
+const $=(s,root=document)=>root.querySelector(s),all=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const el=id=>document.getElementById(id);
+for(const id of ['callPreview','eventPreview','bio','abstract']){
+ for(const place of all('[data-insert="'+id+'"]')){
+  place.append(el(id==='abstract'?'abstractText':id).content.cloneNode(true));
+  if(id==='callPreview'&&!place.classList.contains('strip'))place.classList.add('block');
+ }
+}
+el('featured').querySelector('[data-copy="event.card"]').remove();
+all('#home .event [data-states="cancel"]').forEach(n=>n.remove());
+const archiveData=[
+ ['Spring 2026',[
+ ['garcia','12 May 2026','When External Threats Fail to Unite: Affective Polarization in Germany and the Netherlands in the Wake of Russia’s Invasion of Ukraine','David Sánchez García','UC3M'],
+ ['laglil','5 May 2026','Migrant Responses to Local Political Hostility: A Longitudinal Analysis of Opting-Out and Voicing-Out Strategies','Abdelkarim Laglil Herradi','UC3M'],
+ ['aguirre','28 Apr 2026','Women’s Employment and Family Trajectories Shape Health Unequally in Later Life Across Welfare Regimes','Aitor García Aguirre','IEGD–CSIC / UC3M']]],
+ ['Fall 2025',[
+ ['navajas','10 Dec 2025','Exploring the Relationship Between Macro-Economic Factors and the Class Gap in Turnout','Berta Caihuelas Navajas','UC3M'],
+ ['yoshizawa','18 Nov 2025','Inequality of Opportunity in Educational Attainment','Yohei Yoshizawa']]],
+ ['Spring 2025',[
+ ['bordel','13 May 2025','Electoral Reforms in Authoritarian Regimes','Jaime Bordel','UAB']]],
+ ['Fall 2024',[
+ ['urquijo','5 Nov 2024','Paths Into Dixie: Why Discrimination Became Law in the American South','Daniel Urquijo','European University Institute']]]
+];
+function tag(id,value,name='span'){return '<'+name+' data-copy="'+id+'">'+value+'</'+name+'>'}
+for(const [term,entries] of archiveData){
+ const group=document.createElement('div');
+ group.innerHTML=tag('archive.'+term.replace(' ','-').toLowerCase(),term,'h3');
+ for(const [id,date,title,name,institution] of entries){
+  const k='archive.'+id+'.',row=tag(k+'date',date)+tag(k+'paper',title)+tag(k+'speaker',name);
+  group.innerHTML+=institution?'<details class="archive-row" id="talk-'+id+'"><summary class="entry">'+row+'</summary><div class="extra">'+tag(k+'affiliation',institution)+' · '+tag(k+'onsite','In person')+'</div></details>':'<div class="archive-row entry" id="talk-'+id+'">'+row+'</div>';
+ }
+ el('past').append(group)
+}
+for(const [key,name] of Object.entries({laglil:'Abdelkarim Laglil',ruiz:'Iñigo Ruiz',endtz:'Roeland Endtz',camilot:'Tommaso Camilot'})){
+ el('board').innerHTML+='<div class="member"><div class="placeholder" aria-hidden="true"></div>'+tag('board.'+key,name,'h3')+'</div>';
+}
+const labels={first:'First name',last:'Last name',mail:'Email address',institution:'Academic affiliation',position:'Academic position'};
+function fields(prefix){return '<div class="field-grid">'+Object.entries(labels).map(([field,label])=>'<label class="'+(field==='mail'?'wide':'')+'">'+tag('person.'+field,label)+'<input type="'+(field==='mail'?'email':'text')+'" required id="'+prefix+'-'+field+'"></label>').join('')+'</div>'}
+el('presenter').innerHTML=fields('presenter');
+const choices=[
+ ['semester','Preferred semester',['Fall','Spring','No preference']],
+ ['months','Preferred months · Select all that apply',['October','November','December','January','February','March','April','May','No preference']],
+ ['format','Preferred presentation format',['In person','Online','Both options work for me','No preference']]
+];
+for(const [key,q,opts] of choices){
+ el('options').innerHTML+='<fieldset class="options" id="'+key+'">'+tag('availability.'+key,q,'legend')+'<div class="choices">'+opts.map((value,i)=>'<label><input type="'+(key==='months'?'checkbox':'radio')+'" name="'+key+'" value="'+i+'">'+tag('availability.'+key+'-'+i,value)+'</label>').join('')+'</div></fieldset>';
+}
+el('months').onchange=e=>{
+ const last=all('input',el('months')).at(-1);
+ if(e.target===last&&last.checked)all('input',el('months')).filter(t=>t!==last).forEach(t=>t.checked=false);
+ else if(e.target!==last)last.checked=false;
+};
+const ui={
+ 'mailing.subject':'PAPERSS mailing list',
+ 'mailing.body':'Hello PAPERSS, please add me to the mailing list so I can receive the seminar programme. Thank you.',
+ 'visit.subject':'Attending a PAPERSS seminar',
+ 'visit.body':'Hello PAPERSS, I would like to attend a seminar in Getafe. Could you confirm how to visit the campus?',
+ 'author.label':'Co-author','author.remove':'Remove co-author',
+ 'error.required':'Please complete this field.','error.mail':'Enter a valid email address.',
+ 'error.length':'Your abstract must contain 500–700 words.',
+ 'error.choice':'Choose an option, including “No preference” if you’re flexible.',
+ 'error.months':'Choose at least one month or select “No preference”.',
+ 'count.single':'1 word','count.plural':'{count} words',
+ 'link.copied':'Seminar link copied.','link.manual':'Copy the seminar link'
+};
+const winterDate=$('[data-copy="call.winter-date"]').textContent;
+for(const n of all('#site [data-copy]'))if(n.textContent.includes('{winter}'))n.textContent=n.textContent.replace('{winter}',winterDate);
+const copy=new Map();
+for(const n of all('#site [data-copy]')){
+ const k=n.dataset.copy,value=n.textContent.trim().replace(/\s+/g,' ');
+ if(value)copy.set(k,value)
+}
+for(const n of all('#site [data-copy]'))if(!n.textContent.trim())n.textContent=copy.get(n.dataset.copy);
+for(const a of all('[data-email]')){
+ const mode=a.dataset.email==='list'?'mailing':a.dataset.email;
+ a.href='mailto:'+copy.get('contact.email')+(mode==='help'?'':'?subject='+encodeURIComponent(ui[mode+'.subject'])+'&body='+encodeURIComponent(ui[mode+'.body']));
+}
+let activeId='home',scenario='next';
+const pages=all('[data-page]');
+function menu(open){
+ el('menu').setAttribute('aria-expanded',open);
+ el('links').classList.toggle('shown',open);
+ all('#menu span').forEach((item,i)=>item.hidden=(i===0?open:!open));
+}
+el('menu').onclick=()=>menu(!el('links').classList.contains('shown'));
+function update(){
+ scenario=el('scenario').value;
+ for(const node of all('[data-states]'))node.hidden=!node.dataset.states.split(' ').includes(scenario);
+ for(const node of all('[data-open]'))node.hidden=scenario==='closed';
+ const ready=el('application').dataset.sent==='yes';
+ el('success').hidden=!ready||scenario==='closed';
+ el('application').hidden=ready||scenario==='closed';
+ $('[data-copy="call.cta"]').hidden=ready||scenario==='closed';
+}
+function route(){
+ const key=location.hash.slice(1)||'home';
+ activeId=({application:'call',archive:'seminars','seminars/siow':'seminars'})[key]||(['mailing'].includes(key)?activeId:pages.some(n=>n.id===key)?key:'home');
+ for(const page of pages)page.hidden=page.id!==activeId;
+ for(const a of all('#tools nav a,.links a,.brand')){
+  if(a.hash==='#'+activeId)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+ menu(false);update();
+ const target=key==='seminars/siow'?(scenario==='done'?el('pastEvent'):scenario==='empty'||scenario==='closed'?el('archive'):el('featured')):key==='application'&&el('application').hidden?el('call'):el(key);
+ if(target===el('pastEvent'))target.open=true;
+ if(target&&key!==activeId)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+ document.title='PAPERSS · '+el(activeId).dataset.page+' · Wireframe';
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('load',()=>requestAnimationFrame(route));
+document.addEventListener('click',e=>{
+ const anchor=e.target.closest('a[href^="#"]');
+ if(anchor){
+ e.preventDefault();
+ if(anchor.hash!==location.hash)try{history.pushState(null,'',anchor.hash)}catch{location.hash=anchor.hash;return}
+ route()
+}
+ const b=e.target.closest('[data-dialog]');if(b)el(b.dataset.dialog).showModal();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('links').classList.contains('shown')){menu(false);el('menu').focus()}});
+for(const d of all('dialog'))$('button',d).onclick=()=>d.close();
+el('scenario').onchange=()=>{
+ if(['cancel','done'].includes(el('scenario').value)&&activeId!=='seminars')location.hash='seminars/siow';
+ else if(activeId==='about')location.hash='home';
+ else if(location.hash==='#mailing'||location.hash==='#application')location.hash=activeId;
+ else route();
+};
+for(const id of ['desktop','mobile'])el(id).onclick=()=>{
+ el('stage').classList.toggle('mobile',id==='mobile');
+ for(const b of all('.bar button'))b.setAttribute('aria-pressed',b.id===id);
+};
+el('print').onclick=()=>window.print();
+let authorNo=0;
+el('add').onclick=()=>{
+ const box=document.createElement('fieldset');
+ box.innerHTML='<legend>'+tag('author.label',ui['author.label'])+'</legend>'+fields('author'+(++authorNo))+'<button type="button" data-copy="author.remove">'+ui['author.remove']+'</button>';
+ $('button',box).onclick=()=>{box.remove();el('add').focus()};
+ el('authors').append(box);$('input',box).focus()
+};
+function wordCount(){
+ const count=(el('abstract').value.match(/\S+/g)||[]).length;
+ el('wordcount').textContent=count===1?ui['count.single']:ui['count.plural'].replace('{count}',count);
+ return count
+}
+el('abstract').oninput=wordCount;wordCount();
+const form=el('application');
+function clearErrors(){
+ for(const n of all('[data-error]',form))n.remove();
+ for(const n of all('[aria-invalid]',form)){n.removeAttribute('aria-invalid');n.removeAttribute('aria-errormessage')}
+ $('[role="alert"]',form).hidden=true;
+}
+form.addEventListener('submit',e=>{
+ e.preventDefault();if(scenario==='closed')return;clearErrors();
+ let first=null;
+ function invalid(n,k){
+  const msg=document.createElement('span');msg.className='error';msg.dataset.error=k;msg.id='error-'+all('[data-error]',form).length;msg.textContent=ui[k];
+  (n.closest('.options')||n.closest('label')).append(msg);n.setAttribute('aria-invalid','true');n.setAttribute('aria-errormessage',msg.id);first=first||n;
+ }
+ for(const field of all('[required]',form)){
+  if(!field.value.trim())invalid(field,'error.required');
+  else if(field.validity.typeMismatch)invalid(field,'error.mail');
+  else if(field.id==='abstract'&&(wordCount()<500||wordCount()>700))invalid(field,'error.length');
+ }
+ for(const group of all('.options'))if(!$('input:checked',group))invalid($('input',group),group.id==='months'?'error.months':'error.choice');
+ if(first){$('[role="alert"]',form).hidden=false;first.focus();return}
+ form.reset();el('authors').replaceChildren();wordCount();
+ form.dataset.sent='yes';update();el('success').focus();el('success').scrollIntoView()
+});
+el('reset').onclick=()=>{delete form.dataset.sent;update();form.scrollIntoView()};
+/* Each text has one source. Export the editorial strings, never field values or reviewer controls. */
+const catalogue=all('#site [data-copy]').map(n=>({
+ page:n.closest('main')?.id||'shared',
+ section:n.closest('[data-section]')?.dataset.section||'General',
+ type:n.matches('a,button')||n.closest('summary')&&n.dataset.when?'Action':n.matches('h1,h2,h3,h4,legend')?'Heading':'Text',
+ id:n.dataset.copy
+}));
+function manuscript(currentOnly){
+ const items=catalogue.filter(v=>!currentOnly||v.page==='shared'||v.page===activeId);
+ const seen=new Set(),out=['# PAPERSS · '+(currentOnly?el(activeId).dataset.page:'Website copy'),''];
+ let section='',page='';
+ for(const item of items){
+  const key=[item.page,item.section,item.id].join('|');
+  if(seen.has(key))continue;seen.add(key);
+  if(item.page!==page){page=item.page;section='';out.push('## '+(el(page)?.dataset.page||item.section),'')}
+  if(section!==item.section){
+   section=item.section;
+   if(out.at(-2)!=='## '+section)out.push((page==='shared'?'## ':'### ')+section,'');
+  }
+  out.push('<!-- '+item.id+' -->',(item.type==='Action'?'**'+copy.get(item.id)+'**':item.type==='Heading'?'#### '+copy.get(item.id):copy.get(item.id)),'');
+ }
+ out.push('## Messages and controls','');
+ for(const [key,value] of Object.entries(ui)){
+  if(currentOnly&&!key.startsWith('mailing.')&&!(activeId==='seminars'&&/^(visit|link)\./.test(key))&&!(activeId==='about'&&key.startsWith('visit.'))&&!(activeId==='call'&&/^(author|error|count)\./.test(key)))continue;
+  out.push('<!-- '+key+' -->',value,'')
+ }
+ out.push('## Editorial checks','','The January 2027 event and the Oxford affiliation are examples. Confirm the speaker profile, the abstract, the board and the winter extension before publication. The archive is a selection. Confirm the founders and former members before adding names.','');
+ return out.join('\n')
+}
+let timer;
+function toast(msg){clearTimeout(timer);el('toast').textContent=msg;timer=setTimeout(()=>el('toast').textContent='',2500)}
+async function write(value,ok,fallback){
+ try{await navigator.clipboard.writeText(value);toast(ok)}
+ catch{
+  const area=document.createElement('textarea');area.value=value;area.style='position:fixed;left:-5000px';document.body.append(area);area.select();
+  let success=false;try{success=document.execCommand('copy')}catch{}area.remove();
+  if(success)toast(ok);else window.prompt(fallback,value);
+ }
+}
+el('copy').onclick=()=>write(manuscript(true),'Testi della pagina copiati','Copia il testo della pagina');
+el('download').onclick=()=>{
+ const link=document.createElement('a');link.download='paperss-copy.md';
+ link.href=URL.createObjectURL(new Blob([manuscript(false)],{type:'text/markdown;charset=utf-8'}));
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+};
+for(const button of all('[data-event-link]'))button.onclick=()=>write(location.href.split('#')[0]+'#seminars/siow',ui['link.copied'],ui['link.manual']);
+route()
+</script>
+</body></html>
