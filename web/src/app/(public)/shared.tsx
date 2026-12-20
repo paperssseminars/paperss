@@ -34,14 +34,24 @@ export function EventClock({ programme, now }: { programme: Seminar[]; now: numb
 }
 export function Visit({ site, title }: { site: Setting; title: string }) {
   return (
-    <section className="split">
+    <section className="split compact">
       <h2>{title}</h2>
       <div className="block">
-        <p>{site.venue}</p>
+        <p className="place">{site.venue}</p>
         <p>{site.attendance} Check the programme for the room and start time before you travel.</p>
-        <a className="link" href={'mailto:' + site.email + '?subject=Seminar%20attendance'}>
-          Request a visit by email
-        </a>
+        <div className="actions">
+          <a
+            className="link"
+            href={
+              'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(site.venue)
+            }
+          >
+            View on a map
+          </a>
+          <a className="link" href={'mailto:' + site.email + '?subject=Seminar%20attendance'}>
+            Request a visit by email
+          </a>
+        </div>
       </div>
     </section>
   )

@@ -2,18 +2,30 @@ import { organisers, settings } from '@/content'
 import type { Member } from '@/payload-types'
 import { Visit } from '../shared'
 export const metadata = { title: 'About' }
-function People({ members }: { members: Member[] }) {
+function People({
+  title,
+  members,
+  children,
+}: {
+  title: string
+  members: Member[]
+  children?: React.ReactNode
+}) {
   if (!members.length) return null
   return (
-    <ul className="members">
-      {members.map((m) => (
-        <li key={m.id}>
-          <h3>{m.name}</h3>
-          {m.affiliation && <p>{m.affiliation}</p>}
-          {m.founder && <span className="meta">Founder</span>}
-        </li>
-      ))}
-    </ul>
+    <section className="people block">
+      <h3>{title}</h3>
+      {children && <p>{children}</p>}
+      <ul className="members">
+        {members.map((m) => (
+          <li key={m.id}>
+            <strong>{m.name}</strong>
+            {m.affiliation && <p>{m.affiliation}</p>}
+            {m.founder && <span className="meta">Founder</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 export default async function About() {
@@ -24,14 +36,22 @@ export default async function About() {
         <div>
           <p className="meta">Getafe, Madrid / Since 2024</p>
           <h1>About PAPERSS</h1>
+          <p>
+            PAPERSS stands for Pre- and Post-doctoral Empirical Research in Social Sciences. It
+            gives PhD students and early-career scholars a place to present their research and take
+            part in academic discussion.
+          </p>
         </div>
-        <p>
-          PAPERSS stands for Pre- and Post-doctoral Empirical Research in Social Sciences. It gives
-          PhD students and early-career scholars a place to present their research and take part in
-          academic discussion.
-        </p>
+        <div className="actions">
+          <a className="link" href="/seminars">
+            Explore the programme
+          </a>
+          <a className="link" href="/call-for-papers">
+            Read the call for papers
+          </a>
+        </div>
       </section>
-      <section className="split">
+      <section className="split compact">
         <h2>Why we meet</h2>
         <div className="block">
           <p className="standfirst">
@@ -43,17 +63,9 @@ export default async function About() {
             questions from the audience. A speaker might need a fresh reading of a finding, advice
             on a research design or a sharper way to explain the argument.
           </p>
-          <div className="actions">
-            <a className="link" href="/seminars">
-              Explore the programme
-            </a>
-            <a className="link" href="/call-for-papers">
-              Read the call for papers
-            </a>
-          </div>
         </div>
       </section>
-      <section className="split">
+      <section className="split compact">
         <h2>What we discuss</h2>
         <div className="block">
           <p>
@@ -68,29 +80,19 @@ export default async function About() {
           </p>
         </div>
       </section>
-      <section className="split">
-        <h2>Current board</h2>
+      <section className="split compact">
+        <h2>Who we are</h2>
         <div className="block">
+          <p>{site.about}</p>
           <p>
             We read proposals, work with speakers to schedule their talks and welcome visitors to
-            the seminars. You can reach us at the address below.
+            the seminars. Write to us at <a href={'mailto:' + site.email}>{site.email}</a>.
           </p>
-          <a href={'mailto:' + site.email}>{site.email}</a>
-          <People members={members.filter((m) => m.status === 'Active')} />
-        </div>
-      </section>
-      <section className="split">
-        <h2>Founders</h2>
-        <p>{site.about}</p>
-      </section>
-      <section className="split">
-        <h2>Former members</h2>
-        <div className="block">
-          <p>
+          <People title="Current board" members={members.filter((m) => m.status === 'Active')} />
+          <People title="Former members" members={members.filter((m) => m.status === 'Former')}>
             We thank the organisers of earlier editions for reading proposals, inviting speakers and
             making time for discussion after every talk.
-          </p>
-          <People members={members.filter((m) => m.status === 'Former')} />
+          </People>
         </div>
       </section>
       <Visit site={site} title="Visit us" />

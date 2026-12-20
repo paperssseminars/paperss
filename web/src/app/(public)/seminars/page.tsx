@@ -11,12 +11,12 @@ export default async function Seminars() {
         <div>
           <p className="meta">{seriesLabel(call, 'Programme')}</p>
           <h1>Seminars</h1>
-        </div>
-        <div className="block">
           <p>
             Join us in Getafe or online. All times are local to Madrid. Check the room and joining
             details for each seminar.
           </p>
+        </div>
+        <div className="block">
           <a className="link" href="#archive">
             Browse past seminars
           </a>
