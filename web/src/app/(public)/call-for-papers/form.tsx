@@ -3,6 +3,20 @@ import { useRef, useState, type FormEvent } from 'react'
 import { personLabels, semesters, formats, months, wordCount, proposal } from '@/proposal'
 
 type Errors = Record<string, string>
+const autocomplete: Record<string, string> = {
+  firstName: 'given-name',
+  lastName: 'family-name',
+  email: 'email',
+  affiliation: 'organization',
+  position: 'organization-title',
+}
+function progress(count: number) {
+  const words = count + (count === 1 ? ' word' : ' words')
+  if (!count) return words
+  if (count < 500) return words + ' · ' + (500 - count) + ' to go'
+  if (count > 700) return words + ' · ' + (count - 700) + ' over'
+  return words + ' · Length OK'
+}
 function Person({ prefix, errors }: { prefix: string; errors: Errors }) {
   return (
     <div className="fields">
@@ -14,6 +28,7 @@ function Person({ prefix, errors }: { prefix: string; errors: Errors }) {
             <input
               required
               name={name}
+              autoComplete={prefix ? 'off' : autocomplete[field]}
               maxLength={field === 'email' ? 254 : 300}
               type={field === 'email' ? 'email' : 'text'}
               aria-invalid={!!errors[name]}
@@ -34,11 +49,23 @@ export function ApplicationForm() {
   const [count, setCount] = useState(0)
   const [authors, setAuthors] = useState<number[]>([])
   const next = useRef(0)
+  const added = useRef(-1)
+  const addButton = useRef<HTMLButtonElement>(null)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [done, setDone] = useState(false)
   const [selected, setSelected] = useState<string[]>([])
   const [errors, setErrors] = useState<Errors>({})
+  function keepErrors(keep: (name: string) => boolean) {
+    const remaining = Object.fromEntries(Object.entries(errors).filter(([name]) => keep(name)))
+    setErrors(remaining)
+    if (!Object.keys(remaining).length) setError('')
+  }
+  function removeAuthor(id: number) {
+    setAuthors(authors.filter((a) => a !== id))
+    keepErrors((name) => !name.startsWith(id + '-'))
+    addButton.current?.focus()
+  }
   function toggleMonth(m: string) {
     if (selected.includes(m)) setSelected(selected.filter((v) => v !== m))
     else
@@ -129,12 +156,7 @@ export function ApplicationForm() {
       onSubmit={send}
       onChange={(e) => {
         const name = e.target.getAttribute('name') || ''
-        if (errors[name]) {
-          const remaining = { ...errors }
-          delete remaining[name]
-          setErrors(remaining)
-          if (!Object.keys(remaining).length) setError('')
-        }
+        if (errors[name]) keepErrors((other) => other !== name)
       }}
     >
       <noscript>Enable JavaScript to submit your proposal.</noscript>
@@ -191,7 +213,9 @@ export function ApplicationForm() {
             <span className={errors.abstract ? 'error' : ''} id="hint">
               Write 500–700 words.
             </span>
-            <output id="counter">{count} words</output>
+            <output id="counter" aria-live="off">
+              {progress(count)}
+            </output>
           </div>
         </div>
       </section>
@@ -202,10 +226,20 @@ export function ApplicationForm() {
         <div className="block">
           <p>Add each co-author separately. Leave this section empty if you’re the only author.</p>
           {authors.map((id, i) => (
-            <fieldset className="author" key={id}>
+            <fieldset
+              className="author"
+              key={id}
+              ref={(node) => {
+                // Start typing straight away in the co-author that was just added.
+                if (node && added.current === id) {
+                  added.current = -1
+                  node.querySelector('input')?.focus()
+                }
+              }}
+            >
               <legend>Co-author {i + 1}</legend>
               <Person prefix={id + '-'} errors={errors} />
-              <button type="button" onClick={() => setAuthors(authors.filter((a) => a !== id))}>
+              <button type="button" onClick={() => removeAuthor(id)}>
                 Remove co-author
               </button>
             </fieldset>
@@ -213,7 +247,11 @@ export function ApplicationForm() {
           <button
             className="button"
             type="button"
-            onClick={() => setAuthors([...authors, next.current++])}
+            ref={addButton}
+            onClick={() => {
+              added.current = next.current++
+              setAuthors([...authors, added.current])
+            }}
           >
             Add co-author ＋
           </button>

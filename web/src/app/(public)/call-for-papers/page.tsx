@@ -43,6 +43,9 @@ export default async function CallPage() {
             We’re no longer accepting proposals for this call. Join the mailing list to hear about
             the next one.
           </p>
+          <p>
+            Questions? Write to <a href={'mailto:' + site.email}>{site.email}</a>.
+          </p>
           <a className="link" href="#mailing">
             Join the mailing list
           </a>
@@ -56,42 +59,43 @@ export default async function CallPage() {
         <h2>Who can apply?</h2>
         {call.requirements && <RichText data={call.requirements} />}
       </section>
-      <section className="split compact" id="dates">
-        <h2>When to apply</h2>
-        <div className="block">
-          {call.open && (
+      {call.open && (
+        <section className="split compact" id="dates">
+          <h2>When to apply</h2>
+          <div className="block">
             <p>
-              {call.deadlines?.length
+              {next
                 ? 'Aim for one of the dates below to give us time to schedule your talk. You can still apply after a date has passed as long as submissions are open.'
-                : 'You can apply as long as submissions are open.'}
+                : call.deadlines?.length
+                  ? 'The suggested dates have passed, but you can still apply as long as submissions are open.'
+                  : 'You can apply as long as submissions are open.'}
             </p>
-          )}
-          {!!call.deadlines?.length && (
-            <dl className="schedule">
-              {call.deadlines.map((d) => {
-                const state =
-                  !next || d.day < next.day ? 'Passed' : d === next && call.open && 'Next'
-                return (
-                  <div key={d.id} data-state={state || undefined}>
-                    <dt>{d.label}</dt>
-                    <dd>
-                      <time dateTime={d.day}>{fullDate(d.day)}</time>
-                      {state && <span className="meta">{state}</span>}
-                    </dd>
-                  </div>
-                )
-              })}
-            </dl>
-          )}
-          <p>
-            If we accept your proposal, we’ll agree a date with you and ask for a short biography
-            and a photograph for the programme.
-          </p>
-          <p>
-            Questions about your proposal? <a href={'mailto:' + site.email}>{site.email}</a>
-          </p>
-        </div>
-      </section>
+            {!!call.deadlines?.length && (
+              <dl className="schedule">
+                {call.deadlines.map((d) => {
+                  const state = !next || d.day < next.day ? 'Passed' : d === next && 'Next'
+                  return (
+                    <div key={d.id} data-state={state || undefined}>
+                      <dt>{d.label}</dt>
+                      <dd>
+                        <time dateTime={d.day}>{fullDate(d.day)}</time>
+                        {state && <span className="meta">{state}</span>}
+                      </dd>
+                    </div>
+                  )
+                })}
+              </dl>
+            )}
+            <p>
+              If we accept your proposal, we’ll agree a date with you and ask for a short biography
+              and a photograph for the programme.
+            </p>
+            <p>
+              Questions about your proposal? <a href={'mailto:' + site.email}>{site.email}</a>
+            </p>
+          </div>
+        </section>
+      )}
       {call.open && <ApplicationForm />}
     </>
   )

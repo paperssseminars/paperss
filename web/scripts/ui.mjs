@@ -50,7 +50,11 @@ export async function checkUI(base, input) {
     await submit.click()
     await page.locator('input[name="firstName"]:focus[aria-invalid="true"]').waitFor()
     await page.getByText('Add co-author', { exact: false }).first().click()
+    await page.locator('input[name="0-firstName"]:focus').waitFor()
+    await submit.click()
+    await page.locator('input[name="0-firstName"][aria-invalid="true"]').waitFor()
     await page.getByText('Remove co-author').click()
+    assert.equal(await page.locator('[id^="0-"]').count(), 0)
     for (const key of [
       'firstName',
       'lastName',
@@ -62,12 +66,13 @@ export async function checkUI(base, input) {
     ]) {
       await page.locator('[name="' + key + '"]').fill(input[key])
     }
-    assert.equal(await page.locator('output').textContent(), '500 words')
+    assert.equal(await page.locator('output').textContent(), '500 words · Length OK')
     for (const field of ['semester', 'format', 'months']) {
       await page.locator('input[name="' + field + '"][value="' + input[field] + '"]').check()
     }
     await page.locator('input[name="months"][value="No preference"]').check()
     assert.equal(await page.locator('input[name="months"]:checked').count(), 1)
+    assert.equal(await page.locator('.error').count(), 0, 'Errors cleared')
     await submit.click()
     await page.getByText('Proposal received').waitFor()
     assert.deepEqual(errors, [])
