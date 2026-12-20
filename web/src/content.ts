@@ -12,6 +12,7 @@ export async function events() {
     await cms()
   ).find({
     ...read,
+    depth: 1, // Loads the uploaded photo, not just its ID.
     collection: 'seminars',
     pagination: false,
     draft: false,

@@ -13,6 +13,7 @@ coverage/
 *.tsbuildinfo
 next-env.d.ts
 .test-*/
+web/media/
 *.db*
 *.sqlite*
 *.sql
