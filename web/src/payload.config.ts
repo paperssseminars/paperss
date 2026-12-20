@@ -1,29 +1,57 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { resendAdapter } from '@payloadcms/email-resend'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { buildConfig } from 'payload'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { privateAccess, staff } from './cms/access'
 import { seminars } from './cms/seminars'
 import { applications } from './cms/applications'
+import { media } from './cms/media'
+import { environment } from './environment'
 import { instant, zone } from './schedule'
 
 const baseDir = path.dirname(fileURLToPath(import.meta.url))
 const globalsAccess = { read: staff, update: staff }
-if (!process.env.PAYLOAD_SECRET) throw new Error('Set PAYLOAD_SECRET in .env')
-const url = process.env.DATABASE_URL || 'file:./paperss.db'
-if (!url.startsWith('file:')) throw new Error('Use a local SQLite database.')
+const env = environment(process.env)
 
 export default buildConfig({
-  secret: process.env.PAYLOAD_SECRET,
+  secret: env.secret,
+  csrf: env.origins,
   admin: {
     user: 'accounts',
     timezones: { defaultTimezone: zone, supportedTimezones: [{ label: 'Madrid', value: zone }] },
-    importMap: { baseDir },
+    // Run npm run generate instead. Local dev has no Blob token and would drop its upload component.
+    importMap: { baseDir, autoGenerate: false },
     meta: { titleSuffix: ' · PAPERSS' },
   },
-  typescript: { outputFile: path.resolve(baseDir, 'payload-types.ts') },
-  db: sqliteAdapter({ client: { url }, autoIncrement: true, busyTimeout: 5000 }),
+  typescript: { outputFile: path.resolve(baseDir, 'payload-types.ts'), autoGenerate: false },
+  // SQLite is for local work and tests. Postgres only changes through reviewed migrations.
+  db: env.sqlite
+    ? sqliteAdapter({ client: { url: env.url }, autoIncrement: true, busyTimeout: 5000 })
+    : postgresAdapter({
+        pool: { connectionString: env.url },
+        push: false,
+        migrationDir: path.resolve(baseDir, 'migrations'),
+      }),
+  storage: [
+    vercelBlobStorage({
+      // Photos are public, so visitors load them straight from Blob.
+      collections: { media: { disablePayloadAccessControl: true } },
+      token: env.blobToken,
+      clientUploads: true,
+    }),
+  ],
+  // Without a key Payload only logs emails, so the first deploy can precede the domain.
+  ...(env.resendKey && {
+    email: resendAdapter({
+      defaultFromAddress: 'no-reply@auth.paperss.org',
+      defaultFromName: 'PAPERSS',
+      apiKey: env.resendKey,
+    }),
+  }),
   editor: lexicalEditor({
     features: ({ defaultFeatures }) =>
       defaultFeatures.filter((f) => !['upload', 'relationship', 'link'].includes(f.key)),
@@ -33,6 +61,7 @@ export default buildConfig({
   collections: [
     seminars,
     applications,
+    media(env.mediaDir),
     {
       slug: 'members',
       admin: { useAsTitle: 'name', defaultColumns: ['name', 'status', 'founder'] },

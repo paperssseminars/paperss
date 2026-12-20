@@ -52,6 +52,13 @@ export const seminars: CollectionConfig = {
     },
     { name: 'affiliation', type: 'text' },
     { name: 'position', type: 'text', label: 'Academic position' },
+    {
+      name: 'portrait',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Speaker photo',
+      admin: { description: 'Upload a photo or enter a URL below. The upload takes priority.' },
+    },
     { name: 'photo', type: 'text', label: 'Speaker photo URL (HTTPS)' },
     { name: 'bio', type: 'textarea', label: 'Short biography' },
     { name: 'profile', type: 'text', label: 'Optional profile URL (HTTPS)' },
@@ -68,10 +75,12 @@ export const seminars: CollectionConfig = {
         for (const field of [
           'title',
           'speaker',
-          ...(s.historical ? [] : ['period', 'affiliation', 'position', 'photo', 'bio']),
+          ...(s.historical ? [] : ['period', 'affiliation', 'position', 'bio']),
         ]) {
           if (!s[field]?.trim()) fail(field, 'Required for publication.')
         }
+        if (!s.historical && !s.portrait && !s.photo?.trim())
+          fail('portrait', 'Upload a photo or enter a photo URL.')
         for (const field of ['online', 'profile', 'photo']) {
           if (
             s[field] &&

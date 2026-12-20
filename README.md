@@ -7,7 +7,7 @@ Sito della serie di seminari PAPERSS alla Universidad Carlos III de Madrid. L’
 Servono GitHub CLI con accesso al repository privato, Node.js 24.24.0 (versione indicata in [web/.nvmrc](web/.nvmrc)), npm e OpenSSL. Da un terminale macOS o Linux esegui
 
 ```sh
-gh repo clone emanuelederossi/paperss
+gh repo clone paperssseminars/paperss
 cd paperss/web
 npm ci
 if [ ! -e .env ]; then

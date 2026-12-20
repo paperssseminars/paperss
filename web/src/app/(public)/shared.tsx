@@ -68,11 +68,17 @@ function Abstract({ text }: { text?: string | null }) {
     </details>
   )
 }
+function photo(s: Seminar) {
+  if (s.portrait && typeof s.portrait === 'object' && s.portrait.url)
+    return { src: s.portrait.url, alt: s.portrait.alt }
+  return s.photo ? { src: s.photo, alt: s.speaker } : null
+}
 function Bio({ s, named = false }: { s: Seminar; named?: boolean }) {
-  if (!named && !s.photo && !s.position && !s.bio && !s.profile) return null
+  const image = photo(s)
+  if (!named && !image && !s.position && !s.bio && !s.profile) return null
   return (
     <div className="profile">
-      {s.photo && <img src={s.photo} alt={s.speaker} width={156} referrerPolicy="no-referrer" />}
+      {image && <img {...image} width={156} referrerPolicy="no-referrer" />}
       <div className="block">
         {named && (
           <p>
@@ -92,7 +98,7 @@ function Bio({ s, named = false }: { s: Seminar; named?: boolean }) {
 }
 function Past({ s }: { s: Seminar }) {
   const extra =
-    s.start || s.photo || s.position || s.bio || s.profile || s.coauthors || s.abstract || s.venue
+    s.start || photo(s) || s.position || s.bio || s.profile || s.coauthors || s.abstract || s.venue
   const row = (
     <>
       <a
