@@ -66,7 +66,7 @@ Il campione di sette seminari proviene dall’[archivio pubblico](https://sites.
 - Tutti gli account del pannello hanno pari privilegi, compresa la lettura delle candidature e la gestione degli accessi. Creare account solo per organizzatori autorizzati.
 - La foto si carica dal pannello (JPEG, PNG, WebP o AVIF, con testo alternativo) oppure si indica con un URL HTTPS. Il file caricato ha la precedenza. Le foto sono pubbliche per chi ha il link, anche prima della pubblicazione del seminario. Il modulo candidature resta senza allegati.
 - La data di separazione provvisoria per lo storico è il 20 dicembre 2026, escluso. Aggiornare `historicBefore` quando sarà stabilita la data di passaggio.
-- Prima di raccogliere candidature vere restano da definire informativa, conservazione, protezione antispam e gestione dei backup. Sostituire esempi e avviso demo e verificare il flusso con gli organizzatori su dispositivi reali.
+- Prima di raccogliere candidature vere restano da definire informativa, conservazione, protezione antispam e gestione dei backup. Sostituire gli esempi e verificare il flusso con gli organizzatori su dispositivi reali.
 
 ## Verifiche
 
