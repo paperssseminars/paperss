@@ -6,12 +6,18 @@ import { createServer } from 'node:net'
 import { setTimeout as delay } from 'node:timers/promises'
 import path from 'node:path'
 import assert from 'node:assert/strict'
+import { testDatabase } from './test-database.mjs'
 
 // Build first. Both the seed and the server use a fresh database and secret.
 const dir = await mkdtemp(path.resolve('.test-'))
 const env = {
   ...process.env,
-  DATABASE_URL: 'file:' + path.join(dir, 'check.db'),
+  DATABASE_URL: testDatabase(dir, 'check.db'),
+  // Keep real services out of the checks. Postgres needs a token to start, not to run them.
+  BLOB_READ_WRITE_TOKEN: process.env.TEST_DATABASE_URL
+    ? 'vercel_blob_rw_placeholder_placeholder'
+    : '',
+  RESEND_API_KEY: '',
   PAYLOAD_SECRET: randomUUID(),
   NODE_ENV: 'development',
 }
@@ -95,6 +101,27 @@ try {
   const demo = docs.find((doc) => !doc.historical)
   const anchor = 'id="seminar-' + demo.id + '"'
   assert.ok((await page('/seminars')).includes(anchor))
+  assert.match(await page('/seminars'), /src="\/demo.svg"/)
+  await request('/api/media', 403)
+  if (!process.env.TEST_DATABASE_URL) {
+    const png =
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
+    const form = new FormData()
+    form.set('_payload', JSON.stringify({ alt: 'Uploaded portrait' }))
+    form.set('file', new Blob([Buffer.from(png, 'base64')], { type: 'image/png' }), 'portrait.png')
+    const upload = (headers) => fetch(base + '/api/media', { method: 'POST', headers, body: form })
+    assert.equal((await upload({})).status, 403)
+    const created = await upload({ cookie })
+    assert.equal(created.status, 201)
+    const { doc: portrait } = await created.json()
+    const publish = { portrait: portrait.id, _status: 'published' }
+    await request('/api/seminars/' + demo.id, 200, publish, true, 'PATCH')
+    const [image, src] = (await page('/seminars')).match(/<img[^>]*src="([^"]*)"[^>]*>/)
+    assert.match(image, /alt="Uploaded portrait"/)
+    const photo = await fetch(new URL(src.replaceAll('&amp;', '&'), base))
+    assert.equal(photo.headers.get('content-type'), 'image/png')
+    assert.equal(photo.status, 200)
+  }
   await request(
     '/api/seminars/' + demo.id,
     200,
