@@ -63,7 +63,7 @@ try {
       data: {
         email: 'paperss.seminars@gmail.com',
         about:
-          'PAPERSS is a series of empirical social science seminars founded in 2024 by PhD students at Universidad Carlos III de Madrid.',
+          'PAPERSS was founded in 2024 by PhD students at Universidad Carlos III de Madrid (UC3M).',
         venue: 'Building 18, Calle Madrid 135, Getafe, Madrid',
         attendance:
           'The UC3M community is welcome. External visitors can email the organisers to request attendance.',
@@ -77,10 +77,23 @@ try {
         title: 'Call for Papers 2026/27',
         open: true,
         description: rich(
-          'Discuss empirical work in political science, sociology or economics. Seminars run from October to May. Speakers have about 40 minutes to present, followed by discussion. We review proposals throughout the year. Late proposals may be considered for the next academic year.',
+          'We take a broad view of social science research, with a particular focus on political science and sociology, the main disciplines in our department. We mostly discuss quantitative work, but we also appreciate qualitative research.',
+          'We welcome submissions on a broad range of topics, such as:',
+          [
+            'Political behaviour',
+            '(Historical) political economy',
+            'Comparative politics',
+            'Gender studies',
+            'Social stratification',
+            'Sociology of education',
+            'Applied economics',
+          ],
+          'We also consider proposals on other topics.',
+          'Seminars run from October to May. Speakers have about 40 minutes to present, followed by discussion. We review proposals throughout the year. Late proposals may be considered for the next academic year.',
         ),
         requirements: rich(
-          'We welcome predoctoral and postdoctoral researchers, with priority for PhD students. Submit a provisional title and a 500–700 word abstract. List any co-authors and tell us when and how you would like to present.',
+          'We welcome predoctoral and postdoctoral researchers from the international academic community, and particularly encourage early-career scholars with links to Spain to apply. We give priority to PhD students from UC3M and other universities.',
+          'Submit a provisional title and a 500–700 word abstract. List any co-authors and tell us when and how you would like to present.',
         ),
         deadlines: [
           { label: 'Fall', day: '2026-09-10' },

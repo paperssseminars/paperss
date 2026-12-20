@@ -124,6 +124,10 @@ try {
   const past = await request('/seminars')
   assert.ok(past.indexOf(anchor) > past.indexOf('id="archive"'))
   assert.doesNotMatch(past, /example.org\/meeting/)
+  if (process.argv.includes('--ui')) {
+    const { checkArchive } = await import('./ui.mjs')
+    await checkArchive(base, demo.id)
+  }
   console.log('HTTP checks passed.')
 } finally {
   if (server && server.exitCode === null && server.signalCode === null) {

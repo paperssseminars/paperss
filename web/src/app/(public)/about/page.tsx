@@ -25,7 +25,11 @@ export default async function About() {
           <p className="meta">Getafe, Madrid / Since 2024</p>
           <h1>About PAPERSS</h1>
         </div>
-        <p>PAPERSS stands for Pre- and Post-doctoral Empirical Research in Social Sciences.</p>
+        <p>
+          PAPERSS stands for Pre- and Post-doctoral Empirical Research in Social Sciences. It gives
+          PhD students and early-career scholars a place to present their research and take part in
+          academic discussion.
+        </p>
       </section>
       <section className="split">
         <h2>Why we meet</h2>
@@ -35,9 +39,9 @@ export default async function About() {
             difference.
           </p>
           <p>
-            We bring early-career researchers together to discuss one paper at a time. A presenter
-            might need a fresh reading of a finding, advice on a research design or a sharper way to
-            explain the argument. Each session leaves time for those questions.
+            Each seminar is about one paper. The speaker presents for about 40 minutes, then takes
+            questions from the audience. A speaker might need a fresh reading of a finding, advice
+            on a research design or a sharper way to explain the argument.
           </p>
           <div className="actions">
             <a className="link" href="/seminars">
@@ -47,6 +51,21 @@ export default async function About() {
               Read the call for papers
             </a>
           </div>
+        </div>
+      </section>
+      <section className="split">
+        <h2>What we discuss</h2>
+        <div className="block">
+          <p>
+            We take a broad view of social science research, with a particular focus on political
+            science and sociology, the main disciplines in our department. We mostly discuss
+            quantitative work, but we also appreciate qualitative research.
+          </p>
+          <p>
+            The seminars are open to the international academic community. We particularly encourage
+            early-career scholars with links to Spain to apply, and give priority to PhD students
+            from UC3M and other universities.
+          </p>
         </div>
       </section>
       <section className="split">

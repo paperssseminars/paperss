@@ -9,7 +9,7 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x))
 const sin = (x: number) => Math.sin(Math.PI * x)
 const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2)
 const width = 620,
-  columns = 26,
+  columns = 36,
   rows = 4
 
 function scatter() {
@@ -17,7 +17,7 @@ function scatter() {
   let seed = 20241
   const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
   const candidates = []
-  for (let c = 1; c < 15; c++)
+  for (let c = 1; c < 20; c++)
     for (let r = 0; r < rows; r++) candidates.push({ c, r, order: random() })
   const pages: Page[] = []
   for (const { c, r } of candidates.sort((a, b) => a.order - b.order)) {
@@ -25,7 +25,7 @@ function scatter() {
       pages.push({
         c,
         r,
-        side: pages.length <= 12 && pages.length % 2 === 0 ? 1 : 0,
+        side: pages.length % 5 < 3 ? 1 : 0,
         done: -Infinity,
       })
     }
@@ -54,16 +54,16 @@ export function mountFacade(canvas: HTMLCanvasElement) {
     const depth = 1 / (1 + (c * step) / (width * 1.13))
     return [
       width * 0.956 - c * step * depth,
-      height * 0.68 + ((r - 2.8) * h + fold * h * 0.084) * depth,
+      height * 0.64 + ((r - 2.8) * h + fold * h * 0.084) * depth,
     ]
   }
-  function line(points: Point[], alpha: number, w = 0.8, fill = false, stroke = blue) {
+  function line(points: Point[], alpha: number, w = 0.8, fill = '', stroke = blue) {
     if (alpha < 0.012) return
     g.beginPath()
     for (const [x, y] of points) g.lineTo(x, y)
     if (fill) {
       g.globalAlpha = clamp(alpha * 1.6)
-      g.fillStyle = paper
+      g.fillStyle = fill
       g.fill()
     }
     g.globalAlpha = clamp(alpha)
@@ -96,21 +96,16 @@ export function mountFacade(canvas: HTMLCanvasElement) {
     ]
     if (turning) {
       const back = t > 0.5,
-        ink = back ? paper : blue
-      line(outline, a, 1.12, true)
-      if (back)
-        for (let j = 1; j < 30; j++) {
-          const x = j / 30
-          line(edge(x, 0, x, 1), a, 0.75)
-          line(edge(0, x, 1, x), a * 0.85, 0.6)
-        }
+        ink = back ? paper : blue,
+        size = clamp((point(c, r)[0] - point(c + 1, r)[0]) / 45)
+      line(outline, a, 1.12, back ? blue : paper)
       for (let j = 1; j <= 16; j++) {
         const x = 0.04 + (0.91 * j) / 17
         line(
           edge(x, 0.04, x - 0.035, 0.94),
-          a * (0.12 + 0.6 * s * Math.pow(sin(x + t * 0.55), 6)),
+          a * ((back ? 0 : 0.12) + 0.6 * s * Math.pow(sin(x + t * 0.55), 6)),
           0.62,
-          false,
+          '',
           ink,
         )
       }
@@ -118,16 +113,17 @@ export function mountFacade(canvas: HTMLCanvasElement) {
         line(
           edge(0.13, 0.21 + j * 0.056, j === 6 ? 0.54 : 0.83, 0.21 + j * 0.056),
           a * (back ? 1 : 0.62),
-          back ? 2.4 : 0.9,
-          false,
+          back ? 0.6 + 1.8 * size : 0.9,
+          '',
           ink,
         )
-      line(edge(0.05, 0.955, 0.96, 0.955), a * 0.68, 0.55, false, ink)
+      line(edge(0.05, 0.955, 0.96, 0.955), a * 0.68, 0.55, '', ink)
       return
     }
     line(outline, a, 0.72)
     line(edge(0.05, 0.955, 0.96, 0.955), a * 0.68, 0.55)
-    const count = c % 2 ? 4 : 9
+    // Fewer strokes on the far bays, where they would merge into a solid tone.
+    const count = c > 20 ? 2 : c % 2 ? (c > 11 ? 3 : 4) : c > 11 ? 5 : 9
     for (let i = 1; i < count; i++)
       line([p(i / count, 0.93), p(i / count + 0.065, 0.06)], a * (c % 2 ? 0.24 : 0.5), 0.55)
     if (pages.some((pg) => pg.c === c && pg.r === r))
@@ -141,7 +137,10 @@ export function mountFacade(canvas: HTMLCanvasElement) {
     waves = waves.filter((e) => now - e.start < 2400 && !motion.matches)
     for (let c = columns - 1; c >= 0; c--)
       for (let r = rows - 1; r >= 0; r--) {
+        // Keep the whole façade legible and fade only towards its far end.
+        const fade = clamp((columns - c) / 14)
         let a = Math.max(
+          0.6 * fade,
           0.88 - Math.abs(c - 3) * 0.106 - Math.abs(r - 1) * 0.52,
           0.68 - Math.abs(c - 1) * 0.2 - Math.abs(r - 3) * 0.51,
         )
@@ -159,7 +158,7 @@ export function mountFacade(canvas: HTMLCanvasElement) {
         }
         if (hover && Math.abs(c - hover.c) + Math.abs(r - hover.r) < 3) a = Math.max(a, 0.52)
         sheet(c, r, a)
-        const strength = clamp(1 - c / 15) * 0.48
+        const strength = fade * 0.48
         line([point(c, r), point(c + 1, r)], strength, 1.8)
         if (r === rows - 1) line([point(c, rows), point(c + 1, rows)], strength, 1.8)
       }
@@ -230,6 +229,22 @@ export function mountFacade(canvas: HTMLCanvasElement) {
     g.lineCap = 'round'
     paint()
   }
+  // Pages also turn on their own. Stay still when off screen or with reduced motion.
+  let visible = true
+  const timer = setInterval(() => {
+    if (!visible || document.hidden || motion.matches) return
+    const now = performance.now()
+    const idle = pages.filter((p) => !p.turn && now > p.done + 4000)
+    if (!idle.length) return
+    // Favour the larger, nearer pages so the movement can be seen.
+    const page = idle.sort((a, b) => a.c - b.c)[Math.floor(Math.random() ** 2 * idle.length)]
+    page.turn = { start: now, from: page.side }
+    paint()
+  }, 1400)
+  const viewport = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+  })
+  viewport.observe(canvas)
   const observer = new ResizeObserver(resize)
   observer.observe(canvas)
   canvas.onpointermove = (e) => {
@@ -255,12 +270,11 @@ export function mountFacade(canvas: HTMLCanvasElement) {
       next()
     }
   }
-  return {
-    next,
-    destroy() {
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-      canvas.onpointermove = canvas.onpointerleave = canvas.onclick = canvas.onkeydown = null
-    },
+  return () => {
+    clearInterval(timer)
+    viewport.disconnect()
+    observer.disconnect()
+    cancelAnimationFrame(frame)
+    canvas.onpointermove = canvas.onpointerleave = canvas.onclick = canvas.onkeydown = null
   }
 }

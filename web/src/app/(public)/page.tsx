@@ -8,7 +8,7 @@ function Announcement({ call, now }: { call: Call; now: number }) {
     <>
       <h2>{call.title}</h2>
       <Deadline call={call} now={now} />
-      <a className="link" href="/call-for-papers">
+      <a className="link" href="/call-for-papers#apply">
         Present your work
       </a>
     </>
@@ -25,7 +25,11 @@ export default async function Home() {
           <div className="intro">
             <p className="meta">{seriesLabel(call)}</p>
             <h1>PAPERSS</h1>
-            <p className="tagline">Research seminars in empirical social sciences</p>
+            <p className="tagline">Pre- and Post-doctoral Empirical Research in Social Sciences</p>
+            <p className="about-series">
+              PhD students and early-career researchers share work in progress at Universidad Carlos
+              III de Madrid, one paper at a time. <a href="/about">About the series</a>
+            </p>
           </div>
           {next ? (
             <Card s={next} now={list.now} preview />
@@ -60,24 +64,6 @@ export default async function Home() {
           <Announcement call={call} now={list.now} />
         </section>
       )}
-      <section className="split about-series">
-        <h2 className="meta">About the series</h2>
-        <div className="block">
-          <p className="blurb">
-            At Universidad Carlos III de Madrid, PhD students and early-career researchers share
-            work in progress. Each session focuses on one paper, giving the speaker time to test an
-            argument and hear what others would change before the next draft.
-          </p>
-          <div className="actions">
-            <a className="link" href="/seminars">
-              See all seminars
-            </a>
-            <a className="link" href="/about">
-              About PAPERSS
-            </a>
-          </div>
-        </div>
-      </section>
     </>
   )
 }

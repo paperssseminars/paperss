@@ -30,7 +30,7 @@ function Person({ prefix, errors }: { prefix: string; errors: Errors }) {
     </div>
   )
 }
-export function ApplicationForm({ children }: { children: React.ReactNode }) {
+export function ApplicationForm() {
   const [count, setCount] = useState(0)
   const [authors, setAuthors] = useState<number[]>([])
   const next = useRef(0)
@@ -148,7 +148,6 @@ export function ApplicationForm({ children }: { children: React.ReactNode }) {
             The person presenting the paper should complete this form. All fields are required
             unless marked optional.
           </p>
-          {children}
           <p className="hint">Local demo. Use fictional information only.</p>
         </div>
       </section>
@@ -238,7 +237,7 @@ export function ApplicationForm({ children }: { children: React.ReactNode }) {
           ).map(([name, label, options]) => (
             <fieldset className="options" key={name}>
               <legend>{label}</legend>
-              <div className="choices">
+              <div className={name === 'months' ? 'choices months' : 'choices'}>
                 {options.map((value) => (
                   <label key={value}>
                     <input
