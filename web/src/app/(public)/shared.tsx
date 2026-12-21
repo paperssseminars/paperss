@@ -91,8 +91,16 @@ function photo(s: Seminar) {
     return { src: s.portrait.url, alt: s.portrait.alt }
   return s.photo ? { src: s.photo, alt: s.speaker } : null
 }
-function Bio({ s, named = false }: { s: Seminar; named?: boolean }) {
-  const image = photo(s)
+function Bio({
+  s,
+  named = false,
+  pictured = true,
+}: {
+  s: Seminar
+  named?: boolean
+  pictured?: boolean
+}) {
+  const image = pictured ? photo(s) : null
   if (!named && !image && !s.position && !s.bio && !s.profile) return null
   return (
     <div className="profile">
@@ -115,8 +123,9 @@ function Bio({ s, named = false }: { s: Seminar; named?: boolean }) {
   )
 }
 function Past({ s }: { s: Seminar }) {
+  const image = photo(s)
   const extra =
-    s.start || photo(s) || s.position || s.bio || s.profile || s.coauthors || s.abstract || s.venue
+    s.start || image || s.position || s.bio || s.profile || s.coauthors || s.abstract || s.venue
   const row = (
     <>
       <a
@@ -128,7 +137,7 @@ function Past({ s }: { s: Seminar }) {
       </a>
       <span className="paper-name">{s.title}</span>
       <span>
-        {s.speaker}
+        <strong>{s.speaker}</strong>
         {s.affiliation && <small>{s.affiliation}</small>}
       </span>
     </>
@@ -138,16 +147,20 @@ function Past({ s }: { s: Seminar }) {
       {extra ? (
         <details>
           <summary className="entry">{row}</summary>
-          <div className="extra block">
-            <Bio s={s} />
-            {s.coauthors && <p>Co-authors · {s.coauthors}</p>}
-            {s.start && s.end && (
-              <p>
-                {s.start}–{s.end} Madrid
-              </p>
-            )}
-            {s.venue && <p>{s.venue}</p>}
-            <Abstract text={s.abstract} />
+          {/* The photo sits under the speaker's name, beside the details. */}
+          <div className="extra">
+            <div className="block">
+              <Bio s={s} pictured={false} />
+              {s.coauthors && <p>Co-authors · {s.coauthors}</p>}
+              {s.start && s.end && (
+                <p>
+                  {s.start}–{s.end} Madrid
+                </p>
+              )}
+              {s.venue && <p>{s.venue}</p>}
+              <Abstract text={s.abstract} />
+            </div>
+            {image && <img {...image} width={156} referrerPolicy="no-referrer" />}
           </div>
         </details>
       ) : (
