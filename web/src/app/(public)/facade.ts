@@ -2,7 +2,13 @@
 // and turns on its hinge in the perspective of the Getafe façade.
 type Point = [number, number]
 type Cell = { c: number; r: number }
-type Page = Cell & { side: number; done: number; turn?: { start: number; from: number } }
+// tone is the page's colour, 1 for blue and 0 for white, and never changes.
+type Page = Cell & {
+  side: number
+  tone: number
+  done: number
+  turn?: { start: number; from: number }
+}
 type Wave = Cell & { start: number; click: boolean }
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
@@ -22,12 +28,8 @@ function scatter() {
   const pages: Page[] = []
   for (const { c, r } of candidates.sort((a, b) => a.order - b.order)) {
     if (random() < 0.6 && !pages.some((p) => Math.abs(p.c - c) <= 1 && Math.abs(p.r - r) <= 1)) {
-      pages.push({
-        c,
-        r,
-        side: pages.length % 5 < 3 ? 1 : 0,
-        done: -Infinity,
-      })
+      const side = pages.length % 5 < 3 ? 1 : 0
+      pages.push({ c, r, side, tone: side, done: -Infinity })
     }
   }
   return pages
@@ -47,15 +49,32 @@ export function mountFacade(canvas: HTMLCanvasElement) {
     scale = 1
   let hover: Cell | undefined
   let waves: Wave[] = []
-  function point(c: number, r: number): Point {
-    const fold = (1 - Math.cos(Math.PI * c)) / 2
+  // Seen from the street, below the slabs: eye is the floor at eye level, rise how far a
+  // standing hinge climbs as it comes closer, lean how far it slides back along the façade.
+  const look = { eye: 4.6, rise: 0.15, lean: 0.36 }
+  const half = 0.045 // Half the thickness of a slab, in floors.
+  // The façade folds like an accordion: every odd hinge stands out towards the viewer,
+  // so bays alternate between two planes. outer gives the front plane of those hinges,
+  // where the straight edge of each slab runs.
+  function point(c: number, r: number, outer = false): Point {
+    const fold = outer ? 1 : Math.abs(c - 2 * Math.round(c / 2))
     const h = height * 0.194,
       step = (h * 0.81) / Math.SQRT2
     const depth = 1 / (1 + (c * step) / (width * 1.13))
     return [
-      width * 0.956 - c * step * depth,
-      height * 0.64 + ((r - 2.8) * h + fold * h * 0.084) * depth,
+      width * 0.9 - (c + fold * look.lean) * step * depth,
+      height * 0.64 + (look.eye - 2.8) * h + ((r - look.eye) * h - fold * h * look.rise) * depth,
     ]
+  }
+  // The narrow returns turned away from the viewer take a blue shade, as in the photograph.
+  function shade(c: number, r: number, a: number) {
+    if (c % 2 === 0) return
+    g.beginPath()
+    for (const [x, y] of [point(c, r), point(c + 1, r), point(c + 1, r + 1), point(c, r + 1)])
+      g.lineTo(x, y)
+    g.globalAlpha = clamp(a) * 0.3
+    g.fillStyle = blue
+    g.fill()
   }
   function line(points: Point[], alpha: number, w = 0.8, fill = '', stroke = blue) {
     if (alpha < 0.012) return
@@ -71,19 +90,35 @@ export function mountFacade(canvas: HTMLCanvasElement) {
     g.lineWidth = w * scale
     g.stroke()
   }
-  function sheet(c: number, r: number, a: number, t = 0, turning = false) {
+  function sheet(c: number, r: number, a: number, t = 0, turning = false, tone = 0) {
     if (a < 0.025) return
-    const s = sin(t),
-      h = point(c, r + 1)[1] - point(c, r)[1]
-    function p(u: number, v: number): Point {
-      if (!t) return point(c + u, r + v)
-      const theta = Math.PI * (t + s * 0.24 * (0.55 - v)),
-        curl = Math.sin(theta)
-      const [x, y] = point(c + u * Math.cos(theta), r + v),
-        w = point(c + 1, r + v)[0] - point(c, r + v)[0]
-      const bend = curl * (0.46 * sin(u) + u * (0.19 * sin(v) + 0.15))
-      const lift = curl * (0.47 * (1 - v) * u * u + 0.13 * sin(u))
-      return [x + w * bend, y - h * lift]
+    const s = sin(t)
+    // A page hangs under the slab above it and stands on the slab below, so as it swings
+    // out its top edge slides along the underside of the slab instead of into it.
+    const fit = (v: number) => (turning ? half + v * (1 - 2 * half) : v)
+    // A page covers a whole face of the accordion and turns on the hinge at c: from the
+    // face on its left (t = 0) out towards the viewer and over onto the face on its
+    // right (t = 1). The lower corner leads and the free edge trails a little, so the
+    // sheet bends like paper.
+    const even = c - (c % 2)
+    function p(u: number, w: number): Point {
+      const v = fit(w)
+      const [hx, hy] = point(c, r + v),
+        [lx, ly] = point(c + 1, r + v),
+        [rx, ry] = point(c - 1, r + v),
+        [ox, oy] = point(even, r + v, true),
+        [ix, iy] = point(even, r + v)
+      const theta = Math.PI * (t + s * (0.14 * (v - 0.5) - 0.12 * u * u)),
+        open = Math.sin(theta),
+        left = (1 + Math.cos(theta)) / 2,
+        right = 1 - left,
+        // How far the page swings out: no further than the slabs reach, so it never
+        // disappears behind them.
+        out = 1.15
+      return [
+        hx + u * ((lx - hx) * left + (rx - hx) * right + (ox - ix) * out * open),
+        hy + u * ((ly - hy) * left + (ry - hy) * right + (oy - iy) * out * open),
+      ]
     }
     const n = turning && t !== 1 ? 14 : 1
     const edge = (u: number, v: number, x: number, y: number) =>
@@ -95,46 +130,81 @@ export function mountFacade(canvas: HTMLCanvasElement) {
       ...edge(0, 1, 0, 0),
     ]
     if (turning) {
-      const back = t > 0.5,
-        ink = back ? paper : blue,
-        size = clamp((point(c, r)[0] - point(c + 1, r)[0]) / 45)
-      line(outline, a, 1.12, back ? blue : paper)
-      for (let j = 1; j <= 16; j++) {
-        const x = 0.04 + (0.91 * j) / 17
-        line(
-          edge(x, 0.04, x - 0.035, 0.94),
-          a * ((back ? 0 : 0.12) + 0.6 * s * Math.pow(sin(x + t * 0.55), 6)),
-          0.62,
-          '',
-          ink,
-        )
+      const size = clamp((point(c, r)[0] - point(c + 1, r)[0]) / 45)
+      // A blue page carries white lines of text, a white page blue ones.
+      const print = (blueSheet: boolean, a: number) => {
+        const ink = blueSheet ? paper : blue
+        line(outline, a, 1.12, blueSheet ? blue : paper)
+        for (let j = 0; j < 7; j++)
+          line(
+            edge(0.13, 0.21 + j * 0.056, j === 6 ? 0.54 : 0.83, 0.21 + j * 0.056),
+            a * (blueSheet ? 1 : 0.62),
+            blueSheet ? 0.6 + 1.8 * size : 0.9,
+            '',
+            ink,
+          )
+        line(edge(0.05, 0.955, 0.96, 0.955), a * 0.68, 0.55, '', ink)
       }
-      for (let j = 0; j < 7; j++)
-        line(
-          edge(0.13, 0.21 + j * 0.056, j === 6 ? 0.54 : 0.83, 0.21 + j * 0.056),
-          a * (back ? 1 : 0.62),
-          back ? 0.6 + 1.8 * size : 0.9,
-          '',
-          ink,
-        )
-      line(edge(0.05, 0.955, 0.96, 0.955), a * 0.68, 0.55, '', ink)
+      // A turning page stays on its floor: whatever would rise past the slab above or
+      // drop past the slab below is hidden, as the slabs stand in front of it.
+      g.save()
+      g.beginPath()
+      for (let k = columns; k >= -2; k--) g.lineTo(...point(k, r - half, true))
+      for (let k = -2; k <= columns; k++) g.lineTo(...point(k, r + 1 + half, true))
+      g.clip()
+      // A page keeps its own colour, at rest and through every turn.
+      print(tone === 1, a)
+      g.restore()
       return
     }
     line(outline, a, 0.72)
     line(edge(0.05, 0.955, 0.96, 0.955), a * 0.68, 0.55)
-    // Fewer strokes on the far bays, where they would merge into a solid tone.
-    const count = c > 20 ? 2 : c % 2 ? (c > 11 ? 3 : 4) : c > 11 ? 5 : 9
-    for (let i = 1; i < count; i++)
-      line([p(i / count, 0.93), p(i / count + 0.065, 0.06)], a * (c % 2 ? 0.24 : 0.5), 0.55)
-    if (pages.some((pg) => pg.c === c && pg.r === r))
-      for (let j = 0; j < 6; j++)
-        line([p(0.15, 0.23 + j * 0.062), p(j === 5 ? 0.58 : 0.84, 0.23 + j * 0.062)], a * 0.85, 0.6)
+  }
+  // The white slab at each floor is straight, held by the outer hinges. Seen from below,
+  // its underside shows as a white triangle wherever the accordion folds back, and it
+  // ends in a point beyond the front corner, as on Building 18. The underside is drawn
+  // before the pages, which hang below it, and the front edge after them. Under the last
+  // slab nothing follows, so its underside is filled but not outlined.
+  function ledge(r: number) {
+    const top: Point[] = [],
+      edge: Point[] = [],
+      folded: Point[] = []
+    for (let k = columns; k >= 0; k -= 1) {
+      top.push(point(k, r - half, true))
+      edge.push(point(k, r + half, true))
+      folded.unshift(point(k, r + half))
+    }
+    const reach = point(0, r)[0] - point(1, r)[0],
+      tip: Point = [point(0, r)[0] + reach * 0.55, point(0, r, true)[1] - reach * 0.03]
+    return {
+      underside() {
+        if (r < rows) line([...edge, tip, ...folded, edge[0]], 0.92, 0.9, paper)
+        else {
+          g.beginPath()
+          for (const [x, y] of [...edge, tip, ...folded]) g.lineTo(x, y)
+          g.globalAlpha = 1
+          g.fillStyle = paper
+          g.fill()
+        }
+      },
+      front() {
+        line([...top, tip, ...edge.slice().reverse(), top[0]], 0.92, 0.9, paper)
+      },
+    }
   }
   function paint() {
     cancelAnimationFrame(frame)
     const now = performance.now()
     g.clearRect(0, 0, width, height)
     waves = waves.filter((e) => now - e.start < 2400 && !motion.matches)
+    // The drawing ends with the last slab: nothing behind it shows below its front edge.
+    g.save()
+    g.beginPath()
+    g.lineTo(width + 50, -50)
+    for (let k = -2; k <= columns + 2; k++) g.lineTo(...point(k, rows + half, true))
+    g.lineTo(-50, point(columns + 2, rows + half, true)[1])
+    g.lineTo(-50, -50)
+    g.clip()
     for (let c = columns - 1; c >= 0; c--)
       for (let r = rows - 1; r >= 0; r--) {
         // Keep the whole façade legible and fade only towards its far end.
@@ -157,26 +227,29 @@ export function mountFacade(canvas: HTMLCanvasElement) {
           )
         }
         if (hover && Math.abs(c - hover.c) + Math.abs(r - hover.r) < 3) a = Math.max(a, 0.52)
+        shade(c, r, Math.max(a, fade * 0.8))
         sheet(c, r, a)
-        const strength = fade * 0.48
-        line([point(c, r), point(c + 1, r)], strength, 1.8)
-        if (r === rows - 1) line([point(c, rows), point(c + 1, rows)], strength, 1.8)
       }
-    line([point(0, -0.12), point(0, rows + 0.12)], 0.98, 1.35)
+    line([point(0, 0), point(0, rows)], 0.98, 1.35)
+    const slabs = Array.from({ length: rows + 1 }, (_, r) => ledge(r))
+    for (const slab of slabs) slab.underside()
+    // Pages use the same drawing at rest as in a turn, so a turn ends without a jump.
     for (const page of pages) {
-      if (!page.turn && page.side) sheet(page.c, page.r, 0.88, 1, true)
+      if (!page.turn) sheet(page.c, page.r, 0.88, page.side, true, page.tone)
     }
     for (const page of pages) {
       if (!page.turn) continue
       const { start, from } = page.turn
       const progress = motion.matches ? 1 : clamp((now - start) / 1050)
-      sheet(page.c, page.r, 0.88, from + (1 - 2 * from) * ease(progress), true)
+      sheet(page.c, page.r, 0.88, from + (1 - 2 * from) * ease(progress), true, page.tone)
       if (progress === 1) {
         page.side = 1 - from
         page.done = now
         page.turn = undefined
       }
     }
+    g.restore()
+    for (const slab of slabs) slab.front()
     if (waves.length || pages.some((p) => p.turn)) frame = requestAnimationFrame(paint)
   }
   function hit(e: MouseEvent) {

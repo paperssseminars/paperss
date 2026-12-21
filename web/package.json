@@ -27,8 +27,8 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
     "@fontsource-variable/dm-sans": "5.3.1",
-    "@fontsource-variable/newsreader": "5.3.1",
     "@fontsource/ibm-plex-mono": "5.3.2",
     "@payloadcms/db-postgres": "4.0.0-beta.15",
     "@payloadcms/db-sqlite": "4.0.0-beta.15",
