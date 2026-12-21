@@ -799,6 +799,25 @@ button:disabled {
   }
   .hero {
     padding-block: 26px;
+    gap: 0;
+  }
+  /* On phones the façade comes straight after the tagline, before the rest of the intro. */
+  .lead,
+  .intro {
+    display: contents;
+  }
+  .building {
+    order: 1;
+    margin: 22px 0 18px;
+  }
+  .about-series {
+    order: 2;
+    border-bottom: 1.5px solid;
+    padding-bottom: 20px;
+    margin-bottom: 16px;
+  }
+  .lead > :not(.intro) {
+    order: 3;
   }
   .building canvas {
     aspect-ratio: 1.44;
