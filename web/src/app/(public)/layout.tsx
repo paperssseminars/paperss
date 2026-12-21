@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: { default: 'PAPERSS — Research seminars at UC3M', template: '%s · PAPERSS' },
   description,
   alternates: { canonical: '/' },
+  // Proves ownership of paperss.org to Google Search Console.
+  verification: { google: '4drE7vzkA67yF_hl6OZFEqrvX5uhcw8HKvL3_T0qalo' },
   openGraph: {
     type: 'website',
     siteName: 'PAPERSS',
