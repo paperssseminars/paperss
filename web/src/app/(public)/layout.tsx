@@ -4,11 +4,24 @@ import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import '@fontsource-variable/dm-sans/standard.css'
 import '@fontsource/ibm-plex-mono/400.css'
 import './base.css'
+import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
-export const metadata = {
+const description =
+  'PAPERSS (Pre- and Post-doctoral Empirical Research in Social Sciences) is a seminar series at Universidad Carlos III de Madrid where PhD students and early-career researchers present work in progress.'
+export const metadata: Metadata = {
+  metadataBase: new URL('https://paperss.org'),
   title: { default: 'PAPERSS — Research seminars at UC3M', template: '%s · PAPERSS' },
-  robots: { index: false, follow: false },
+  description,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: 'PAPERSS',
+    locale: 'en_GB',
+    title: 'PAPERSS — Research seminars at UC3M',
+    description,
+    url: '/',
+  },
 }
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const { email } = await settings()

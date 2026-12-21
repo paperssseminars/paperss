@@ -1,7 +1,12 @@
 import { organisers, settings } from '@/content'
 import type { Member } from '@/payload-types'
 import { Mailing, Visit } from '../shared'
-export const metadata = { title: 'About' }
+export const metadata = {
+  title: 'About',
+  description:
+    'About PAPERSS, a seminar series for PhD students and early-career researchers in the social sciences at Universidad Carlos III de Madrid, and the people who run it.',
+  alternates: { canonical: '/about' },
+}
 function People({
   title,
   members,

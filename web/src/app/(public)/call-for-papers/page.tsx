@@ -3,7 +3,12 @@ import { currentCall, settings } from '@/content'
 import { Deadline, fullDate, nextDeadline, seriesLabel, Mailing } from '../shared'
 import { Print } from '../controls'
 import { ApplicationForm } from './form'
-export const metadata = { title: 'Call for Papers' }
+export const metadata = {
+  title: 'Call for Papers',
+  description:
+    'Apply to present your work in progress at PAPERSS, the seminar series for PhD students and early-career researchers at Universidad Carlos III de Madrid.',
+  alternates: { canonical: '/call-for-papers' },
+}
 export default async function CallPage() {
   const [call, site] = await Promise.all([currentCall(), settings()])
   const title = call.title?.replace(/\s+20\d\d[/–-]\d{2,4}$/, '') || 'Call for Papers'

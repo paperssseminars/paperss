@@ -1,6 +1,11 @@
 import { events, settings, currentCall } from '@/content'
 import { Card, EventClock, Mailing, Visit, seriesLabel } from '../shared'
-export const metadata = { title: 'Seminars' }
+export const metadata = {
+  title: 'Seminars',
+  description:
+    'Upcoming PAPERSS seminars and the archive of past talks by PhD students and early-career researchers at Universidad Carlos III de Madrid.',
+  alternates: { canonical: '/seminars' },
+}
 export default async function Seminars() {
   const [list, site, call] = await Promise.all([events(), settings(), currentCall()])
   const { programme, archive, cancelled, now } = list
