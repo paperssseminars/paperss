@@ -4,7 +4,7 @@
   --ink-deep: #0c3470;
   --ink-soft: #dce7f5;
   --rule: #a7bddc;
-  --heading: 'Archivo Variable', Arial, sans-serif;
+  --heading: 'Bricolage Grotesque Variable', Arial, sans-serif;
   --sans: 'DM Sans Variable', Arial, sans-serif;
   --mono: 'IBM Plex Mono', monospace;
   --display: min(10.2vw, 168px);
@@ -58,12 +58,12 @@ h1,
 h2,
 h3 {
   font: 500 var(--paper-title)/1.07 var(--heading);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 h1 {
   font-size: clamp(54px, 6.6vw, 104px);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   line-height: 1;
 }
 h3 {
@@ -254,7 +254,7 @@ footer a:hover {
 }
 .brand b {
   font: 500 36px/0.8 var(--heading);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
 }
 nav {
   gap: clamp(22px, 3vw, 60px);
@@ -310,7 +310,7 @@ figcaption {
 .intro h1 {
   font-size: var(--display);
   line-height: 0.96;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   margin-left: -0.035em;
   white-space: nowrap;
   font-optical-sizing: auto;

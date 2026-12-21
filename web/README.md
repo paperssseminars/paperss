@@ -55,7 +55,7 @@ SQLite si aggiorna da solo. Postgres cambia soltanto con le migrazioni versionat
 
 ## Design provvisorio
 
-La versione del 20 dicembre 2026 segue il wireframe per la struttura e il sistema B — Hatch per la composizione. Il CSS pubblico contiene la palette, la griglia, le regole di stampa e la soglia mobile di 760 px. Archivo, DM Sans e IBM Plex Mono sono serviti dal progetto tramite Fontsource. La facciata in [facade.ts](src/app/(public)/facade.ts) si può sfogliare con puntatore, tocco, Invio e Spazio. Su telefono il seminario viene prima del disegno. Con movimento ridotto i fogli cambiano lato immediatamente.
+La versione del 20 dicembre 2026 segue il wireframe per la struttura e il sistema B — Hatch per la composizione. Il CSS pubblico contiene la palette, la griglia, le regole di stampa e la soglia mobile di 760 px. Bricolage Grotesque, DM Sans e IBM Plex Mono sono serviti dal progetto tramite Fontsource. La facciata in [facade.ts](src/app/(public)/facade.ts) si può sfogliare con puntatore, tocco, Invio e Spazio. Su telefono il seminario viene prima del disegno. Con movimento ridotto i fogli cambiano lato immediatamente.
 
 La testata usa l’anno accademico se presente nel titolo della call. La home e il modulo mostrano la prossima scadenza indicativa nel fuso di Madrid. Le date non chiudono la raccolta. I testi di interfaccia sono nei componenti pubblici, mentre schede, call, profili e recapiti provengono da Payload.
 

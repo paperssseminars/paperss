@@ -19,7 +19,8 @@ export async function checkUI(base, input) {
         if (path === '/') {
           const canvas = await page.locator('canvas').boundingBox()
           const event = await page.locator('.event').boundingBox()
-          if (width <= 760) assert.ok(event.y + event.height <= canvas.y)
+          // On phones the façade sits under the tagline, above the next seminar.
+          if (width <= 760) assert.ok(canvas.y + canvas.height <= event.y)
           else assert.ok(canvas.x + canvas.width <= event.x)
         }
       }

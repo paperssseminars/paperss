@@ -1,6 +1,6 @@
 import { settings } from '@/content'
 import { Navigation } from './navigation'
-import '@fontsource-variable/archivo/standard.css'
+import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import '@fontsource-variable/dm-sans/standard.css'
 import '@fontsource/ibm-plex-mono/400.css'
 import './base.css'
