@@ -471,8 +471,14 @@ form .split {
   display: flex;
   gap: 16px;
 }
-.profile img {
+/* Speaker photos are always square, cropped from the middle and a little towards the face. */
+.profile img,
+.extra img {
   flex: none;
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 30%;
 }
 .speaker {
   grid-area: 1/1;
