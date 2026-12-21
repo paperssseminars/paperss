@@ -8,9 +8,11 @@ function Announcement({ call, now }: { call: Call; now: number }) {
     <>
       <h2>{call.title}</h2>
       <Deadline call={call} now={now} />
-      <a className="link" href="/call-for-papers#apply">
-        Present your work
-      </a>
+      <div className="actions">
+        <a className="button solid" href="/call-for-papers#apply">
+          Present your work
+        </a>
+      </div>
     </>
   )
 }
