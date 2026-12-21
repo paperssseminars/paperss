@@ -1,6 +1,6 @@
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { currentCall, settings } from '@/content'
-import { Deadline, fullDate, nextDeadline, seriesLabel } from '../shared'
+import { Deadline, fullDate, nextDeadline, seriesLabel, Mailing } from '../shared'
 import { Print } from '../controls'
 import { ApplicationForm } from './form'
 export const metadata = { title: 'Call for Papers' }
@@ -97,6 +97,7 @@ export default async function CallPage() {
         </section>
       )}
       {call.open && <ApplicationForm />}
+      <Mailing />
     </>
   )
 }

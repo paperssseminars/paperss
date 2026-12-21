@@ -1,6 +1,6 @@
 import { events, currentCall } from '@/content'
 import type { Call } from '@/payload-types'
-import { Card, EventClock, Deadline, seriesLabel } from './shared'
+import { Card, EventClock, Deadline, seriesLabel, Mailing } from './shared'
 import { Building } from './Building'
 
 function Announcement({ call, now }: { call: Call; now: number }) {
@@ -64,6 +64,7 @@ export default async function Home() {
           <Announcement call={call} now={list.now} />
         </section>
       )}
+      <Mailing />
     </>
   )
 }

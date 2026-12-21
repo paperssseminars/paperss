@@ -1,5 +1,5 @@
 import { events, settings, currentCall } from '@/content'
-import { Card, EventClock, Visit, seriesLabel } from '../shared'
+import { Card, EventClock, Mailing, Visit, seriesLabel } from '../shared'
 export const metadata = { title: 'Seminars' }
 export default async function Seminars() {
   const [list, site, call] = await Promise.all([events(), settings(), currentCall()])
@@ -53,6 +53,7 @@ export default async function Seminars() {
           </section>
         ))}
       </section>
+      <Mailing />
       <Visit site={site} title="Attending in person" />
     </>
   )

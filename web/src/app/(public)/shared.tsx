@@ -1,6 +1,7 @@
 import { DateTime } from 'luxon'
 import { displayDay, instant, phase, zone } from '@/schedule'
 import type { Call, Seminar, Setting } from '@/payload-types'
+import { settings } from '@/content'
 import { Clock, Copy } from './controls'
 
 export function seriesLabel(call: Call, label = 'Seminar series') {
@@ -32,24 +33,41 @@ export function EventClock({ programme, now }: { programme: Seminar[]; now: numb
     .filter((t) => t > now)
   return <Clock next={changes.length ? Math.min(...changes) : null} />
 }
+// Closes every page. About and Seminars add the venue after it.
+export async function Mailing() {
+  const { email } = await settings()
+  return (
+    <section className="split" id="mailing">
+      <h2>Get the programme</h2>
+      <div className="block">
+        <p>
+          We email the programme at the start of each term. To receive it, send us an email and the
+          organisers will add you to the mailing list.
+        </p>
+        <a
+          className="button"
+          href={
+            'mailto:' +
+            email +
+            '?subject=PAPERSS%20programme&body=Please%20add%20me%20to%20the%20PAPERSS%20mailing%20list.'
+          }
+        >
+          Request to join by email
+        </a>
+      </div>
+    </section>
+  )
+}
 export function Visit({ site, title }: { site: Setting; title: string }) {
   return (
     <section className="split compact">
       <h2>{title}</h2>
       <div className="block">
         <p className="place">{site.venue}</p>
-        <p>{site.attendance} Check the programme for the room and start time before you travel.</p>
         <div className="actions">
-          <a
-            className="link"
-            href={
-              'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(site.venue)
-            }
-          >
+          {/* Pin chosen by the organisers for Building 18. */}
+          <a className="link" href="https://maps.app.goo.gl/1gCz2eafAddi9Enr9">
             View on a map
-          </a>
-          <a className="link" href={'mailto:' + site.email + '?subject=Seminar%20attendance'}>
-            Request a visit by email
           </a>
         </div>
       </div>

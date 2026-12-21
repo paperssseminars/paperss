@@ -1,6 +1,6 @@
 import { organisers, settings } from '@/content'
 import type { Member } from '@/payload-types'
-import { Visit } from '../shared'
+import { Mailing, Visit } from '../shared'
 export const metadata = { title: 'About' }
 function People({
   title,
@@ -95,6 +95,7 @@ export default async function About() {
           </People>
         </div>
       </section>
+      <Mailing />
       <Visit site={site} title="Visit us" />
     </>
   )

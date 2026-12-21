@@ -20,25 +20,6 @@ export default async function Layout({ children }: { children: React.ReactNode }
         </a>
         <Navigation />
         <main id="content">{children}</main>
-        <section className="split" id="mailing">
-          <h2>Get the programme</h2>
-          <div className="block">
-            <p>
-              We email the programme at the start of each term. To receive it, send us an email and
-              the organisers will add you to the mailing list.
-            </p>
-            <a
-              className="button"
-              href={
-                'mailto:' +
-                email +
-                '?subject=PAPERSS%20programme&body=Please%20add%20me%20to%20the%20PAPERSS%20mailing%20list.'
-              }
-            >
-              Request to join by email
-            </a>
-          </div>
-        </section>
         <footer>
           <div>
             <strong>PAPERSS</strong>
