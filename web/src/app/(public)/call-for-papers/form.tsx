@@ -170,7 +170,6 @@ export function ApplicationForm() {
             The person presenting the paper should complete this form. All fields are required
             unless marked optional.
           </p>
-          <p className="hint">Local demo. Use fictional information only.</p>
         </div>
       </section>
       <section className="split">
