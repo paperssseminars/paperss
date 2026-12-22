@@ -57,16 +57,14 @@ export default async function About() {
         </div>
       </section>
       <section className="split compact">
-        <h2>Why we meet</h2>
         <div className="block">
-          <p className="standfirst">
-            A draft is still open to change. That’s when a good question can make the biggest
-            difference.
-          </p>
           <p>
-            Each seminar is about one paper. The speaker presents for about 40 minutes, then takes
-            questions from the audience. A speaker might need a fresh reading of a finding, advice
-            on a research design or a sharper way to explain the argument.
+            Early-career scholars often have few opportunities to take the time to present their
+            work in front of an audience of peers. The PAPERSS seminars provide a platform for young
+            researchers to do so, while connecting them with experts in their field. During every
+            session, the speaker gets 40 minutes to present. Then, they receive high-quality
+            feedback from a junior and senior discussant, and take questions from the audience. We
+            finish each session with an informal lunch with the PhD cohort in Getafe.
           </p>
         </div>
       </section>
@@ -79,9 +77,9 @@ export default async function About() {
             quantitative work, but we also appreciate qualitative research.
           </p>
           <p>
-            The seminars are open to the international academic community. We particularly encourage
-            early-career scholars with links to Spain to apply, and give priority to PhD students
-            from UC3M and other universities.
+            The seminars are open to any and all early-career scholars in the social sciences. We
+            particularly encourage those with links to Spain to apply, and give priority to PhD
+            students from UC3M and other Spanish universities.
           </p>
         </div>
       </section>

@@ -41,8 +41,8 @@ export async function Mailing() {
       <h2>Get the programme</h2>
       <div className="block">
         <p>
-          We email the programme at the start of each term. To receive it, send us an email and the
-          organisers will add you to the mailing list.
+          We send out the programme by email at the start of each term. To receive it, send us an
+          email and the organisers will add you to the mailing list.
         </p>
         <a
           className="button"

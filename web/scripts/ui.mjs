@@ -40,8 +40,18 @@ export async function checkUI(base, input) {
     await page.locator('a[href^="/seminars#seminar-"]').click()
     await page.locator('.feature:target').waitFor()
     // The sample archive only has basic details, so its rows stay compact.
-    assert.equal(await page.locator('#archive summary').count(), 0)
-    assert.ok(await page.getByText('European University Institute').isVisible())
+    assert.equal(await page.locator('#archive .archive-row summary').count(), 0)
+    // Only the most recent term starts open. An older one opens from its label.
+    const older = page.locator('details.term', { hasText: 'European University Institute' })
+    assert.ok(
+      await page
+        .locator('details.term')
+        .first()
+        .evaluate((term) => term.open),
+    )
+    assert.ok(!(await page.getByText('European University Institute').isVisible()))
+    await older.locator('summary').click()
+    await page.getByText('European University Institute').waitFor()
     await page.goto('/call-for-papers')
     await page.emulateMedia({ media: 'print' })
     assert.ok(!(await page.locator('form').isVisible()))
@@ -89,8 +99,10 @@ export async function checkArchive(base, id) {
   try {
     const page = await browser.newPage({ baseURL: base })
     page.setDefaultTimeout(7000)
-    await page.goto('/seminars')
+    // Its term is folded, so the permalink has to open it.
+    await page.goto('/seminars#seminar-' + id)
     const row = page.locator('#archive #seminar-' + id)
+    await row.waitFor()
     assert.ok(!(await row.locator('.extra').isVisible()))
     await row.locator('summary').first().click()
     assert.ok(await row.locator('.extra').isVisible())

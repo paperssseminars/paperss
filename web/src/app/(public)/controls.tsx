@@ -51,3 +51,20 @@ export function Copy({ text, path }: { text: string; path: string }) {
     </div>
   )
 }
+
+// A link to a past seminar opens the folded term that holds it, then scrolls to it.
+export function OpenTarget() {
+  useEffect(() => {
+    function open() {
+      const target = location.hash && document.getElementById(location.hash.slice(1))
+      const term = target && target.closest('details.term')
+      if (!term || term.hasAttribute('open')) return
+      term.setAttribute('open', '')
+      target.scrollIntoView()
+    }
+    open()
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
+  }, [])
+  return null
+}

@@ -92,8 +92,8 @@ export default async function CallPage() {
               </dl>
             )}
             <p>
-              If we accept your proposal, we’ll agree a date with you and ask for a short biography
-              and a photograph for the programme.
+              If we accept your proposal, we’ll reach out to settle on a date with you. We’ll also
+              ask you for a short biography and a photograph for our website.
             </p>
             <p>
               Questions about your proposal? <a href={'mailto:' + site.email}>{site.email}</a>

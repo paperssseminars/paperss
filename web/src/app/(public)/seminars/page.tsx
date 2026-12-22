@@ -1,5 +1,6 @@
 import { events, settings, currentCall } from '@/content'
 import { Card, EventClock, Mailing, Visit, seriesLabel } from '../shared'
+import { OpenTarget } from '../controls'
 export const metadata = {
   title: 'Seminars',
   description:
@@ -35,7 +36,7 @@ export default async function Seminars() {
       ))}
       {programme.length === 0 && (
         <section className="split">
-          <h2>No upcoming seminars</h2>
+          <h2>Upcoming seminars</h2>
           <div className="block">
             <p>
               We’ll share the next dates with our mailing list. You can still explore previous talks
@@ -49,14 +50,18 @@ export default async function Seminars() {
       )}
       <section id="archive">
         <h2>Past seminars</h2>
-        {[...archive].map(([period, items]) => (
-          <section key={period}>
-            <h3 className="meta">{period}</h3>
+        {/* Each term folds. The most recent one starts open. */}
+        {[...archive].map(([period, items], i) => (
+          <details className="term" key={period} open={i === 0}>
+            <summary>
+              <h3 className="meta">{period}</h3>
+            </summary>
             {items.map((s) => (
               <Card s={s} now={now} key={s.id} />
             ))}
-          </section>
+          </details>
         ))}
+        <OpenTarget />
       </section>
       <Mailing />
       <Visit site={site} title="Attending in person" />
