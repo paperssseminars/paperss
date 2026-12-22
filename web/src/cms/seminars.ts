@@ -32,6 +32,12 @@ export const seminars: CollectionConfig = {
       admin: { description: 'Enter a room, a meeting URL or both.' },
     },
     {
+      // Display only: no data is stored.
+      name: 'poster',
+      type: 'ui',
+      admin: { position: 'sidebar', components: { Field: '/cms/poster-field#PosterField' } },
+    },
+    {
       name: 'cancelled',
       type: 'checkbox',
       defaultValue: false,
