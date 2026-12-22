@@ -57,6 +57,7 @@ export default async function About() {
         </div>
       </section>
       <section className="split compact">
+        <h2>Why we meet</h2>
         <div className="block">
           <p>
             Early-career scholars often have few opportunities to take the time to present their

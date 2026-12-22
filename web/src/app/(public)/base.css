@@ -431,10 +431,6 @@ figcaption {
 .split {
   border-top: 1px solid;
 }
-/* A section without a heading keeps its text in the text column. */
-.split > .block:only-child {
-  grid-column: 2;
-}
 form .split {
   border-color: var(--rule);
 }
@@ -566,6 +562,8 @@ details[open] > summary:after {
 }
 .term > summary .meta {
   margin: 0;
+  font-size: 16px;
+  font-weight: 700;
 }
 .term > summary + .archive-row .entry {
   border-top: none;
