@@ -88,10 +88,12 @@ export default async function About() {
           <p>
             Early-career scholars often have few opportunities to take the time to present their
             work in front of an audience of peers. The PAPERSS seminars provide a platform for young
-            researchers to do so, while connecting them with experts in their field. During every
-            session, the speaker gets 40 minutes to present. Then, they receive high-quality
-            feedback from a junior and senior discussant, and take questions from the audience. We
-            finish each session with an informal lunch with the PhD cohort in Getafe.
+            researchers to do so, while connecting them with experts in their field.
+          </p>
+          <p>
+            During every session, the speaker gets 40 minutes to present. Then, they receive
+            high-quality feedback from a junior and senior discussant, and take questions from the
+            audience. We finish each session with an informal lunch with the PhD cohort in Getafe.
           </p>
         </div>
       </section>

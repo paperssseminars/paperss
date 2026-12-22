@@ -4,6 +4,7 @@ import '@fontsource-variable/bricolage-grotesque/opsz.css'
 import '@fontsource-variable/dm-sans/standard.css'
 import '@fontsource/ibm-plex-mono/400.css'
 import './base.css'
+import './motion.css'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'

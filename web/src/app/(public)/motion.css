@@ -1,0 +1,78 @@
+/* Transitions: pages, folds and the mobile menu ease in instead of changing abruptly. */
+
+/* Page changes animate in browsers that support it; others change instantly. */
+@view-transition {
+  navigation: auto;
+}
+/* Folds can animate to their natural height. */
+:root {
+  interpolate-size: allow-keywords;
+}
+a,
+button,
+summary {
+  transition: color 0.15s ease;
+}
+
+/* The header stays; the old content fades out and the new one fades in while rising slightly. */
+.top {
+  view-transition-name: header;
+}
+::view-transition-old(root) {
+  animation: 0.18s ease-in both motion-out;
+}
+::view-transition-new(root) {
+  animation: 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both motion-rise;
+}
+@keyframes motion-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Folds (terms, abstracts, member profiles) slide open to their full height. */
+details::details-content {
+  height: 0;
+  opacity: 0;
+  overflow: clip;
+  transition:
+    height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.3s ease,
+    content-visibility 0.35s allow-discrete;
+}
+details[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+/* The mobile menu opens softly. */
+@media (max-width: 760px) {
+  nav {
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      display 0.25s allow-discrete;
+  }
+  nav.show {
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::details-content {
+    transition: none !important;
+  }
+}

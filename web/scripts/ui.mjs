@@ -105,7 +105,8 @@ export async function checkArchive(base, id) {
     await row.waitFor()
     assert.ok(!(await row.locator('.extra').isVisible()))
     await row.locator('summary').first().click()
-    assert.ok(await row.locator('.extra').isVisible())
+    // The row slides open, so wait for it rather than checking at once.
+    await row.locator('.extra').waitFor()
     console.log('Chrome archive checks passed.')
   } finally {
     await browser.close()
