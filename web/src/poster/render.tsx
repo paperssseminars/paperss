@@ -1,5 +1,5 @@
-// Social media posters, drawn from a seminar's details. 1080×1350 (4:5) suits Instagram,
-// LinkedIn and Bluesky. The PDF wraps the same image and links the whole page to the seminar.
+// Social media posters, drawn from a seminar's details. The layout is 1080×1350 (4:5), which suits
+// Instagram, LinkedIn and Bluesky, drawn at twice that size so it stays sharp on phones and in PDFs. The PDF wraps the same image and links the whole page to the seminar.
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { DateTime } from 'luxon'
@@ -88,8 +88,25 @@ export async function details(s: Seminar, origin: string): Promise<Details> {
   }
 }
 
+export const scale = 2
 export async function png(d: Details) {
-  const res = new ImageResponse(<Poster {...d} />, { width, height, fonts: await fonts() })
+  const res = new ImageResponse(
+    // The renderer scales around the centre, so the poster sits centred on the larger canvas.
+    <div
+      style={{
+        display: 'flex',
+        width: width * scale,
+        height: height * scale,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <div style={{ display: 'flex', width, height, transform: `scale(${scale})` }}>
+        <Poster {...d} />
+      </div>
+    </div>,
+    { width: width * scale, height: height * scale, fonts: await fonts() },
+  )
   return Buffer.from(await res.arrayBuffer())
 }
 
@@ -97,14 +114,15 @@ export async function pdf(image: Buffer, d: Details) {
   const doc = await PDFDocument.create()
   doc.setTitle(d.s.title + ' · PAPERSS seminar')
   doc.setAuthor('PAPERSS Seminar Series')
-  const page = doc.addPage([width, height])
-  page.drawImage(await doc.embedPng(image), { x: 0, y: 0, width, height })
+  // A 7.5 × 9.4 inch page: the image prints at 288 dpi.
+  const page = doc.addPage([width / 2, height / 2])
+  page.drawImage(await doc.embedPng(image), { x: 0, y: 0, width: width / 2, height: height / 2 })
   // The whole page opens the seminar's details.
   const annot = doc.context.register(
     doc.context.obj({
       Type: 'Annot',
       Subtype: 'Link',
-      Rect: [0, 0, width, height],
+      Rect: [0, 0, width / 2, height / 2],
       Border: [0, 0, 0],
       A: { Type: 'Action', S: 'URI', URI: PDFString.of(d.link) },
     }),
