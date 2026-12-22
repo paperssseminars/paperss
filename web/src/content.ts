@@ -23,6 +23,14 @@ export async function events() {
 }
 export async function organisers() {
   return (
-    await (await cms()).find({ ...read, collection: 'members', pagination: false, sort: 'name' })
+    await (
+      await cms()
+    ).find({
+      ...read,
+      depth: 1, // Loads the uploaded photo, not just its ID.
+      collection: 'members',
+      pagination: false,
+      sort: 'name',
+    })
   ).docs
 }

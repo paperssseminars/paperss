@@ -22,13 +22,39 @@ function People({
       <h3>{title}</h3>
       {children && <p>{children}</p>}
       <ul className="members">
-        {members.map((m) => (
-          <li key={m.id}>
-            <strong>{m.name}</strong>
-            {m.affiliation && <p>{m.affiliation}</p>}
-            {m.founder && <span className="meta">Founder</span>}
-          </li>
-        ))}
+        {members.map((m) => {
+          const head = (
+            <>
+              <strong>{m.name}</strong>
+              {m.affiliation && <p>{m.affiliation}</p>}
+              {m.founder && <span className="meta">Founder</span>}
+            </>
+          )
+          const photo =
+            m.portrait && typeof m.portrait === 'object' && m.portrait.url
+              ? { src: m.portrait.url, alt: m.portrait.alt }
+              : null
+          if (!m.bio && !photo && !m.website) return <li key={m.id}>{head}</li>
+          // Members with a profile open like a past seminar, across the whole row.
+          return (
+            <li key={m.id}>
+              <details>
+                <summary>{head}</summary>
+                <div className="profile">
+                  {photo && <img {...photo} width={120} />}
+                  <div className="block">
+                    {m.bio && <p className="multiline">{m.bio}</p>}
+                    {m.website && (
+                      <a className="link" href={m.website}>
+                        Personal website
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </details>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

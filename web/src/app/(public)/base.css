@@ -620,6 +620,29 @@ details[open] > summary:after {
 .members .meta {
   display: block;
 }
+/* A member with a profile opens from their name, like a past seminar, across the whole row. */
+.members summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+.members summary > * {
+  grid-column: 1;
+}
+.members summary:after {
+  grid-area: 1/2;
+}
+.members li:has(details[open]) {
+  grid-column: 1/-1;
+}
+.members .profile {
+  display: flex;
+  gap: 20px;
+  margin: 14px 0 8px;
+  max-width: 66ch;
+}
+.members .profile img {
+  width: 120px;
+}
 .block > .people {
   margin-top: 32px;
 }

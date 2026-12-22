@@ -77,6 +77,24 @@ export default buildConfig({
           defaultValue: 'Active',
         },
         { name: 'founder', type: 'checkbox', defaultValue: false },
+        // Optional profile. Anything filled in here opens from the member's name on the About page.
+        { name: 'bio', type: 'textarea', label: 'Short biography' },
+        {
+          name: 'portrait',
+          type: 'upload',
+          relationTo: 'media',
+          label: 'Photo',
+          admin: { description: 'Shown as a square on the About page.' },
+        },
+        {
+          name: 'website',
+          type: 'text',
+          label: 'Personal website (HTTPS)',
+          validate: (v: string | null | undefined) =>
+            !v || (URL.canParse(v) && new URL(v).protocol === 'https:')
+              ? true
+              : 'Use an HTTPS URL.',
+        },
       ],
     },
     {

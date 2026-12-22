@@ -386,6 +386,12 @@ export interface Member {
   affiliation?: string | null;
   status: 'Active' | 'Former';
   founder?: boolean | null;
+  bio?: string | null;
+  /**
+   * Shown as a square on the About page.
+   */
+  portrait?: (number | null) | Media;
+  website?: string | null;
   createdBy?: {
     relationTo: 'accounts';
     value: number | Account;
@@ -686,6 +692,9 @@ export interface MembersSelect<T extends boolean = true> {
   affiliation?: T;
   status?: T;
   founder?: T;
+  bio?: T;
+  portrait?: T;
+  website?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
