@@ -475,6 +475,8 @@ form .split {
 .profile img,
 .extra img {
   flex: none;
+  /* Never stretched to the height of the text next to it. */
+  align-self: flex-start;
   aspect-ratio: 1;
   height: auto;
   object-fit: cover;
@@ -903,13 +905,16 @@ button:disabled {
     border-top: 1px solid var(--rule);
     padding-top: 20px;
   }
+  /* On phones the photo sits above the text, as in past seminars. */
   .profile,
   .extra .profile {
     display: flex;
+    flex-direction: column;
     gap: 16px;
   }
-  .profile img {
-    width: 96px;
+  .profile img,
+  .members .profile img {
+    width: min(100%, 156px);
   }
   .entry {
     grid-template-columns: 1fr 26px;
